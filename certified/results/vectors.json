@@ -1,0 +1,172 @@
+{
+ "V01a N at t=1000": {
+  "value": 12,
+  "expect": 12,
+  "pass": true
+ },
+ "V01b p at t=1000": {
+  "value": 0.6156626101008005,
+  "expect": 0.6156626101008,
+  "pass": true
+ },
+ "V01c Z(1000) mpmath": {
+  "value": 0.9977946375215866,
+  "expect": 0.99779463752,
+  "pass": true
+ },
+ "V01d kernel error within Gabcke bound": {
+  "value": true,
+  "expect": true,
+  "pass": true
+ },
+ "V02 C2(0.3)": {
+  "value": 0.00496043538501324,
+  "expect": 0.00496043538501324,
+  "pass": true
+ },
+ "V03 theta(10) error": {
+  "value": 2.0872192862952943e-14,
+  "expect": 0.0,
+  "pass": true
+ },
+ "V04a Riemann 1859 expression": {
+  "value": 12518.716940983786,
+  "expect": 12518.7169,
+  "pass": true
+ },
+ "V04b with 7/8": {
+  "value": 12519.591940983786,
+  "expect": 12519.5919,
+  "pass": true
+ },
+ "V04c rows in zero table": {
+  "value": 12519,
+  "expect": 12519,
+  "pass": true
+ },
+ "V05a Wigner P(delta<0.1)": {
+  "value": 0.001072540319922849,
+  "expect": 0.0010725403199,
+  "pass": true
+ },
+ "V05b Wigner expectation": {
+  "value": 13.426059724794223,
+  "expect": 13.426,
+  "pass": true
+ },
+ "V05c exact GUE series": {
+  "value": 0.0010880077257794042,
+  "expect": 0.00108800773,
+  "pass": true
+ },
+ "V05d exact GUE expectation": {
+  "value": 13.6196751660904,
+  "expect": 13.62,
+  "pass": true
+ },
+ "V05e Poisson expectation": {
+  "value": 1191.2452010258587,
+  "expect": 1191.2,
+  "pass": true
+ },
+ "V05f observed gaps below 0.1": {
+  "value": 8,
+  "expect": 8,
+  "pass": true
+ },
+ "V06a gap 6709/6710": {
+  "value": 0.03769849770014844,
+  "expect": 0.0376984977,
+  "pass": true
+ },
+ "V06b normalised gap": {
+  "value": 0.0420983823796941,
+  "expect": 0.042098,
+  "pass": true
+ },
+ "V07a chain proof hashes": {
+  "value": 12518,
+  "expect": 12518,
+  "pass": true
+ },
+ "V07b tree proof hashes": {
+  "value": 14,
+  "expect": 14,
+  "pass": true
+ },
+ "V07c log2 bound": {
+  "value": 14,
+  "expect": 14,
+  "pass": true
+ },
+ "V08 Turing bound below 12520": {
+  "value": true,
+  "expect": true,
+  "pass": true
+ },
+ "V09 Gabcke bound at 12000": {
+  "value": 7.995129537023029e-10,
+  "expect": 7.9951e-10,
+  "pass": true
+ },
+ "V09b exponent": {
+  "value": "-7/4",
+  "expect": "-7/4",
+  "pass": true
+ },
+ "V10 SHA-256 of zeros.txt": {
+  "value": "24d8b75d61190196a61c184fae550c3cbba66575987b26943f4634f6082a9255",
+  "expect": "24d8b75d61190196a61c184fae550c3cbba66575987b26943f4634f6082a9255",
+  "pass": true
+ },
+ "V11 explicit-formula error at 100.5, 12519 zeros": {
+  "value": 0.018082554342655044,
+  "expect": 0.0181,
+  "pass": true
+ },
+ "V12 lattice threshold d*": {
+  "value": 0.38602456597209917,
+  "expect": 0.38602457,
+  "pass": true
+ },
+ "V13a lambda for pair (34, 35)": {
+  "value": -0.3953628007447742,
+  "expect": -0.3954,
+  "pass": true
+ },
+ "V13b lambda for pair (6709, 6710)": {
+  "value": -0.0007112063207669408,
+  "expect": -0.000711,
+  "pass": true
+ },
+ "V14a pairs within the first 1000 zeros": {
+  "value": 48,
+  "expect": 48,
+  "pass": true
+ },
+ "V14b pairs within the first 649 zeros": {
+  "value": 29,
+  "expect": 29,
+  "pass": true
+ },
+ "V14c pairs with normalised gap >= 0.25": {
+  "value": 547,
+  "expect": 547,
+  "pass": true
+ },
+ "V15a Gram points up to 12000": {
+  "value": 12519,
+  "expect": 12519,
+  "pass": true
+ },
+ "V15b Gram law failures": {
+  "value": 1074,
+  "expect": 1074,
+  "pass": true
+ },
+ "V15c first failure index": {
+  "value": 126,
+  "expect": 126,
+  "pass": true
+ }
+}

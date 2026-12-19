@@ -1,9 +1,23 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "t_max": 12000.0,
  "zeros": 12519,
  "certified_count": 12519,
- "zeros_sha256": "e2ee446f2af14fb06f2882b2c778d96d596e4fa7d97af2117dee05cc0c0bb2dd",
+ "zeros_sha256": "24d8b75d61190196a61c184fae550c3cbba66575987b26943f4634f6082a9255",
+ "zeros_merkle_root_rfc9162": "69361986214758a4a4d496febace1cfed4c27f408442d8076e4778848bab2707",
+ "turing": {
+  "method": "Trudgian 2011 Thm 2.2, a = 2.067, b = 0.059",
+  "window": 20.0,
+  "upper_bound": 12519.108559563609,
+  "sign_changes": 12519,
+  "proved": true
+ },
+ "kernel_vs_mpmath_gabcke_ratio": {
+  "samples": 400.0,
+  "max_ratio": 0.7614525933832073,
+  "t_at_max": 1471.7426599430714,
+  "median_ratio": 0.4118255513039446
+ },
  "verdicts": [
   {
    "name": "H1",
@@ -12,7 +26,8 @@
     "gaps": 12518,
     "eps": 0.1,
     "observed": 8,
-    "gue_expected": 13.426,
+    "wigner_surmise_expected": 13.426,
+    "gue_exact_expected": 13.62,
     "gue_interval_99": [
      5,
      24

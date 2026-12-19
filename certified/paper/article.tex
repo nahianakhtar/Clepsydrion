@@ -5,100 +5,126 @@
 \usepackage{fontspec}
 \usepackage{amsmath,amssymb}
 \usepackage{unicode-math}
-\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+\setmainfont{Latin Modern Roman}[Ligatures={NoCommon},RawFeature={-tlig},SmallCapsFont={Latin Modern Roman Caps},SmallCapsFeatures={RawFeature={-tlig}}]
 \setmathfont{Latin Modern Math}
-\setmonofont[Scale=0.88]{JetBrains Mono}
-\usepackage{xcolor,graphicx,microtype,fancyhdr,titlesec,enumitem}
-\definecolor{teal}{HTML}{0E6E86}\definecolor{gilt}{HTML}{8A5E0E}\definecolor{ink}{HTML}{111820}
-\definecolor{tealbg}{HTML}{EEF4F8}\definecolor{giltbg}{HTML}{F8F2E6}
+\setmonofont[Scale=0.86,RawFeature={-tlig}]{Latin Modern Mono}
+\usepackage{xcolor,graphicx,microtype,fancyhdr,titlesec}
+\definecolor{teal}{HTML}{0A5468}\definecolor{gilt}{HTML}{63420A}\definecolor{ink}{HTML}{111820}
+\definecolor{tealbg}{HTML}{F2F7FA}\definecolor{giltbg}{HTML}{FBF7EE}
 \usepackage[most]{tcolorbox}
-\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdfcreator={},pdfproducer={},pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={}]{hyperref}
+\usepackage[hidelinks,pdfcreator={},pdfproducer={},pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfinfo={}]{hyperref}
 \titleformat{\section}{\Large\bfseries\color{ink}}{}{0em}{}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\textsc{The Water Clock and the Primes}}\fancyhead[R]{\small\textsc{Nahian Akhtar}}
 \fancyfoot[C]{\small\thepage}
-\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{3em}
 \newtcolorbox{high}{colback=tealbg,colframe=tealbg,boxrule=0pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
   title={\small\textsc{From altitude}},coltitle=teal,fonttitle={},attach title to upper={\par\smallskip},before upper={\setlength{\parskip}{0.5em}}}
 \newtcolorbox{ground}{colback=giltbg,colframe=giltbg,boxrule=0pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
   title={\small\textsc{At ground level}},coltitle=gilt,fonttitle={},attach title to upper={\par\smallskip},before upper={\setlength{\parskip}{0.5em}}}
+\input{numbers.tex}
 \begin{document}
 \thispagestyle{fancy}
 {\small\color{teal}\textsc{A dual-altitude essay}}\\[0.4em]
 {\huge\bfseries\color{ink} The Water Clock and the Primes}\\[0.4em]
-{\large What twelve thousand zeros of the zeta function can and cannot tell us about the Riemann Hypothesis}\\[0.8em]
+{\large What twelve thousand zeros of the zeta function can and cannot tell us}\\[0.8em]
 {\bfseries Nahian Akhtar}\quad{\small Subvenyx Systems International}
 
 \medskip
 \textit{How to read this essay.} Every section is written twice. The blue panel stays high above the subject and assumes nothing beyond school algebra. The sand panel lands on the ground and shows the mathematics. Read only the blue panels for the story, only the sand panels for the argument, or both.
 
-\section{A clock that ticks at the primes}
+\section{Notches before numbers}
 \begin{high}
-Prime numbers look random. 2, 3, 5, 7, 11, 13, then a gap, then 17 and 19. Nobody can predict the next one by inspection. Yet in 1859 Bernhard Riemann found that the primes are secretly governed by a hidden list of numbers, the zeros of a function now called zeta. Each zero is like a tuning fork. Strike all of them together and the sound they make, added up, reproduces the staircase of the primes step by step.
+In Border Cave, in the Lebombo Mountains of southern Africa, someone cut a row of notches into a baboon's leg bone between 42,000 and 44,000 years ago. Under the microscope the notches turn out to have been made at different times, which is what a running count looks like \cite{derrico}. A bone from Ishango in the Congo, perhaps 20,000 years old, carries a column of marks that reads 11, 13, 17, 19. Those are the primes between ten and twenty. Whether its maker knew that is still argued, and the honest answer is that nobody can tell.
 
-Riemann guessed that all of these tuning forks sit on one straight line. That guess is the Riemann Hypothesis. It has been checked for the first three trillion zeros. In November 2026 a computer-checked proof appeared, written in the Lean proof language with help from an AI model. One independent build confirms that the computer accepts it, but a critic argues that some of its steps are true by definition and do no real work. Mathematicians are now reading it piece by piece, and until they finish, the question is not settled in the way mathematics usually settles things.
+Primes are the numbers that cannot be split into smaller factors. Euclid proved around 300 BC that they never run out. Their spacing looks random: 2, 3, 5, 7, 11, 13, then a gap, then 17 and 19. Nobody can predict the next one by inspection. In 1737 Euler found a formula that ties all whole numbers to all primes at once, and in 1859 Bernhard Riemann turned that formula into a machine for counting primes.
 
-This essay is about a small machine called Clepsydrion, named after the Greek water clock. It does not prove anything about the hypothesis. It listens to the first 12,519 tuning forks very carefully and asks three questions whose answers could have come out wrong.
+Riemann's machine is driven by a hidden list of numbers, the zeros of a function now called zeta. Think of each zero as a tuning fork. Strike all of them together and the sound they make, added up, rebuilds the staircase of the primes step by step. Riemann guessed that every fork sits on one straight line. He wrote that it was \emph{very probable} and that he had put the proof aside \cite{riemann}. That guess is the Riemann Hypothesis.
 \end{high}
 \begin{ground}
-Write $\rho=\beta+i\gamma$ for the nontrivial zeros of $\zeta(s)$. The Riemann Hypothesis asserts $\beta=\tfrac12$ for all of them. Platt and Trudgian verified this for $0<\gamma\le3\cdot10^{12}$. In November 2026 Alpöge released a Lean~4 formalization whose headline theorem is Mathlib's statement of RH. An independent build confirms that it compiles using only Lean's three standard axioms, and finds that a geometry predicate on its dependency route is the constant predicate True (arXiv:2611.37492v1). A human audit is under way (arXiv:2612.08225v1). Both are unrefereed preprints. The link to primes is von Mangoldt's explicit formula
+For $\operatorname{Re}s > 1$ Euler's product reads $\zeta(s) = \sum_{n \ge 1} n^{-s} = \prod_p (1 - p^{-s})^{-1}$. Riemann continued $\zeta$ to the whole plane and showed that its nontrivial zeros $\rho = \beta + i\gamma$ lie in the strip $0 < \beta < 1$. The hypothesis is $\beta = \tfrac12$ for all of them. The link to primes is von Mangoldt's explicit formula
 \[
-\psi(x)=\sum_{p^k\le x}\log p = x-\sum_\rho\frac{x^\rho}{\rho}-\log2\pi-\tfrac12\log(1-x^{-2}),
+\psi(x) = \sum_{p^k \le x}\log p = x - \sum_\rho \frac{x^\rho}{\rho} - \log 2\pi - \tfrac12\log(1 - x^{-2}),
 \]
-in which each zero contributes an oscillation of amplitude about $x^{\beta}/|\rho|$. If some $\beta$ exceeded $\tfrac12$, that oscillation would eventually dominate and the error in the prime number theorem would grow faster than $x^{1/2+\epsilon}$.
+in which each zero contributes an oscillation of size about $x^\beta/|\rho|$. If some $\beta$ exceeded $\tfrac12$, that oscillation would eventually dominate.
 \end{ground}
 
 \section{Counting without missing a beat}
 \begin{high}
-Before you can study the zeros you must be sure you have all of them. A missing zero is worse than a wrong one, because you would never notice it. Clepsydrion scans upward along the line, watching a wave called Hardy's Z function cross zero. Every crossing is a zero. Then it checks its tally against an independent count produced by a method Alan Turing devised in 1953. Both numbers came out as 12,519. Not one more, not one less.
+This essay is about a small program called Clepsydrion, named after the Greek water clock. It lists every zero up to height 12,000 on that line, all 12,519 of them. Listing is easy.
 
-Some zeros sit so close together that the scan could step over both at once. The program looks for places where the wave dips toward zero without crossing, zooms in, and splits them apart.
+Proving that none was missed is harder, and Alan Turing showed how in 1953: each zero nudges a certain running total upward by one, so if a zero were missing, the total would drift further than mathematics allows. You count the zeros you can see, look a little past the end, and check that the books balance. Ours do. The bound comes out at 12,519.1, which leaves no room for a 12,520th zero.
 \end{high}
 \begin{ground}
-Hardy's function $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$ is real, so zeros on the line are sign changes. Clepsydrion evaluates $Z$ by the Riemann-Siegel formula with the three leading remainder corrections $C_0,C_1,C_2$, scans $10\le t\le12,000$ at step $0.01$, refines each bracket by Brent's method, and compares the result with $N(T)$ computed by Turing's method. The two integers agree. Each ordinate is then polished with a 22-digit bracketed Illinois iteration; an earlier unbracketed secant version was caught converging to the wrong zero and replaced.
+Let $N(T)$ count zeros with $0 < \gamma \le T$ and write $N(T) = \theta(T)/\pi + 1 + S(T)$. Trudgian proved $|\int_{t_1}^{t_2} S(t)\,dt| \le 2.067 + 0.059\log t_2$ for $t_2 > t_1 > 168\pi$ \cite{trudgian}. Feeding in the 25 zeros found between 12,000 and 12,020 gives $N(12000) \le \numturingbound$. Sign changes of Hardy's function $Z(t)$ show at least 12,519 zeros, so the count is exact. An independent program with proved error bounds, Arb, gets the same number.
 \end{ground}
 
 \section{Question one: do the ticks repel each other?}
 \begin{high}
-If you drop pebbles at random onto a line, some land almost on top of each other. Zeros of zeta do not behave like that. They seem to push each other apart, exactly the way energy levels of a heavy atomic nucleus do. Physicists model those levels with random matrices, and the match with zeta is one of the strangest coincidences in science.
+Scatter twelve thousand pebbles at random along a line and some will land almost on top of each other. Count the pairs closer than a tenth of the average spacing and you expect about 1,191. In 1972 the mathematician Hugh Montgomery and the physicist Freeman Dyson noticed that zeta zeros behave instead like the energy levels of heavy atomic nuclei, which repel one another. That model predicts 13 or 14 such close pairs.
 
-We wrote down a test before looking at the data. Count the pairs of neighbouring zeros that sit at less than a tenth of the typical spacing. Random pebbles predict about 1,191.2 such pairs. Repelling matrices predict about 13.43. The answer was 8.
+The zeros gave eight. The pebble model is out by a factor of 150. The repelling model is close, and eight is within its normal range. This was the first of three questions written into the program before any data existed, and it survived.
 \end{high}
 \begin{ground}
-With normalized gaps $\delta_n=(\gamma_{n+1}-\gamma_n)\log(\gamma_n/2\pi)/2\pi$, the GUE Wigner surmise gives $\Pr(\delta<\varepsilon)=\operatorname{erf}(2\varepsilon/\sqrt\pi)-(4\varepsilon/\pi)e^{-4\varepsilon^2/\pi}\sim\tfrac{32}{3\pi^2}\varepsilon^3$, against $1-e^{-\varepsilon}$ for Poisson. Hypothesis H1 required the observed count $K$ to fall in the central $99\%$ Poisson interval around the GUE mean, 5 to 24, and below the $0.5\%$ quantile of the Poisson model, 1,103. With $K=8$ over 12,518 gaps, H1 survives. Repulsion is visible and quantitatively matched.
+With the normalised gap $\delta_n = (\gamma_{n+1} - \gamma_n)\log(\gamma_n/2\pi)/2\pi$, mean 1, the Gaussian Unitary Ensemble predicts \numhgue{} gaps below 0.1 among 12,518, and Wigner's two-by-two approximation predicts \numhwigner. Independent points predict \numhpoisson. The observed count is \numhobserved, inside the 99\% range of \numhinterval. Montgomery found the repulsion and Odlyzko measured it on far larger samples \cite{montgomery,odlyzko}.
 \end{ground}
 
-\section{Question two: where do Lehmer pairs live?}
+\section{Question two: how far apart can a Lehmer pair be?}
 \begin{high}
-In 1956 Derrick Lehmer found two zeros, number 6709 and number 6710, almost touching: they are only 0.037698 apart where the usual spacing is about 0.9. Such near misses are precious. If you imagine the zeros slowly flowing under a kind of heat equation, a near miss is the first place where two zeros could collide and leave the line. The constant that controls this flow is now known to be at least zero and at most 0.22. The Riemann Hypothesis says it is exactly zero.
+In 1956 Derrick Lehmer found two zeros, number 6709 and number 6710, almost touching. They are 0.0377 apart where the usual spacing near there is about 0.9. Such near misses matter because each one puts a limit on a constant that measures how close the hypothesis is to failing, and Csordas, Smith and Varga gave a precise test for which pairs count.
 
-Clepsydrion found 667 Lehmer pairs among its zeros. We predicted that every one of them would be closer than a quarter of the usual spacing. That prediction is falsified.
+Our second prediction said every pair that passes their test would be closer than a quarter of the average spacing. It was wrong. Of the 667 pairs we found, 547 are wider than that, and the widest is half the average spacing. Worse, a short calculation done afterwards shows it had to fail. A pair in an evenly spaced row passes the test up to a gap of 0.386. We should have done that calculation first.
 \end{high}
 \begin{ground}
-Csordas, Smith and Varga call $(\gamma_k,\gamma_{k+1})$ a Lehmer pair when $D^2g(k)<\tfrac45$, with $D$ the gap and $g(k)$ the sum of inverse squared distances from the pair to all other zeros $\pm\gamma_n$. Clepsydrion evaluates $g(k)$ over the certified set and bounds the contribution above $T$ by the zero density. The widest Lehmer pair found has normalized gap 0.5022; the bound in H2 was $0.25$. As an external check, the kernel reproduces exactly the 48 Lehmer pairs that Simoni\v{c} reports among the first thousand zeros.
+For consecutive zeros with gap $\Delta$, let $g$ sum $(\gamma_j - \gamma_k)^{-2} + (\gamma_j - \gamma_{k+1})^{-2}$ over all other zeros, positive and negative. The pair qualifies when $\Delta^2 g < 4/5$ \cite{csv}. In a unit lattice the statistic is $2d^2(\zeta(2) + \psi_1(1 + d))$, which equals $4/5$ at $d^\ast = 0.38602$. The zeros above 12,000 enter through an approximation, not a bound, so 667 is a numerical classification; 31 pairs sit within 0.01 of the threshold. Since 2020 the constant is known to be at least 0 \cite{rodgerstao}, so none of these pairs improves any bound.
 \end{ground}
 
 \section{Question three: does the prime staircase come back?}
 \begin{high}
-Now play all the tuning forks together. Using 12,519 zeros, the sum rebuilds the prime staircase up to ten thousand with a typical error of 0.8978. We tuned a single safety factor on the numbers up to one thousand, then asked whether it still held, untouched, from one thousand to ten thousand. It did not hold, and we report that failure as found.
+Add up the sound of the tuning forks and you get back the staircase of the primes, but only if you use all of them. With 12,519 forks the picture is blurred, and the size of the blur can be measured. We fitted the blur on small numbers and predicted it would stay inside the same envelope for larger ones. It did not. The error grew 29\% past the line we drew. No theorem was broken; our envelope was simply wrong.
 \end{high}
 \begin{ground}
-The truncated formula has error $O(x\log^2(xT)/T+\log x)$. H3 fitted $C$ as the largest ratio of error to $B(x)=x\log^2(xT)/T+\log x$ on half-integers $x\le1000.5$, obtaining $C=0.0135$, then required the ratio to stay below $C$ on all 9,001 held-out half-integers in $[1000.5,10000.5]$. The held-out maximum was 0.0175, so H3 is falsified.
+Truncating the explicit formula at height $T$ leaves an error of order $\log x \min(1, x/(T\langle x\rangle)) + (x/T)\log^2(xT)$ \cite{mv}. We used the envelope $B(x) = x\log^2(xT)/T + \log x$, fitted $C = \numcfit$ on $x \le 1000.5$, and saw the ratio reach \numcmax{} on $1000.5 \le x \le 10000.5$. Every explicit numerical bound we found needs $T < x$. None covers this range.
+\end{ground}
+
+\section{A wrong derivative}
+\begin{high}
+While preparing this essay we found a mistake in the clock itself. One correction term in Riemann's formula, which the program uses to compute the zeros quickly, was built from the fourth derivative of a function where Siegel's 1932 account says the sixth. The answers were off by at most about 0.0002. That is small, but it was up to 645 times larger than a proved limit on how wrong the formula may be.
+
+The zeros themselves were never affected. Each was checked afterwards with a slower, independent method, and after the fix a full rerun produced exactly the same list, digit for digit. What failed was our checking. We had compared the fast method to the slow one with a loose rule of thumb, and the mistake slipped through. A check against the proved limit catches it at once.
+\end{high}
+\begin{ground}
+The Riemann-Siegel term is $C_2 = \Psi^{(2)}/64\pi^2 + \Psi^{(6)}/18432\pi^4$ with $\Psi(p) = \cos(2\pi(p^2 - p - \tfrac1{16}))/\cos(2\pi p)$ \cite{siegel}. Gabcke proved that for $t \ge 200$ the error after $C_2$ is below $0.011\,t^{-7/4}$. With $\Psi^{(4)}$ in place of $\Psi^{(6)}$ the error at $t = 10000$ was $7.1\cdot10^{-7}$, against $2.4\cdot10^{-10}$ after the fix and a bound of $1.1\cdot10^{-9}$.
 \end{ground}
 
 \section{What this does not show}
 \begin{high}
-None of this proves or disproves the Riemann Hypothesis, and it would be dishonest to suggest otherwise. Whether the November 2026 Lean proof holds up is for its auditors to decide, not for twelve thousand zeros. Next to the three trillion already verified, this is a tiny sample. What the project offers is a way of working: decide what would count as failure, write it down in code, then run the experiment. Everything, from the downloaded papers to the final numbers, carries a fingerprint so that anyone can repeat it.
+None of this proves or disproves the Riemann Hypothesis. Others have checked every zero up to height three trillion, which is about twelve trillion zeros \cite{platt}. Next to that, twelve thousand is a tiny sample. In November 2026 a computer-checked proof written in the Lean language appeared. Its status is open. One independent build reports that it compiles and also reports a critique that part of it is trivially true, and a large human audit has begun. Those reports are not yet peer reviewed.
+
+What the project offers is a way of working. Decide in advance what would count as failure. Write it down in code. Run the experiment and report what happens, including the bug.
 \end{high}
 \begin{ground}
-Known limitations: the Wigner surmise approximates the exact GUE law; gap counts are correlated, so Poisson intervals are approximate; zero counting relies on one implementation of Turing's method and was not cross-checked against Odlyzko's published tables, which were unreachable from the build network. The corpus of twelve primary sources is chained by SHA-256 with head \texttt{69af0d13f249ce6f}; the zero table hashes to \texttt{e2ee446f2af14fb0}.
+Platt and Trudgian verified the hypothesis for $0 < \gamma \le 3\cdot10^{12}$ and proved $\Lambda \le 0.2$ \cite{platt}; Rodgers and Tao proved $\Lambda \ge 0$. The formalization is discussed in two unrefereed preprints, arXiv:2611.37492v1 and arXiv:2612.08225v1, cited here as leads only.
 \end{ground}
 
-\section{The desktop instrument}
+\section{The instrument}
 \begin{high}
-The Clepsydrion app turns the landscape of zeta into something you can hold. It draws the size of zeta across the critical strip as a dark relief, cyan where the function is large and gold where it falls into the wells that mark zeros. Press \emph{Flow} and the landscape streams past like water through a clock. Press STL or DXF and the current view becomes a file you can 3D print or open in CAD software.
+The results come with a desktop program that draws the size of the zeta function as a relief, plots the zeros, and exports the relief as a model for a 3D printer or a CAD drawing. Every number on its screens can be checked against the published files. Select any zero and it proves, in a fraction of a second, that the row belongs to the published table.
 \end{high}
 \begin{ground}
-The relief is $\log_{10}|\zeta(\sigma+it)|$ on a $41\times801$ grid over $[0,1]\times[0,100]$, mapped to a $40\times120$ mm plate. STL export is a closed oriented two-manifold (Euler characteristic $2$); DXF export is AutoCAD R12 with \texttt{3DFACE}, 3D polyline and circle entities.
+The table is published under an RFC 9162 Merkle root, so one row is checked with 14 hashes instead of the full 12,519-line file. The client recomputes $Z(t)$ with the same $C_0, C_1, C_2$ tables as the Python program, and its colours pass WCAG contrast of at least 7:1 in both light and dark modes.
 \end{ground}
+
+\begin{thebibliography}{9}\small
+\bibitem{derrico} F. d'Errico et al., From number sense to number symbols. An archaeological perspective, \emph{Phil. Trans. R. Soc. B} 373 (2018), 20160518, \href{https://doi.org/10.1098/rstb.2016.0518}{doi:10.1098/rstb.2016.0518}.
+\bibitem{riemann} B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse (1859), in \emph{Gesammelte mathematische Werke}, Cambridge University Press, 2013, \href{https://doi.org/10.1017/CBO9781139568050.008}{doi:10.1017/CBO9781139568050.008}.
+\bibitem{trudgian} T. Trudgian, Improvements to Turing's method, \emph{Math. Comp.} 80 (2011), 2259-2279, \href{https://doi.org/10.1090/S0025-5718-2011-02470-1}{doi:10.1090/S0025-5718-2011-02470-1}.
+\bibitem{montgomery} H. L. Montgomery, The pair correlation of zeros of the zeta function, \emph{Proc. Sympos. Pure Math.} 24 (1973), 181-193, \href{https://doi.org/10.1090/pspum/024/9944}{doi:10.1090/pspum/024/9944}.
+\bibitem{odlyzko} A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, \emph{Math. Comp.} 48 (1987), 273-308, \href{https://doi.org/10.1090/S0025-5718-1987-0866115-0}{doi:10.1090/S0025-5718-1987-0866115-0}.
+\bibitem{csv} G. Csordas, W. Smith, R. S. Varga, Lehmer pairs of zeros, the de Bruijn-Newman constant $\Lambda$, and the Riemann hypothesis, \emph{Constr. Approx.} 10 (1994), 107-129, \href{https://doi.org/10.1007/BF01205170}{doi:10.1007/BF01205170}.
+\bibitem{rodgerstao} B. Rodgers, T. Tao, The de Bruijn-Newman constant is non-negative, \emph{Forum Math. Pi} 8 (2020), e6, \href{https://doi.org/10.1017/fmp.2020.6}{doi:10.1017/fmp.2020.6}.
+\bibitem{mv} H. L. Montgomery, R. C. Vaughan, \emph{Multiplicative Number Theory I}, Cambridge University Press, 2006, Theorem 12.5, \href{https://doi.org/10.1017/CBO9780511618314}{doi:10.1017/CBO9780511618314}.
+\bibitem{siegel} C. L. Siegel, \"Uber Riemanns Nachla\ss{} zur analytischen Zahlentheorie (1932), in \emph{Gesammelte Abhandlungen}, Springer, 1966, \href{https://doi.org/10.1007/978-3-662-28697-5_18}{doi:10.1007/978-3-662-28697-5\_18}.
+\bibitem{platt} D. Platt, T. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull. Lond. Math. Soc.} 53 (2021), 792-797, \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+\end{thebibliography}
 \end{document}

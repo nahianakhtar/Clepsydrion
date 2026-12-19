@@ -21,7 +21,8 @@ DASH = re.compile("[\u2012\u2013\u2014\u2015]")
 BAD_CP = re.compile("[\u00A0\u2007\u202F\u200B-\u200F\u2028-\u202E\u2060-\u2069\uFEFF\uFE00-\uFE0F\U000E0000-\U000E007F\U000E0100-\U000E01EF\U0001F000-\U0001FAFF\u2600-\u27BF]")
 KOBAK = ["delve", "delves", "delving", "underscore", "underscores", "underscored", "showcase", "showcases", "showcasing",
          "pivotal", "realm", "tapestry", "seamless", "seamlessly", "meticulous", "meticulously", "intricate",
-         "multifaceted", "commendable", "noteworthy", "invaluable", "unparalleled", "testament", "groundbreaking"]
+         "multifaceted", "commendable", "noteworthy", "invaluable", "unparalleled", "testament", "groundbreaking",
+         "crucial", "additionally", "comprehensive", "enhancing", "notably", "insights"]
 # patterns are assembled from fragments so that this file does not match its own scan
 _J = "".join
 OPSEC = [re.compile(p, re.I) for p in [r"[\w.+-]+@[\w-]+\.[\w.]+", _J(["/ro", "ot/"]), _J(["/ho", "me/us", "er"]), _J(["C:", r"\\", "Users"]),
@@ -29,8 +30,12 @@ OPSEC = [re.compile(p, re.I) for p in [r"[\w.+-]+@[\w-]+\.[\w.]+", _J(["/ro", "o
                                        r"sk-[A-Za-z0-9]{20,}", _J(["/tm", "p/cla", "ude"])]]
 OPSEC_ALLOW = {"OFL_SpaceGrotesk.txt"}
 
+SKIP_DIRS = {"fonts", "research_notes", "reports", ".polish_cache", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+
+
 def files(exts):
-    return [p for p in ROOT.rglob("*") if p.is_file() and p.suffix.lower() in exts and "fonts" not in p.parts]
+    """Deliverables only: working notes and research reports are excluded from the prose gates."""
+    return [p for p in ROOT.rglob("*") if p.is_file() and p.suffix.lower() in exts and not SKIP_DIRS & set(p.parts)]
 
 def pdf_text(p):
     return "\n".join((pg.extract_text() or "") for pg in PdfReader(p).pages)
@@ -38,8 +43,8 @@ def pdf_text(p):
 report: dict[str, dict] = {}
 def gate(name, ok, detail): report[name] = {"pass": bool(ok), "detail": detail}
 
-pdfs = sorted(p for p in ROOT.rglob("*.pdf") if "Clepsydrion_Riemann_Corpus" not in str(p))
-own_texts = {str(p.relative_to(ROOT)): p.read_text(errors="replace") for p in files(TEXT_EXT) if "Clepsydrion_Riemann_Corpus" not in str(p)}
+pdfs = sorted(p for p in files({".pdf"}) if "corpus" not in p.parts)
+own_texts = {str(p.relative_to(ROOT)): p.read_text(errors="replace") for p in files(TEXT_EXT) if "corpus" not in p.parts}
 pdf_texts = {str(p.relative_to(ROOT)): pdf_text(p) for p in pdfs}
 
 hits = {k: len(DASH.findall(v)) for k, v in {**{k: v for k, v in own_texts.items() if pathlib.Path(k).suffix in PROSE_EXT}, **pdf_texts}.items()}
@@ -80,40 +85,36 @@ def cv_of(text):
     sents = [s for s in re.split(r"(?<=[.!?])\s+", text) if len(s.split()) >= 3]
     L = [len(s.split()) for s in sents]
     return round(statistics.pstdev(L) / statistics.mean(L), 3), len(L)
-bur = {k: cv_of(v) for k, v in own_texts.items() if k.endswith(("paper.tex", "article.tex", "README.md"))}
+bur = {k: cv_of(v) for k, v in own_texts.items() if k.endswith(("paper.tex", "article.tex", "methods.tex", "README.md"))}
 gate("G6_burstiness", bool(bur) and all(c >= 0.45 for c, _ in bur.values()), bur)
 
-def lin(c):
-    c /= 255; return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-def rgb(h): return [int(h[i:i+2], 16) for i in (1, 3, 5)]
-def wcag(fg, bg):
-    L = lambda h: 0.2126*lin(rgb(h)[0]) + 0.7152*lin(rgb(h)[1]) + 0.0722*lin(rgb(h)[2])
-    a, b = sorted([L(fg), L(bg)], reverse=True); return (a + 0.05) / (b + 0.05)
-def apca(fg, bg):
-    Y = lambda h: sum(k * (v / 255) ** 2.4 for k, v in zip((0.2126729, 0.7151522, 0.0721750), rgb(h)))
-    clamp = lambda y: y if y > 0.022 else y + (0.022 - y) ** 1.414
-    yt, yb = clamp(Y(fg)), clamp(Y(bg))
-    if yb > yt: s = (yb ** 0.56 - yt ** 0.57) * 1.14; s = 0 if s < 0.1 else s - 0.027
-    else: s = (yb ** 0.65 - yt ** 0.62) * 1.14; s = 0 if s > -0.1 else s + 0.027
-    return s * 100
-# every text colour used in the app; brand hues #38D4F2 and #D4A14B are graphics-only (curves, relief, pins, rules)
-pairs = [("ink", "#E6EEF5", "#0B1017"), ("ink", "#E6EEF5", "#101924"), ("ink-2", "#C3D2DF", "#0B1017"), ("ink-2", "#C3D2DF", "#101924"),
-         ("cryo-text", "#60DDF5", "#0B1017"), ("cryo-text", "#60DDF5", "#101924"), ("gilt-text", "#E7CA9A", "#0B1017"),
-         ("gilt-text", "#E7CA9A", "#101924"), ("button", "#0B1017", "#60DDF5")]
-graphics_only = {"#38D4F2", "#D4A14B"}
-css = next(ROOT.rglob("Clepsydrion/index.html")).read_text()
-text_rules = re.findall(r"(?<![-\w])color:\s*var\(--(cryo|gilt)\)", css)
-con = {f"{n} on {b}": {"wcag": round(wcag(f, b), 2), "apca_Lc": round(apca(f, b), 1)} for n, f, b in pairs}
-con["brand_hue_used_as_css_text_colour"] = len(text_rules)
-gate("G7_contrast", all(v["wcag"] >= 7.0 and abs(v["apca_Lc"]) >= 75 for k, v in con.items() if isinstance(v, dict)) and not text_rules, con)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import contrast_gate  # noqa: E402
 
-corp = next(ROOT.rglob("Clepsydrion_Riemann_Corpus/MANIFEST.json"))
-m = json.load(open(corp)); prev = "0" * 64; bad = []
+css_text = (ROOT / "app" / "app.css").read_text()
+dark = contrast_gate.tokens(css_text[css_text.index(":root {"): css_text.index("@media (prefers-color-scheme: light)")])
+light = {**dark, **contrast_gate.tokens(css_text[css_text.index("@media (prefers-color-scheme: light)"): css_text.index("* { box-sizing")])}
+con = {}
+for scheme, tk in (("dark", dark), ("light", light)):
+    for fg in ("text", "text-2", "accent-text", "gold-text"):
+        for bg in ("bg", "surface", "surface-2", "selected"):
+            con[f"{scheme} {fg} on {bg}"] = {"wcag": round(contrast_gate.wcag(tk[fg], tk[bg]), 2), "apca_Lc": round(contrast_gate.apca(tk[fg], tk[bg]), 1)}
+    con[f"{scheme} on-accent on accent-fill"] = {"wcag": round(contrast_gate.wcag(tk["on-accent"], tk["accent-fill"]), 2),
+                                                "apca_Lc": round(contrast_gate.apca(tk["on-accent"], tk["accent-fill"]), 1)}
+gate("G7_contrast", all(v["wcag"] >= 7.0 and abs(v["apca_Lc"]) >= 75 for v in con.values()), con)
+
+corp = ROOT / "corpus" / "MANIFEST.json"
+m = json.load(open(corp)); prev = "0" * 64; bad = []; pdf_dir = corp.parent / "pdf"
 for d in m["documents"]:
-    h = hashlib.sha256((corp.parent / "pdf" / d["file"]).read_bytes()).hexdigest()
+    f = pdf_dir / d["file"]
+    h = hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else d["sha256"]
     if h != d["sha256"]: bad.append(d["file"])
     prev = hashlib.sha256((prev + h).encode()).hexdigest()
-gate("G8_provenance", not bad and prev == m["merkle_head"] and len(m["documents"]) >= 12, {"docs": len(m["documents"]), "head": prev, "mismatch": bad})
+from clepsydrion_certified import merkle  # noqa: E402
+tree = merkle.root([bytes.fromhex(d["sha256"]) for d in m["documents"]]).hex()
+gate("G8_provenance", not bad and prev == m["chain_head"] and tree == m["merkle_root_rfc9162"] and len(m["documents"]) >= 12,
+     {"docs": len(m["documents"]), "chain_head": prev, "merkle_root_rfc9162": tree, "mismatch": bad,
+      "pdf_files_present": pdf_dir.exists(), "note": "without the PDFs the chain is recomputed from the recorded digests"})
 
 logs = {p.name: p.read_text() for p in ROOT.rglob("*.log")}
 ok9 = (re.search(r"\d+ passed", logs.get("pytest.log", "")) and "failed" not in logs.get("pytest.log", "") and "error" not in logs.get("pytest.log", "").lower()

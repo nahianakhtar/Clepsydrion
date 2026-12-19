@@ -1,7 +1,10 @@
 {
  "ordering": "chronological by publication year",
- "hash_chain": "chain_i = SHA256(chain_{i-1} || sha256_i), chain_0 = 0^64",
+ "hash_chain": "chain_i = SHA256(chain_{i-1} || sha256_i), chain_0 = 0^64; a linear chain, not a Merkle tree",
+ "chain_head": "69af0d13f249ce6f801088e73e0d17598403b7059010914e70a08c39d41b460d",
  "merkle_head": "69af0d13f249ce6f801088e73e0d17598403b7059010914e70a08c39d41b460d",
+ "merkle_tree": "RFC 9162 section 2.1 tree hash over the raw 32-byte SHA-256 digests in document order",
+ "merkle_root_rfc9162": "d228967c46589eb8ede10b4f7bf80649b22c3c96bac8b5fbc3ea63d9c9ec280c",
  "documents": [
   {
    "year": "1993",

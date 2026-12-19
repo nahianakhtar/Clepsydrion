@@ -17,8 +17,11 @@ res["stl"] = {"triangles": n, "vertices": len(V), "edges": E, "euler_chi": chi, 
 dxf = out / br["exports"]["exDxf"]["file"]; doc = ezdxf.readfile(dxf); aud = doc.audit()
 cnt = collections.Counter(e.dxftype() for e in doc.modelspace())
 res["dxf"] = {"version": doc.dxfversion, "entities": dict(cnt), "layers": sorted(l.dxf.name for l in doc.layers), "audit_errors": len(aud.errors)}
-s = br["sizes"]
+vp = br["viewports"]
+res["browser"] = {"errors": len(br["errors"]), "viewports": len(vp), "overflow": [k for k, v in vp.items() if v["overflowX"]],
+                  "small_targets": sum(r["smallCount"] for v in vp.values() for r in v["views"].values()),
+                  "kernel_vs_mpmath": br["kernel"], "merkle_root_matches": br["merkle"]["root"] == br["merkle"]["published"]}
 res["pass"] = bool(oriented and unit and chi == 2 and doc.dxfversion == "AC1009" and cnt["3DFACE"] > 0 and not aud.errors
-                   and all(v["fits"] and v["fontSG"] and v["fontJB"] and v["bg"] == "rgb(11, 16, 23)" and min(v["colors"].values()) > 8 for v in s.values())
-                   and not br["errors"] and br["interact"]["yawChanged"] and br["interact"]["flowAdvanced"])
+                   and not br["errors"] and not res["browser"]["overflow"] and res["browser"]["small_targets"] == 0
+                   and all(e < 1e-7 for e in br["kernel"].values()) and res["browser"]["merkle_root_matches"])
 print(json.dumps(res, indent=1))

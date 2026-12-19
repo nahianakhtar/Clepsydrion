@@ -1,0 +1,18 @@
+{
+ "machine": "x86_64, 4 cores",
+ "python": "3.13.18",
+ "sqlite": "3.53.1",
+ "store_write_one_transaction_s": 0.023264103999736108,
+ "per_row_commit_wal_full_s": 0.670432451999659,
+ "per_row_commit_wal_normal_s": 0.11708339799997702,
+ "range_count_with_index_us": 3.9517250002063524,
+ "range_count_without_index_us": 370.6636950005304,
+ "merkle_root_s": 0.010642039000231307,
+ "inclusion_proof_hashes": 14,
+ "inclusion_proof_bytes": 448,
+ "chain_proof_bytes": 400576,
+ "z_vectorised_us_per_point": 0.1939563499945507,
+ "z_scalar_us_per_point": 86.65152750018024,
+ "z_speedup": 446.7578787836271,
+ "note": "minimum of repeated runs; single machine; not a benchmark of SQLite or numpy in general"
+}

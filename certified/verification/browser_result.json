@@ -1,69 +1,774 @@
 {
- "sizes": {
-  "1280x720": {
-   "innerH": 720,
-   "appH": 720,
-   "scrollH": 720,
-   "scrollW": 1280,
-   "innerW": 1280,
-   "bg": "rgb(11, 16, 23)",
-   "fontSG": true,
-   "fontJB": true,
-   "headFont": "\"Space Grotesk\", system-ui, sans-serif",
-   "colors": {
-    "relief": 416,
-    "z": 14,
-    "psi": 17
+ "viewports": {
+  "1440x900_dark": {
+   "views": {
+    "overview": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      19
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      120
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      19
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      27
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
    },
-   "lehmerRows": 6,
-   "tests": 3,
-   "fits": true
+   "overflowX": false,
+   "screenshot": "app_1440x900_dark.png"
   },
-  "1600x960": {
-   "innerH": 960,
-   "appH": 960,
-   "scrollH": 960,
-   "scrollW": 1600,
-   "innerW": 1600,
-   "bg": "rgb(11, 16, 23)",
-   "fontSG": true,
-   "fontJB": true,
-   "headFont": "\"Space Grotesk\", system-ui, sans-serif",
-   "colors": {
-    "relief": 671,
-    "z": 16,
-    "psi": 31
+  "1440x900_light": {
+   "views": {
+    "overview": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      20
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      124
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      20
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      27
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 1440,
+     "innerW": 1440,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
    },
-   "lehmerRows": 6,
-   "tests": 3,
-   "fits": true
+   "overflowX": false,
+   "screenshot": "app_1440x900_light.png"
   },
-  "1920x1080": {
-   "innerH": 1080,
-   "appH": 1080,
-   "scrollH": 1080,
-   "scrollW": 1920,
-   "innerW": 1920,
-   "bg": "rgb(11, 16, 23)",
-   "fontSG": true,
-   "fontJB": true,
-   "headFont": "\"Space Grotesk\", system-ui, sans-serif",
-   "colors": {
-    "relief": 711,
-    "z": 27,
-    "psi": 33
+  "940x900_dark": {
+   "views": {
+    "overview": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      15
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      125
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      12
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      21
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
    },
-   "lehmerRows": 6,
-   "tests": 3,
-   "fits": true
+   "overflowX": false,
+   "screenshot": "app_940x900_dark.png"
+  },
+  "940x900_light": {
+   "views": {
+    "overview": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      16
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      126
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      13
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      22
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 940,
+     "innerW": 940,
+     "bodyScrollH": 900,
+     "innerH": 900,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
+   },
+   "overflowX": false,
+   "screenshot": "app_940x900_light.png"
+  },
+  "768x1024_dark": {
+   "views": {
+    "overview": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      14
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      144
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      22
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      20
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
+   },
+   "overflowX": false,
+   "screenshot": "app_768x1024_dark.png"
+  },
+  "768x1024_light": {
+   "views": {
+    "overview": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      15
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      154
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      23
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      20
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 768,
+     "innerW": 768,
+     "bodyScrollH": 1024,
+     "innerH": 1024,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
+   },
+   "overflowX": false,
+   "screenshot": "app_768x1024_light.png"
+  },
+  "390x844_dark": {
+   "views": {
+    "overview": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      18
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      73
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      15
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      10
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
+   },
+   "overflowX": false,
+   "screenshot": "app_390x844_dark.png"
+  },
+  "390x844_light": {
+   "views": {
+    "overview": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      19
+     ],
+     "overlaps": 0
+    },
+    "strip": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      69
+     ],
+     "overlaps": 0
+    },
+    "hardy": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      15
+     ],
+     "overlaps": 0
+    },
+    "zeros": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "lehmer": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "tests": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    },
+    "explicit": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [
+      10
+     ],
+     "overlaps": 0
+    },
+    "provenance": {
+     "scrollW": 390,
+     "innerW": 390,
+     "bodyScrollH": 844,
+     "innerH": 844,
+     "smallTargets": [],
+     "smallCount": 0,
+     "canvasColours": [],
+     "overlaps": 0
+    }
+   },
+   "overflowX": false,
+   "screenshot": "app_390x844_light.png"
   }
  },
  "errors": [],
- "interact": {
-  "yawChanged": true,
-  "flowAdvanced": true,
-  "zCenterFromLehmer": "7005.08",
-  "nLab": "N = 3162"
+ "kernel": {
+  "1000": 3.247233404390926e-8,
+  "10000": 2.416725153331356e-10,
+  "7005.06": 1.2509950701213024e-9
+ },
+ "merkle": {
+  "root": "046d8f466b9f019e9466b2586c11578dbaa31455fd4c58410827f5c82aca56c2",
+  "published": "046d8f466b9f019e9466b2586c11578dbaa31455fd4c58410827f5c82aca56c2",
+  "ms": 175
+ },
+ "selectedRow": "Zero 6,709t7005.0628661749gap to next0.037698normalised0.042098Lehmer pairyes\n        Merkle inclusionproof length14 hashesroot046d8f466b9f019e\n        This row is in the published table.",
+ "commandOpen": true,
+ "afterCommand": {
+  "view": "hardy",
+  "c": 7005.08
  },
  "exports": {
   "exStl": {
@@ -73,14 +778,6 @@
   "exDxf": {
    "file": "clepsydrion_relief_t10p000_z1p20.dxf",
    "bytes": 1722805
-  },
-  "exCsv": {
-   "file": "clepsydrion_zeros.csv",
-   "bytes": 214583
-  },
-  "exJson": {
-   "file": "clepsydrion_results.json",
-   "bytes": 105860
   }
  }
 }

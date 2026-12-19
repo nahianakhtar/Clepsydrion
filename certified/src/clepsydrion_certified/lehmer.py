@@ -4,8 +4,11 @@ For consecutive ordinates gamma_k < gamma_{k+1} with gap D, CSV define
     g(k) = sum_{n not in {k, k+1}} [ (gamma_n - gamma_k)^{-2} + (gamma_n - gamma_{k+1})^{-2} ],
 the sum running over all real zeros of Xi, that is over +gamma_n and -gamma_n.
 The pair is a Lehmer pair when D^2 g(k) < 4/5. Zeros above the enumeration
-height T are replaced by the density integral int_T^inf log(t/2pi)/(2pi) (t-u)^{-2} dt,
-bounded by log(T/2pi) / (2 pi (T - u)).
+height T are replaced by the approximation log(T/2pi) / (2 pi (T - u)) to the density
+integral int_T^inf log(t/2pi)/(2pi) (t-u)^{-2} dt. This is an approximation, not a bound: the
+density grows with t, so the integral exceeds it slightly, and the rigorous tail lemma of
+Csordas, Odlyzko, Smith and Varga (1993) applies only from about 3e8. The pair count is therefore
+a numerical classification; it is 667, 667 and 666 when the tail term is dropped, kept or doubled.
 """
 
 from __future__ import annotations

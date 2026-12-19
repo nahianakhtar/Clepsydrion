@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\pdfvariable suppressoptionalinfo 767\relax
+\pdfvariable omitcidset 1\relax
+\usepackage[a4paper,margin=2.5cm,top=2.5cm,bottom=2.7cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}[Ligatures={NoCommon},RawFeature={-tlig}]
+\setmathfont{Latin Modern Math}
+\setmonofont[Scale=0.86,RawFeature={-tlig}]{Latin Modern Mono}
+\usepackage{graphicx,booktabs,microtype,tabularx,array}
+\usepackage[hidelinks,pdfcreator={},pdfproducer={},pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfinfo={}]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\input{numbers.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries From Floating Point to Certificate:\\[0.2em] A Verification Ladder for Tables of Zeta Zeros}\\[1em]
+{\large Nahian Akhtar}\\[0.2em]
+{\normalsize Subvenyx Systems International}
+\end{center}
+
+\begin{abstract}
+\noindent A table of zeros of the Riemann zeta function is only as trustworthy as the weakest step between the first floating-point estimate and the published file. A five-rung ladder is described in which each rung carries its own evidence: a double-precision Riemann-Siegel evaluator checked against Gabcke's proved remainder bound, multiprecision polishing inside sign-change brackets, a zero count proved by Turing's method with Trudgian's constants, enclosures of every ordinate in ball arithmetic, and publication under an RFC 9162 Merkle root so that a reader can verify one row without the rest. The ladder is applied to all 12,519 zeros below height 12,000. A defect in the released evaluator, which built one correction term from the wrong derivative, passed every check written against a heuristic tolerance and failed at once against the proved bound; it serves as the case study. Measured costs show that commits, not inserts, dominate SQLite storage, that one inclusion proof needs 14 hashes where a linear chain needs 12,518, and that a single core running Arb finishes the whole table in about a minute, so remote computation is a design for greater heights rather than a need at this one.
+\end{abstract}
+
+\section{Introduction}
+
+Every published table of zeta zeros rests on a chain of steps, and a reader usually sees only the last one. Our companion paper uses 12,519 zeros to test three predictions \cite{companion}. This paper is about the chain. We arrange it as a ladder of five rungs, each with a stated claim and the evidence that supports it, and we describe what the code did before this work as well as what it does now, because a referee of software should be able to tell the two apart.
+
+The organizing example is a defect. The released evaluator computed the correction term $C_2$ of the Riemann-Siegel formula with the fourth derivative of $\Psi$ where Siegel's formula has the sixth \cite{siegel,bbc2000}. Every check in the original suite passed, because those checks compared against \texttt{mpmath} with a tolerance of $5a^{-7/2}$, $a = \sqrt{t/2\pi}$, an estimate with no proof behind it. A single check against Gabcke's proved bound for the same truncation would have failed at every height above 200. Section~\ref{sec:rung1} gives the numbers. The general point is the one McKeeman made about differential testing \cite{mckeeman}: a comparison is only as strong as the rule that decides when two answers disagree.
+
+\section{What the engine contained before this work}
+
+Table~\ref{tab:inventory} lists, for each concern, the state of the code at the release and the work described here. We keep the left column because it is what earlier documents described.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+Concern & At release & Now\\\midrule
+Evaluator check & 5 to 15 points against \texttt{mpmath}, tolerance $5a^{-7/2}$ & 400 random heights against Gabcke's bound; Arb as a second oracle\\
+Zero count & \texttt{mpmath.nzeros}, which at this height reads a stored list of exceptions to Rosser's rule & Turing's inequality with Trudgian's constants, plus Arb's rigorous count\\
+Ordinates & float64 printed to ten decimals & Arb enclosures; correctly rounded table\\
+Integrity & one SHA-256 over the zero text; a linear hash chain over 12 source PDFs, stored under the name \texttt{merkle\_head} & SHA-256 of file bytes; RFC 9162 Merkle tree over zero rows and over the corpus\\
+Storage & SQLite (WAL, FTS5) for the literature index only; \texttt{.npy} checkpoints & SQLite result store keyed by a run hash, one transaction per table\\
+Batching & 200,000-point numpy blocks; four worker processes & unchanged, measured\\
+Remote work & none & a design, not measured\\\bottomrule
+\end{tabularx}
+\caption{The engine before and after this work.}\label{tab:inventory}
+\end{table}
+
+\section{Rung 1: a fast evaluator under a proved bound}\label{sec:rung1}
+
+The evaluator computes Hardy's $Z(t)$ by the Riemann-Siegel formula with the corrections $C_0, C_1, C_2$, all in double precision. The coefficients are tabulated once at 40 digits on 1,201 points of $[0, 1]$ and interpolated by a cubic spline with SciPy's default not-a-knot end conditions. Gabcke proved that for $t \ge 200$ the error after $C_2$ is below $0.011\,t^{-7/4}$ \cite{gabcke}, as quoted in \cite[p.~260]{bbc2000}. That bound is the acceptance rule. On \numkernelsamples{} random heights in $[200, 12000]$ the largest ratio of measured error to bound is \numkernelmaxratio{} and the median is \numkernelmedianratio. The phase $\theta(t)$ now uses its Stirling series through $t^{-9}$; its truncation error is below $10^{-13}$ for $t \ge 10$, and double-precision rounding of a number of its size adds about $4\cdot10^{-12}$ at $t = 12000$.
+
+With the defect in place the same check reads differently. At $t = 1000$ the error was $1.66\cdot10^{-6}$, 27 times the bound; at $t = 10000$ it was $7.09\cdot10^{-7}$, 645 times the bound and larger than the error left after $C_1$ alone. The heuristic tolerance $5a^{-7/2}$ was between 18 and 420 times larger than the defect over $100 \le t \le 10000$, which is why nothing failed.
+
+Three properties make a check against a proved bound strong. It cannot be tuned after the fact. Its margin is known: over 470 sampled heights the corrected evaluator never exceeds 0.82 of the bound. And it fails in the right place: a wrong derivative in $C_2$ moves the error by orders of magnitude, while a correct evaluator cannot cross the bound. The oracles are not fully independent. The coefficient tables and \texttt{mpmath.siegelz} both rest on the Riemann-Siegel expansion, and only Arb, with its proved enclosures, is a separate code base with separate error analysis \cite{johansson,ariasdereyna}.
+
+\section{Rung 2: multiprecision polishing}
+
+Sign changes of $Z$ on a grid of step 0.01 are refined by Brent's method in double precision and then polished with \texttt{mpmath} at 22 digits inside a bracket where $Z$ changes sign. The bracket half-width is $\max(2\cdot10^{-4}, 0.05a^{-7/2})$, widened up to four times if needed. Because the polished value comes from an independent evaluation inside a verified sign change, the published ordinates never carry the evaluator's error. This is why the defect left no trace in the table: a rerun with the corrected evaluator reproduced the released zero file byte for byte and all three test verdicts unchanged.
+
+Polishing is the expensive rung. The full run takes 32 minutes of wall time and 118 minutes of processor time on four cores of our build machine. Results are checkpointed in blocks of 1,000 zeros. A checkpoint is reused only if every cached ordinate lies inside the bracket of its new double-precision root; the first version of that rule also demanded that no cached value equal its input, and the corrected evaluator broke it, because its roots sometimes coincide with their polished values to the last bit. The rule now asks only that the block as a whole differs from its input.
+
+\section{Rung 3: a proved count}
+
+Sign changes give a lower bound for the number $N(T)$ of zeros with $0 < \gamma \le T$. Turing's method supplies the upper bound \cite{turing}. With $S(t) = N(t) - \theta(t)/\pi - 1$, Trudgian proved $|\int_{t_1}^{t_2} S(t)\,dt| \le 2.067 + 0.059\log t_2$ for $t_2 > t_1 > 168\pi$ \cite{trudgian}. If $F$ counts the zeros found in $(T, T + h]$, then
+\[
+N(T) \le \frac1h\Bigl[2.067 + 0.059\log(T + h) + \int_T^{T + h}\Bigl(\frac{\theta(t)}{\pi} + 1\Bigr)dt - \int_T^{T + h}F(t)\,dt\Bigr].
+\]
+The implementation integrates $\theta$ with \texttt{mpmath} quadrature at 25 digits and finds the zeros above $T$ by sign changes. A zero missed above $T$ makes $F$ smaller and the bound larger, so the estimate errs only on the safe side. With $h = \numturingwindow$ the bound at $T = 12000$ is \numturingbound; since sign changes give 12,519, the count is exactly 12,519. No library table is involved. The routine also reproduces $N(600) = 341$ from zeros 342 to 380, which serves as its unit check.
+
+\section{Rung 4: enclosures}
+
+Arb returns each zero as $\tfrac12 + i\gamma$ with $\gamma$ a ball whose radius is a proved error bound \cite{johansson}. FLINT's routines count zeros with Turing's method and isolate them with the Riemann-Siegel formula under the error bounds of Arias de Reyna \cite{ariasdereyna}. At 96-bit precision the largest radius over our range is \numarbmaxrad, Arb's count is \numarbcount, and the whole computation takes about \numarbseconds{} seconds on one core. The count agrees.
+
+Comparison with the released table found a defect of a different kind. Every printed ordinate lies within \numarbmaxdev{} of its ball, but \numarboffrows{} of the 12,519 lines are not correctly rounded in the tenth decimal, because they were printed from double-precision values. The repair is small. The certification script now checks that no ball straddles a rounding midpoint before writing a correctly rounded table, and that table is the one we publish.
+
+\section{Rung 5: publication under a Merkle root}
+
+A single SHA-256 digest of a table proves that a file is unchanged, but a reader who wants to check one zero must download all of them. A Merkle tree removes that cost \cite{merkle}. We use the tree hash of RFC 9162 \cite{rfc9162}: leaves are hashed with a prefix byte 0x00 and interior nodes with 0x01, a separation the RFC requires for second-preimage resistance, and the split point is the largest power of two below the number of leaves. An inclusion proof has at most $\lceil\log_2 n\rceil$ hashes and a consistency proof at most $\lceil\log_2 n\rceil + 1$.
+
+For our table of $n = 12519$ rows, one inclusion proof has \numproofhashes{} hashes, or \numproofbytes{} bytes, where the old linear chain would need 12,518 hashes, or \numchainbytes{} bytes. The root of the published table is \texttt{\numtableroot}. The literature corpus keeps its chain head for continuity and gains an RFC 9162 root, \texttt{\numcorpusroot}, which an independent script computed before our implementation existed and which our implementation reproduces. The desktop client recomputes the root from all 12,519 rows in its own SHA-256 code and verifies the inclusion proof of any row a user selects.
+
+\section{Storage and batching}
+
+\emph{SQLite.} The result store writes the table and its Merkle root to one SQLite file per run, in write-ahead-log mode with full synchronisation, in a single transaction. A run key, the SHA-256 of the parameters, lets a later run with identical inputs reuse the table after checking its root. Commits cost; inserts are cheap. SQLite's documentation says as much \cite{sqlitefaq}. On our build machine (\numbenchmachine, SQLite \numbenchsqlite) writing all 12,519 rows in one transaction took \numbenchwriteone{} s, against \numbenchrowfull{} s with one commit per row under full synchronisation and \numbenchrownormal{} s under normal synchronisation. A range count over the ordinates took \numbenchidx{} \textmu s with an index and \numbenchnoidx{} \textmu s without. Write-ahead logging does not work over a network file system. Hence one file per machine.
+
+\emph{Batching.} Evaluating $Z$ on a numpy array costs \numbenchzvec{} \textmu s per point, against \numbenchzone{} \textmu s for one call per point, a factor of \numbenchzspeed. Polishing runs in four processes over blocks of 1,000 zeros, which also bounds the work lost to an interruption.
+
+\emph{Remote work.} The engine has no network code. A remote worker would receive blocks keyed by their hash and return results that the local store accepts only after checking them against the Merkle tree. Little's law says how many blocks must be in flight to hide a round trip \cite{little}, and Dean and Barroso explain why blocks should stay small and requests be hedged \cite{deanbarroso}. We measured none of this, and at this height there is nothing to gain: Arb finishes the whole table on one core in about \numarbseconds{} seconds, far less than our own pipeline. The design matters only at heights where a single machine no longer suffices.
+
+\section{The interface}
+
+The desktop client and its web twin share one code base: a static page that reads the certified data and never evaluates $\zeta$ in the critical strip, only $Z(t)$ on the line with the same $C_0, C_1, C_2$ tables as the Python evaluator. Against \texttt{mpmath} its values differ by $3.2\cdot10^{-8}$ at $t = 1000$, $1.3\cdot10^{-9}$ at $t = 7005.06$ and $2.4\cdot10^{-10}$ at $t = 10000$, the same as the Python evaluator. The layout follows Apple's guidance for split views: a sidebar, the content, and an inspector, with translucent material only on the navigation layer and never on the data \cite{hig}. Colours are defined in OKLCH; each of the 34 pairs of text and background colours in the light and dark schemes reaches a WCAG contrast ratio of at least 7:1 and an APCA lightness contrast of at least 75 \cite{wcag}. An automated browser run at window widths of 1440, 940, 768 and 390 pixels, in both schemes, finds no horizontal overflow, no control smaller than 44 pixels and no console error.
+
+\section{Limitations}
+
+The polishing step and the coefficient tables share \texttt{mpmath}, so the evaluator check is a comparison between implementations of one formula; Arb is the independent rung. The Turing bound depends on Trudgian's constants as published, which we did not re-derive. The timings describe one virtual machine and are not benchmarks of SQLite or numpy in general. The remote design is untested. The literature corpus is described by its hashes, but the twelve source PDFs are not redistributed, so a reader must fetch them to recompute the chain.
+
+\section{Availability}
+
+Code and data are in the public repository \url{https://github.com/nahianakhtar/Clepsydrion}, folder \texttt{certified} on the branch \texttt{certified-\allowbreak 12519-\allowbreak edition}. The modules \texttt{merkle.py}, \texttt{turing.py}, \texttt{store.py} and \texttt{differential.py} implement rungs 3 and 5, the store and the evaluator check; \texttt{verification/arb\_certify.py} implements rung 4; \texttt{paper/bench.py} produces every timing above; and \texttt{paper/vectors.py} recomputes the other numbers.
+
+\begin{thebibliography}{99}\small
+\bibitem{companion} N. Akhtar, Three pre-registered tests on the first 12,519 zeros of the Riemann zeta function, companion paper, 2026.
+\bibitem{siegel} C. L. Siegel, \"Uber Riemanns Nachla\ss{} zur analytischen Zahlentheorie, \emph{Quellen und Studien zur Geschichte der Mathematik} B 2 (1932), 45-80; reprinted in \emph{Gesammelte Abhandlungen}, Springer, 1966, \href{https://doi.org/10.1007/978-3-662-28697-5_18}{doi:10.1007/978-3-662-28697-5\_18}.
+\bibitem{bbc2000} J. M. Borwein, D. M. Bradley, R. E. Crandall, Computational strategies for the Riemann zeta function, \emph{J. Comput. Appl. Math.} 121 (2000), 247-296, \href{https://doi.org/10.1016/S0377-0427(00)00336-8}{doi:10.1016/S0377-0427(00)00336-8}.
+\bibitem{mckeeman} W. M. McKeeman, Differential testing for software, \emph{Digital Technical Journal} 10 (1998), 100-107.
+\bibitem{gabcke} W. Gabcke, Neue Herleitung und explizite Restabsch\"atzung der Riemann-Siegel-Formel, dissertation, G\"ottingen, 1979, \url{http://hdl.handle.net/11858/00-1735-0000-0022-6013-8}.
+\bibitem{johansson} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281-1292, \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+\bibitem{ariasdereyna} J. Arias de Reyna, High precision computation of Riemann's zeta function by the Riemann-Siegel formula, I, \emph{Math. Comp.} 80 (2011), 995-1009, \href{https://doi.org/10.1090/S0025-5718-2010-02426-3}{doi:10.1090/S0025-5718-2010-02426-3}.
+\bibitem{turing} A. M. Turing, Some calculations of the Riemann zeta-function, \emph{Proc. London Math. Soc.} (3) 3 (1953), 99-117, \href{https://doi.org/10.1112/plms/s3-3.1.99}{doi:10.1112/plms/s3-3.1.99}.
+\bibitem{trudgian} T. Trudgian, Improvements to Turing's method, \emph{Math. Comp.} 80 (2011), 2259-2279, \href{https://doi.org/10.1090/S0025-5718-2011-02470-1}{doi:10.1090/S0025-5718-2011-02470-1}.
+\bibitem{merkle} R. C. Merkle, A digital signature based on a conventional encryption function, in \emph{Advances in Cryptology, CRYPTO '87}, Lecture Notes in Computer Science, Springer, 1988, 369-378, \href{https://doi.org/10.1007/3-540-48184-2_32}{doi:10.1007/3-540-48184-2\_32}.
+\bibitem{rfc9162} B. Laurie, E. Messeri, R. Stradling, Certificate Transparency Version 2.0, RFC 9162, 2021, \href{https://doi.org/10.17487/RFC9162}{doi:10.17487/RFC9162}.
+\bibitem{sqlitefaq} SQLite Consortium, Frequently asked questions, item 19, \url{https://www.sqlite.org/faq.html}, retrieved 2026-12-19.
+\bibitem{little} J. D. C. Little, A proof for the queuing formula $L = \lambda W$, \emph{Oper. Res.} 9 (1961), 383-387, \href{https://doi.org/10.1287/opre.9.3.383}{doi:10.1287/opre.9.3.383}.
+\bibitem{deanbarroso} J. Dean, L. A. Barroso, The tail at scale, \emph{Commun. ACM} 56 (2013), 74-80, \href{https://doi.org/10.1145/2408776.2408794}{doi:10.1145/2408776.2408794}.
+\bibitem{hig} Apple Inc., Human Interface Guidelines: Materials, Split views, Sidebars, \url{https://developer.apple.com/design/human-interface-guidelines/}, retrieved 2026-12-19.
+\bibitem{wcag} World Wide Web Consortium, Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation, 2023, \url{https://www.w3.org/TR/WCAG22/}.
+\end{thebibliography}
+\end{document}

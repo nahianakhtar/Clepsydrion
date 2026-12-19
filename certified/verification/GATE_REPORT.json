@@ -25,76 +25,182 @@
    "pass": true,
    "detail": {
     "README.md": [
-     1.19,
-     12
+     1.265,
+     20
+    ],
+    "paper/methods.tex": [
+     0.649,
+     94
     ],
     "paper/article.tex": [
-     0.866,
-     83
+     0.854,
+     106
     ],
     "paper/paper.tex": [
-     0.627,
-     134
+     0.613,
+     139
     ]
    }
   },
   "G7_contrast": {
    "pass": true,
    "detail": {
-    "ink on #0B1017": {
-     "wcag": 16.27,
-     "apca_Lc": -95.6
+    "dark text on bg": {
+     "wcag": 17.31,
+     "apca_Lc": -100.0
     },
-    "ink on #101924": {
-     "wcag": 15.1,
-     "apca_Lc": -94.8
+    "dark text on surface": {
+     "wcag": 15.87,
+     "apca_Lc": -99.2
     },
-    "ink-2 on #0B1017": {
-     "wcag": 12.36,
-     "apca_Lc": -77.6
+    "dark text on surface-2": {
+     "wcag": 14.32,
+     "apca_Lc": -97.9
     },
-    "ink-2 on #101924": {
-     "wcag": 11.47,
-     "apca_Lc": -76.9
+    "dark text on selected": {
+     "wcag": 12.3,
+     "apca_Lc": -95.7
     },
-    "cryo-text on #0B1017": {
-     "wcag": 11.95,
-     "apca_Lc": -75.9
+    "dark text-2 on bg": {
+     "wcag": 13.31,
+     "apca_Lc": -82.1
     },
-    "cryo-text on #101924": {
-     "wcag": 11.09,
-     "apca_Lc": -75.2
+    "dark text-2 on surface": {
+     "wcag": 12.2,
+     "apca_Lc": -81.3
     },
-    "gilt-text on #0B1017": {
-     "wcag": 12.09,
-     "apca_Lc": -76.3
+    "dark text-2 on surface-2": {
+     "wcag": 11.01,
+     "apca_Lc": -80.0
     },
-    "gilt-text on #101924": {
+    "dark text-2 on selected": {
+     "wcag": 9.46,
+     "apca_Lc": -77.8
+    },
+    "dark accent-text on bg": {
+     "wcag": 13.56,
+     "apca_Lc": -83.4
+    },
+    "dark accent-text on surface": {
+     "wcag": 12.43,
+     "apca_Lc": -82.6
+    },
+    "dark accent-text on surface-2": {
      "wcag": 11.22,
-     "apca_Lc": -75.6
+     "apca_Lc": -81.3
     },
-    "button on #60DDF5": {
-     "wcag": 11.95,
-     "apca_Lc": 76.6
+    "dark accent-text on selected": {
+     "wcag": 9.64,
+     "apca_Lc": -79.1
     },
-    "brand_hue_used_as_css_text_colour": 0
+    "dark gold-text on bg": {
+     "wcag": 13.71,
+     "apca_Lc": -84.1
+    },
+    "dark gold-text on surface": {
+     "wcag": 12.57,
+     "apca_Lc": -83.2
+    },
+    "dark gold-text on surface-2": {
+     "wcag": 11.34,
+     "apca_Lc": -82.0
+    },
+    "dark gold-text on selected": {
+     "wcag": 9.74,
+     "apca_Lc": -79.7
+    },
+    "dark on-accent on accent-fill": {
+     "wcag": 14.25,
+     "apca_Lc": 83.8
+    },
+    "light text on bg": {
+     "wcag": 16.9,
+     "apca_Lc": 99.9
+    },
+    "light text on surface": {
+     "wcag": 18.14,
+     "apca_Lc": 104.8
+    },
+    "light text on surface-2": {
+     "wcag": 15.89,
+     "apca_Lc": 95.8
+    },
+    "light text on selected": {
+     "wcag": 15.05,
+     "apca_Lc": 92.3
+    },
+    "light text-2 on bg": {
+     "wcag": 11.0,
+     "apca_Lc": 92.2
+    },
+    "light text-2 on surface": {
+     "wcag": 11.81,
+     "apca_Lc": 97.1
+    },
+    "light text-2 on surface-2": {
+     "wcag": 10.35,
+     "apca_Lc": 88.1
+    },
+    "light text-2 on selected": {
+     "wcag": 9.8,
+     "apca_Lc": 84.5
+    },
+    "light accent-text on bg": {
+     "wcag": 8.27,
+     "apca_Lc": 84.7
+    },
+    "light accent-text on surface": {
+     "wcag": 8.88,
+     "apca_Lc": 89.7
+    },
+    "light accent-text on surface-2": {
+     "wcag": 7.78,
+     "apca_Lc": 80.6
+    },
+    "light accent-text on selected": {
+     "wcag": 7.37,
+     "apca_Lc": 77.1
+    },
+    "light gold-text on bg": {
+     "wcag": 8.81,
+     "apca_Lc": 86.6
+    },
+    "light gold-text on surface": {
+     "wcag": 9.46,
+     "apca_Lc": 91.5
+    },
+    "light gold-text on surface-2": {
+     "wcag": 8.28,
+     "apca_Lc": 82.5
+    },
+    "light gold-text on selected": {
+     "wcag": 7.84,
+     "apca_Lc": 78.9
+    },
+    "light on-accent on accent-fill": {
+     "wcag": 7.87,
+     "apca_Lc": -90.0
+    }
    }
   },
   "G8_provenance": {
    "pass": true,
    "detail": {
     "docs": 12,
-    "head": "69af0d13f249ce6f801088e73e0d17598403b7059010914e70a08c39d41b460d",
-    "mismatch": []
+    "chain_head": "69af0d13f249ce6f801088e73e0d17598403b7059010914e70a08c39d41b460d",
+    "merkle_root_rfc9162": "d228967c46589eb8ede10b4f7bf80649b22c3c96bac8b5fbc3ea63d9c9ec280c",
+    "mismatch": [],
+    "pdf_files_present": false,
+    "note": "without the PDFs the chain is recomputed from the recorded digests"
    }
   },
   "G9_build": {
    "pass": true,
    "detail": {
     "browser_verify.log": "}",
-    "pytest.log": "36 passed in 34.31s",
-    "ruff.log": "13 files already formatted",
-    "mypy.log": "Success: no issues found in 13 source files"
+    "pytest.log": "55 passed in 28.33s",
+    "ruff.log": "All checks passed!",
+    "mypy.log": "Success: no issues found in 18 source files"
    }
   }
  }

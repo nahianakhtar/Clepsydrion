@@ -39,9 +39,16 @@ for cid, c in tfs.items():
     norm = math.sqrt(sum(v * v for v in ws.values())) or 1.0
     con.executemany("INSERT INTO tfidf VALUES(?,?,?)", [(cid, w, v / norm) for w, v in ws.items()])
 con.execute("CREATE TABLE meta(k TEXT PRIMARY KEY, v TEXT)")
-con.executemany("INSERT INTO meta VALUES(?,?)", [("merkle_head", prev), ("rrf_k", "60"), ("chunks", str(N)), ("docs", str(len(log)))])
+sys.path.insert(0, str(root.parent / "src"))
+from clepsydrion_certified import merkle  # noqa: E402
+tree_root = merkle.root([bytes.fromhex(m["sha256"]) for m in manifest]).hex()
+con.executemany("INSERT INTO meta VALUES(?,?)", [("chain_head", prev), ("merkle_root_rfc9162", tree_root), ("rrf_k", "60"), ("chunks", str(N)), ("docs", str(len(log)))])
 con.commit(); con.close()
-json.dump({"ordering": "chronological by publication year", "hash_chain": "chain_i = SHA256(chain_{i-1} || sha256_i), chain_0 = 0^64", "merkle_head": prev, "documents": manifest}, open(root / "MANIFEST.json", "w"), indent=1)
+json.dump({"ordering": "chronological by publication year",
+           "hash_chain": "chain_i = SHA256(chain_{i-1} || sha256_i), chain_0 = 0^64; a linear chain, not a Merkle tree",
+           "chain_head": prev, "merkle_head": prev,
+           "merkle_tree": "RFC 9162 section 2.1 tree hash over the raw 32-byte SHA-256 digests in document order",
+           "merkle_root_rfc9162": tree_root, "documents": manifest}, open(root / "MANIFEST.json", "w"), indent=1)
 with open(root / "MANIFEST.sha256", "w") as f:
     for m in manifest: f.write(f"{m['sha256']}  pdf/{m['file']}\n")
 print("docs", len(log), "chunks", N, "head", prev[:16])

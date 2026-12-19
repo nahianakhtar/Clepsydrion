@@ -1,0 +1,13 @@
+{
+ "arb_zeta_nzeros_12000": 12519,
+ "table_rows": 12519,
+ "count_match": true,
+ "max_ball_radius": 2.067980146849683e-25,
+ "max_abs_table_minus_arb": 5.086021599397213e-11,
+ "rows_not_correctly_rounded": 37,
+ "balls_strictly_increasing_and_disjoint": true,
+ "arb_seconds": 83.7,
+ "balls_straddling_a_rounding_midpoint": 0,
+ "sha256_input_file_bytes": "24d8b75d61190196a61c184fae550c3cbba66575987b26943f4634f6082a9255",
+ "sha256_correctly_rounded_file_bytes": "9a0da2a62ee7a9a451597173fb88f462993dba35904a47e7cd17b9d7d7fce5c0"
+}

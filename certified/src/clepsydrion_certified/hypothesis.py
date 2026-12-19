@@ -42,6 +42,15 @@ CAL_RANGE = (10.5, 1000.5)
 TEST_RANGE = (1000.5, 10000.5)
 
 
+def gue_exact_cdf_series(eps: float) -> float:
+    """Exact GUE nearest-neighbour spacing CDF from the small-s series of the sine-kernel density,
+    p(s) = pi^2 s^2/3 - 2 pi^4 s^4/45 + pi^6 s^6/315 + O(s^8) (Mehta; Odlyzko 1987, eq. (2.23)).
+    At eps = 0.1 the truncation error is below 1e-9; reported for comparison only, H1 is unchanged.
+    """
+    p = math.pi
+    return p**2 * eps**3 / 9 - 2 * p**4 * eps**5 / 225 + p**6 * eps**7 / 2205
+
+
 def wigner_gue_cdf(eps: float) -> float:
     """GUE Wigner surmise CDF.
 
@@ -74,7 +83,8 @@ def evaluate_h1(gammas: FloatArray) -> Verdict:
             "gaps": m,
             "eps": EPS_H1,
             "observed": k,
-            "gue_expected": round(mu_g, 3),
+            "wigner_surmise_expected": round(mu_g, 3),
+            "gue_exact_expected": round(m * gue_exact_cdf_series(EPS_H1), 3),
             "gue_interval_99": [int(lo), int(hi)],
             "poisson_expected": round(mu_p, 1),
             "poisson_q005": int(p_lo),

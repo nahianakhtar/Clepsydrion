@@ -1,8 +1,9 @@
 """Certified enumeration of zeta zeros 1/2 + i gamma with 10 < gamma <= T.
 
-Sign changes of Z on a uniform grid are refined by Brent's method. Completeness
-is certified by comparing the count with mpmath.nzeros(T), which applies Turing's
-method. Cells where |Z| has a sharp local minimum without a sign change are
+Sign changes of Z on a uniform grid are refined by Brent's method. The count is compared
+with mpmath.nzeros(T), which at these heights relies on tables of exceptions to Rosser's
+rule rather than on Turing's method; turing.py supplies the independent Turing bound
+that the command line records. Cells where |Z| has a sharp local minimum without a sign change are
 subdivided, so close pairs (Lehmer pairs) narrower than the grid are recovered.
 """
 
@@ -35,7 +36,8 @@ class ZeroSet:
         return int(self.gammas.size) == self.certified_count
 
     def sha256(self) -> str:
-        text = "\n".join(f"{g:.10f}" for g in self.gammas)
+        """SHA-256 of zeros.txt as written: one '%.10f' line per zero, each ending in a newline."""
+        text = "".join(f"{g:.10f}\n" for g in self.gammas)
         return hashlib.sha256(text.encode()).hexdigest()
 
 
@@ -114,7 +116,10 @@ def polish(zs: ZeroSet, workers: int = 4, cache_dir: Path | None = None, chunk: 
             if path is not None and path.exists():
                 cached = np.load(path)
                 lim = np.array([4 * bracket_halfwidth(x) for x in seg])
-                within = bool(np.all(np.abs(cached - seg) <= lim)) and bool(np.all(cached != seg))
+                # Reuse a block when every cached ordinate lies inside the bracket of its float64 root.
+                # A block identical to its input would be unpolished, so at least one value must differ.
+                # With an accurate kernel some float64 roots equal their polished values, which is allowed.
+                within = bool(np.all(np.abs(cached - seg) <= lim)) and bool(np.any(cached != seg))
                 if cached.size == seg.size and within:
                     parts.append(cached)
                     continue

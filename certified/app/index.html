@@ -2,98 +2,150 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <title>Clepsydrion</title>
-<style>
-@font-face{font-family:"Space Grotesk";src:url("fonts/SpaceGrotesk-Variable.ttf") format("truetype");font-weight:300 700}
-@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Regular.ttf") format("truetype");font-weight:400}
-@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Bold.ttf") format("truetype");font-weight:700}
-:root{
-  --void:#0B1017; --panel:#101924; --rule:#22344A;
-  --ink:#E6EEF5; --ink-2:#C3D2DF;
-  --cryo:#38D4F2; --gilt:#D4A14B;
-  --cryo-text:#60DDF5; --gilt-text:#E7CA9A; /* text tints: brand hues reserved for graphics, text meets WCAG 7 and APCA Lc 75 */
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100vh;overflow:hidden;background:var(--void);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif}
-.app{height:100vh;display:grid;grid-template-rows:56px 1fr 30px;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
-header{grid-column:1/3;display:flex;align-items:center;gap:22px;padding:0 20px;border-bottom:1px solid var(--rule)}
-.mark{font-weight:700;letter-spacing:.32em;font-size:17px}
-.mark b{color:var(--cryo-text);font-weight:700}
-.sub{color:var(--ink-2);font-size:13px;letter-spacing:.04em}
-.facts{margin-left:auto;display:flex;gap:18px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-2)}
-.facts span em{font-style:normal;color:var(--ink)}
-main{position:relative;border-right:1px solid var(--rule);min-height:0}
-#relief{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-.hud{position:absolute;left:16px;top:14px;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.6;color:var(--ink-2);pointer-events:none}
-.hud strong{color:var(--ink);font-weight:700}
-.dock{position:absolute;left:16px;right:16px;bottom:14px;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;
-  background:rgba(16,25,36,.92);border:1px solid var(--rule);border-radius:6px;padding:10px 14px}
-label{font-size:12px;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase}
-input[type=range]{width:100%;accent-color:var(--cryo)}
-button{font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:600;color:var(--void);background:var(--cryo-text);border:0;border-radius:4px;padding:7px 12px;cursor:pointer}
-button.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
-aside{display:grid;grid-template-rows:1fr 1fr auto;min-height:0}
-section{border-bottom:1px solid var(--rule);padding:12px 16px;min-height:0;display:flex;flex-direction:column}
-h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-2);margin-bottom:6px;display:flex;justify-content:space-between}
-h2 span{font-family:"JetBrains Mono",monospace;letter-spacing:0;text-transform:none;color:var(--ink)}
-section canvas{flex:1;min-height:0;width:100%}
-.row{display:flex;gap:10px;align-items:center;margin-top:6px}
-.row input{flex:1}
-table{width:100%;border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:11.5px}
-td,th{padding:3px 4px;text-align:right;border-bottom:1px solid var(--rule)}
-th{color:var(--ink-2);font-weight:400}
-td:first-child,th:first-child{text-align:left}
-.tests{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12.5px;margin-top:8px}
-.tests b{font-family:"JetBrains Mono",monospace}
-.ok{color:var(--cryo-text)} .no{color:var(--gilt-text)}
-.exports{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-footer{grid-column:1/3;border-top:1px solid var(--rule);display:flex;align-items:center;gap:20px;padding:0 20px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-2)}
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="app">
-<header>
-  <div class="mark">CLEPS<b>Y</b>DRION</div>
-  <div class="sub">4D cryo CAD for the critical strip of the Riemann zeta function</div>
-  <div class="facts"><span>zeros <em id="fZeros"></em></span><span>T <em id="fT"></em></span><span>chain <em id="fHash"></em></span></div>
-</header>
-<main>
-  <canvas id="relief" aria-label="Relief of log10 |zeta(sigma + i t)| over the critical strip"></canvas>
-  <div class="hud">
-    <div><strong>log10 |&#950;(&#963; + it)|</strong> over 0 &#8804; &#963; &#8804; 1</div>
-    <div>window t &#8712; [<span id="hT0"></span>, <span id="hT1"></span>]</div>
-    <div>zeros in window <span id="hZ"></span></div>
-    <div>drag to orbit, wheel to zoom</div>
-  </div>
-  <div class="dock">
-    <button id="play" class="alt" aria-pressed="false">Flow</button>
-    <div><label for="tStart">t window origin</label><input id="tStart" type="range" min="0" max="70" step="0.125" value="10"></div>
-    <div><label for="zScale">relief</label><input id="zScale" type="range" min="0.4" max="2.4" step="0.05" value="1.2"></div>
-    <div class="exports" style="margin:0"><button id="exStl">STL</button><button id="exDxf">DXF</button></div>
-  </div>
-</main>
-<aside>
-  <section>
-    <h2>Hardy Z(t), Riemann-Siegel <span id="zWin"></span></h2>
-    <canvas id="zplot"></canvas>
-    <div class="row"><label for="zCenter">t centre</label><input id="zCenter" type="range" min="20" max="11990" step="0.01" value="7005.08"><span id="zCv" style="font-family:'JetBrains Mono';font-size:12px"></span></div>
-  </section>
-  <section>
-    <h2>Explicit formula &#968;(x) <span id="nLab"></span></h2>
-    <canvas id="psiplot"></canvas>
-    <div class="row"><label for="nZeros">zeros used</label><input id="nZeros" type="range" min="1" max="4.0976" step="0.01" value="2"></div>
-  </section>
-  <section>
-    <h2>Lehmer pairs, CSV statistic below 4/5 <span id="lpN"></span></h2>
-    <table id="lp"><thead><tr><th>k</th><th>&#947;<sub>k</sub></th><th>gap</th><th>&#948;</th><th>D&#178;g(k)</th></tr></thead><tbody></tbody></table>
-    <div class="tests" id="tests"></div>
-    <div class="exports"><button class="alt" id="exCsv">Zeros CSV</button><button class="alt" id="exJson">Results JSON</button></div>
-  </section>
-</aside>
-<footer><span id="cursor">drag the relief to orbit, scroll to zoom</span><span id="stat"></span><span style="margin-left:auto">Nahian Akhtar &#183; Subvenyx Systems International</span></footer>
+<div class="window" id="window" data-inspector="open">
+  <header class="toolbar glass" role="banner">
+    <button class="tb-btn" id="sidebarToggle" type="button" aria-label="Show or hide the sidebar" aria-controls="sidebar" aria-expanded="true">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg>
+    </button>
+    <div class="title">
+      <h1>Clepsydrion</h1>
+      <p id="subtitle">Zeros of the Riemann zeta function, 0 &lt; t &le; 12000</p>
+    </div>
+    <div class="tb-spacer"></div>
+    <label class="search" for="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></svg>
+      <input id="search" type="search" placeholder="Zero number or height t" autocomplete="off" spellcheck="false" aria-describedby="searchHint">
+      <span id="searchHint" class="visually-hidden">Enter a zero number such as 6709, or a height such as t 7005.</span>
+    </label>
+    <button class="tb-btn" id="commandOpen" type="button" aria-label="Open the command menu" aria-haspopup="dialog" title="Command menu (Command K)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 1 0 2 2V14a2 2 0 1 0-2 2h8a2 2 0 1 0-2-2V6a2 2 0 1 0 2-2Z"/></svg>
+    </button>
+    <button class="tb-btn" id="inspectorToggle" type="button" aria-label="Show or hide the inspector" aria-controls="inspector" aria-expanded="true" title="Inspector (Option Command I)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M12.5 3.5v13"/></svg>
+    </button>
+  </header>
+
+  <nav class="sidebar glass" id="sidebar" aria-label="Sections">
+    <ul role="list">
+      <li><button type="button" data-view="overview" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6v4l2.5 2"/></svg><span>Overview</span></button></li>
+      <li><button type="button" data-view="strip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 14.5 7 8l3 4 2.5-3 5 5.5Z"/></svg><span>Critical strip</span></button></li>
+      <li><button type="button" data-view="hardy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10c2-6 4-6 6 0s4 6 6 0 3-4 4-2"/></svg><span>Hardy Z(t)</span></button></li>
+      <li><button type="button" data-view="zeros"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/></svg><span>Zero table</span></button></li>
+      <li><button type="button" data-view="lehmer"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="10" r="2.5"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lehmer pairs</span></button></li>
+      <li><button type="button" data-view="tests"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12v11H4z"/><path d="M7 8h6M7 11h4"/></svg><span>Hypotheses</span></button></li>
+      <li><button type="button" data-view="explicit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16h3v-3h3v-3h3V7h3V4h2"/></svg><span>Primes and zeros</span></button></li>
+      <li><button type="button" data-view="provenance"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v4M10 13v4M6 7h8v6H6z"/></svg><span>Provenance</span></button></li>
+    </ul>
+    <div class="sidebar-foot">
+      <label class="switch"><input type="checkbox" id="solidMaterials"><span>Solid backgrounds</span></label>
+    </div>
+  </nav>
+
+  <main class="content" id="content" tabindex="-1">
+    <section class="view" id="view-overview" data-title="Overview" aria-labelledby="h-overview">
+      <h2 id="h-overview">Overview</h2>
+      <p class="lede">Clepsydrion lists every zero of the Riemann zeta function with height 0 &lt; t &le; 12000, checks that none is missing, and tests three predictions that were written down before the first run.</p>
+      <dl class="figures" id="figures"></dl>
+      <figure class="card">
+        <canvas id="spark" height="140" role="img" aria-label="Hardy Z(t) from t = 10 to t = 60; each crossing of the axis is a zero."></canvas>
+        <figcaption>Hardy's Z(t) is real on the critical line. Each crossing of the axis marks a zero of zeta. The first one is at t = 14.1347.</figcaption>
+      </figure>
+    </section>
+
+    <section class="view" id="view-strip" data-title="Critical strip" aria-labelledby="h-strip" hidden>
+      <h2 id="h-strip">Critical strip</h2>
+      <p class="lede">The height of the surface is log<sub>10</sub>|&zeta;(&sigma; + it)| for 0 &le; &sigma; &le; 1. The pits on the centre line are the zeros. Drag to turn the model and scroll to zoom.</p>
+      <div class="card canvas-card"><canvas id="relief" role="img" aria-label="Relief of log10 of the absolute value of zeta over the critical strip"></canvas></div>
+      <div class="controls">
+        <label>Start of window <output id="tStartOut">10.00</output><input type="range" id="tStart" min="0" max="70" step="0.125" value="10"></label>
+        <label>Height scale <output id="zScaleOut">1.20</output><input type="range" id="zScale" min="0.4" max="2" step="0.05" value="1.2"></label>
+        <div class="buttons">
+          <button type="button" id="flow" aria-pressed="false">Play</button>
+          <button type="button" id="exStl">Export STL</button>
+          <button type="button" id="exDxf">Export DXF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-hardy" data-title="Hardy Z(t)" aria-labelledby="h-hardy" hidden>
+      <h2 id="h-hardy">Hardy Z(t)</h2>
+      <p class="lede">Computed in this window with the Riemann-Siegel formula, the same terms C<sub>0</sub>, C<sub>1</sub>, C<sub>2</sub> as the Python kernel. Gold marks a zero that belongs to a Lehmer pair.</p>
+      <div class="card canvas-card"><canvas id="zplot" role="img" aria-label="Plot of Z(t) around the chosen height"></canvas></div>
+      <div class="controls">
+        <label>Centre <output id="zCenterOut">7005.08</output><input type="range" id="zCenter" min="12" max="11998" step="0.01" value="7005.08"></label>
+        <label>Half width <output id="zHalfOut">1.20</output><input type="range" id="zHalf" min="0.3" max="6" step="0.1" value="1.2"></label>
+        <div class="buttons"><button type="button" id="goLehmer">Lehmer's pair 6709, 6710</button><button type="button" id="goFirst">First zero</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-zeros" data-title="Zero table" aria-labelledby="h-zeros" hidden>
+      <h2 id="h-zeros">Zero table</h2>
+      <p class="lede">All <span id="zeroCount">12,519</span> ordinates to ten decimals. Select a row to check it against the Merkle root.</p>
+      <div class="card table-card">
+        <div class="vhead" role="row"><span>n</span><span>t</span><span>normalised gap to next</span></div>
+        <div class="vlist" id="vlist" role="listbox" aria-label="Zeros" tabindex="0"><div class="vspace" id="vspace"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-lehmer" data-title="Lehmer pairs" aria-labelledby="h-lehmer" hidden>
+      <h2 id="h-lehmer">Lehmer pairs</h2>
+      <p class="lede">Pairs of zeros that pass the Csordas-Smith-Varga test. Each one gives a lower bound for the de Bruijn-Newman constant. Select a pair to plot it.</p>
+      <div class="card table-card">
+        <table class="grid-table" id="lehmerTable">
+          <thead><tr>
+            <th scope="col"><button type="button" data-sort="index">n</button></th>
+            <th scope="col"><button type="button" data-sort="gamma_k">t</button></th>
+            <th scope="col"><button type="button" data-sort="gap">gap</button></th>
+            <th scope="col"><button type="button" data-sort="normalized_gap">normalised gap</button></th>
+            <th scope="col"><button type="button" data-sort="statistic" aria-sort="ascending">CSV statistic</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-tests" data-title="Hypotheses" aria-labelledby="h-tests" hidden>
+      <h2 id="h-tests">Hypotheses</h2>
+      <p class="lede">Each threshold was fixed in the source code before the first run. Two of the three predictions failed, and the failures are reported as they came out.</p>
+      <div class="tests" id="tests"></div>
+    </section>
+
+    <section class="view" id="view-explicit" data-title="Primes and zeros" aria-labelledby="h-explicit" hidden>
+      <h2 id="h-explicit">Primes and zeros</h2>
+      <p class="lede">Von Mangoldt's explicit formula rebuilds the prime staircase &psi;(x) from the zeros. More zeros give sharper steps.</p>
+      <div class="card canvas-card"><canvas id="psiplot" role="img" aria-label="Exact psi of x against the sum over zeros"></canvas></div>
+      <div class="controls">
+        <label>Zeros used <output id="nZerosOut">100</output><input type="range" id="nZeros" min="0" max="4.0975" step="0.01" value="2"></label>
+      </div>
+    </section>
+
+    <section class="view" id="view-provenance" data-title="Provenance" aria-labelledby="h-provenance" hidden>
+      <h2 id="h-provenance">Provenance</h2>
+      <p class="lede">Every number on these pages can be checked again from the files in the repository.</p>
+      <dl class="ledger" id="ledger"></dl>
+    </section>
+  </main>
+
+  <aside class="inspector glass" id="inspector" aria-label="Inspector">
+    <h2 class="visually-hidden">Inspector</h2>
+    <div id="inspectorBody"></div>
+  </aside>
 </div>
+
+<dialog id="command" aria-label="Command menu">
+  <form method="dialog" class="cmd">
+    <input id="cmdInput" type="text" placeholder="Go to a section, a zero or a height" autocomplete="off" aria-controls="cmdList" aria-autocomplete="list">
+    <ul id="cmdList" role="listbox" aria-label="Commands"></ul>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

@@ -7,9 +7,11 @@ with a = sqrt(t / 2 pi), N = floor(a), p = a - N.
 The coefficient functions follow Edwards, "Riemann's Zeta Function", ch. 7:
 C0 = Psi(p) = cos(2 pi (p^2 - p - 1/16)) / cos(2 pi p),
 C1 = -Psi'''(p) / (96 pi^2),
-C2 = Psi''(p) / (64 pi^2) + Psi''''(p) / (18432 pi^4).
-The derivatives are tabulated once with mpmath at 40 digits and interpolated
-with a clamped cubic spline.
+C2 = Psi''(p) / (64 pi^2) + Psi^(6)(p) / (18432 pi^4)  (Siegel 1932, eq. (45)).
+An earlier release used Psi'''' in C2; that version still found every zero, but its
+Z(t) error exceeded Gabcke's bound for the C2 truncation by up to three orders of magnitude.
+The derivatives are tabulated once with mpmath at 40 digits on 1201 points of [0, 1] and
+interpolated with SciPy's CubicSpline (default not-a-knot end conditions).
 """
 
 from __future__ import annotations
@@ -27,7 +29,11 @@ TWO_PI = 2.0 * math.pi
 
 
 def theta(t: FloatArray | float) -> FloatArray:
-    """Riemann-Siegel theta by its Stirling expansion (absolute error below 1e-12 for t >= 10)."""
+    """Riemann-Siegel theta through the t^-9 Stirling term.
+
+    The truncation error is below 1e-13 for t >= 10; the float64 result also carries the rounding
+    error of a number of size theta(t), about 4e-12 at t = 12000.
+    """
     tt = np.asarray(t, dtype=np.float64)
     return (
         0.5 * tt * np.log(tt / TWO_PI)
@@ -36,6 +42,8 @@ def theta(t: FloatArray | float) -> FloatArray:
         + 1.0 / (48.0 * tt)
         + 7.0 / (5760.0 * tt**3)
         + 31.0 / (80640.0 * tt**5)
+        + 381.0 / (1290240.0 * tt**7)
+        + 511.0 / (1216512.0 * tt**9)
     )
 
 
@@ -56,15 +64,15 @@ def _coefficient_splines(points: int = 1201) -> tuple[CubicSpline, CubicSpline, 
             p = mpmath.mpf(x)
             if abs(x - 0.25) < 1e-12 or abs(x - 0.75) < 1e-12:
                 p += mpmath.mpf("1e-25")
-            d = [mpmath.diff(_psi, p, k) for k in range(5)]
+            d = [mpmath.diff(_psi, p, k) for k in range(7)]
             c0[i] = float(d[0])
             c1[i] = float(-d[3] / (96 * pi**2))
-            c2[i] = float(d[2] / (64 * pi**2) + d[4] / (18432 * pi**4))
+            c2[i] = float(d[2] / (64 * pi**2) + d[6] / (18432 * pi**4))
     return CubicSpline(grid, c0), CubicSpline(grid, c1), CubicSpline(grid, c2)
 
 
 def hardy_z(t: FloatArray | float, block: int = 200_000) -> FloatArray:
-    """Vectorised Hardy Z(t) for t >= 10 (absolute error of order a^{-7/2})."""
+    """Vectorised Hardy Z(t) for t >= 10; for t >= 200 the truncation error is below 0.011 t^(-7/4)."""
     tt = np.atleast_1d(np.asarray(t, dtype=np.float64))
     if np.any(tt < 10.0):
         raise ValueError("hardy_z requires t >= 10")

@@ -7,3 +7,13 @@ build/
 dist/
 *.egg-info/
 .venv*/
+
+# certified edition: regenerable run artefacts and LaTeX build files
+certified/results/.polish_cache/
+certified/results/clepsydrion.sqlite*
+certified/paper/*.aux
+certified/paper/*.log
+certified/paper/*.out
+certified/paper/paper.pdf
+certified/paper/article.pdf
+certified/paper/methods.pdf

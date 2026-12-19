@@ -28,5 +28,17 @@
   ],
   "audit_errors": 0
  },
+ "browser": {
+  "errors": 0,
+  "viewports": 8,
+  "overflow": [],
+  "small_targets": 0,
+  "kernel_vs_mpmath": {
+   "1000": 3.247233404390926e-08,
+   "10000": 2.416725153331356e-10,
+   "7005.06": 1.2509950701213024e-09
+  },
+  "merkle_root_matches": true
+ },
  "pass": true
 }

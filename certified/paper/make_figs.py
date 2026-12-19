@@ -48,4 +48,36 @@ ax.axhline(h3["C_fit"], color=GOLD, lw=1.2, ls="--", label=r"$C_{\mathrm{fit}}$ 
 ax.axvline(1000.5, color=INK, lw=0.9, ls=":")
 ax.set_xlabel(r"$x$"); ax.set_ylabel(r"$|\psi(x)-\psi_T(x)|\,/\,B(x)$"); ax.legend(frameon=False, loc="upper left")
 fig.tight_layout(); fig.savefig(F / "explicit.pdf", metadata=meta); plt.close(fig)
+# kernel error before and after the C2 correction, against Gabcke's bounds (Borwein, Bradley, Crandall 2000, p. 260)
+import mpmath  # noqa: E402
+from scipy.interpolate import CubicSpline  # noqa: E402
+
+from clepsydrion_certified.riemann_siegel import _psi, theta  # noqa: E402
+
+with mpmath.workdps(40):
+    grid = np.linspace(0.0, 1.0, 1201)
+    c2_old = []
+    for x in grid:
+        q = mpmath.mpf(x) + (mpmath.mpf("1e-25") if abs(x - 0.25) < 1e-12 or abs(x - 0.75) < 1e-12 else 0)
+        c2_old.append(float(mpmath.diff(_psi, q, 2) / (64 * mpmath.pi**2) + mpmath.diff(_psi, q, 4) / (18432 * mpmath.pi**4)))
+s2_old = CubicSpline(grid, np.array(c2_old))
+from clepsydrion_certified.riemann_siegel import _coefficient_splines  # noqa: E402
+
+s0, s1, s2 = _coefficient_splines()
+ts = np.geomspace(200, 12000, 70)
+ref = np.array([float(mpmath.siegelz(x)) for x in ts])
+def z_with(c2spl, x):
+    a = math.sqrt(x / (2 * math.pi)); n = math.floor(a); p = a - n; th = float(theta(x))
+    main = 2 * sum(math.cos(th - x * math.log(k)) / math.sqrt(k) for k in range(1, n + 1))
+    return main + (1 if n % 2 else -1) * a ** -0.5 * (s0(p) + s1(p) / a + c2spl(p) / a**2)
+old = np.abs(np.array([z_with(s2_old, x) for x in ts]) - ref)
+new = np.abs(np.array([z_with(s2, x) for x in ts]) - ref)
+fig, ax = plt.subplots(figsize=(6.2, 2.6))
+ax.loglog(ts, old, "o", color=GOLD, ms=3, label=r"$C_2$ with $\Psi^{(4)}$ (released version)")
+ax.loglog(ts, new, "s", color=TEAL, ms=3, label=r"$C_2$ with $\Psi^{(6)}$ (corrected)")
+ax.loglog(ts, 0.011 * ts ** -1.75, color=INK, lw=1.0, label=r"Gabcke bound $0.011\,t^{-7/4}$")
+ax.loglog(ts, 0.053 * ts ** -1.25, color=GREY, lw=0.9, ls="--", label=r"Gabcke bound $0.053\,t^{-5/4}$ (after $C_1$)")
+ax.set_xlabel(r"$t$"); ax.set_ylabel(r"$|Z_{\mathrm{kernel}}(t)-Z(t)|$"); ax.legend(frameon=False, fontsize=7, loc="lower left")
+fig.tight_layout(); fig.savefig(F / "kernel.pdf", metadata=meta); plt.close(fig)
+print("max ratio old", float(np.max(old / (0.011 * ts ** -1.75))), "new", float(np.max(new / (0.011 * ts ** -1.75))))
 print("figs ok")
