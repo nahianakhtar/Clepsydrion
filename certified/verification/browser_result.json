@@ -1,0 +1,86 @@
+{
+ "sizes": {
+  "1280x720": {
+   "innerH": 720,
+   "appH": 720,
+   "scrollH": 720,
+   "scrollW": 1280,
+   "innerW": 1280,
+   "bg": "rgb(11, 16, 23)",
+   "fontSG": true,
+   "fontJB": true,
+   "headFont": "\"Space Grotesk\", system-ui, sans-serif",
+   "colors": {
+    "relief": 416,
+    "z": 14,
+    "psi": 17
+   },
+   "lehmerRows": 6,
+   "tests": 3,
+   "fits": true
+  },
+  "1600x960": {
+   "innerH": 960,
+   "appH": 960,
+   "scrollH": 960,
+   "scrollW": 1600,
+   "innerW": 1600,
+   "bg": "rgb(11, 16, 23)",
+   "fontSG": true,
+   "fontJB": true,
+   "headFont": "\"Space Grotesk\", system-ui, sans-serif",
+   "colors": {
+    "relief": 671,
+    "z": 16,
+    "psi": 31
+   },
+   "lehmerRows": 6,
+   "tests": 3,
+   "fits": true
+  },
+  "1920x1080": {
+   "innerH": 1080,
+   "appH": 1080,
+   "scrollH": 1080,
+   "scrollW": 1920,
+   "innerW": 1920,
+   "bg": "rgb(11, 16, 23)",
+   "fontSG": true,
+   "fontJB": true,
+   "headFont": "\"Space Grotesk\", system-ui, sans-serif",
+   "colors": {
+    "relief": 711,
+    "z": 27,
+    "psi": 33
+   },
+   "lehmerRows": 6,
+   "tests": 3,
+   "fits": true
+  }
+ },
+ "errors": [],
+ "interact": {
+  "yawChanged": true,
+  "flowAdvanced": true,
+  "zCenterFromLehmer": "7005.08",
+  "nLab": "N = 3162"
+ },
+ "exports": {
+  "exStl": {
+   "file": "clepsydrion_relief_t10p000_z1p20.stl",
+   "bytes": 1976084
+  },
+  "exDxf": {
+   "file": "clepsydrion_relief_t10p000_z1p20.dxf",
+   "bytes": 1722805
+  },
+  "exCsv": {
+   "file": "clepsydrion_zeros.csv",
+   "bytes": 214583
+  },
+  "exJson": {
+   "file": "clepsydrion_results.json",
+   "bytes": 105860
+  }
+ }
+}

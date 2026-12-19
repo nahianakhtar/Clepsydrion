@@ -1,0 +1,32 @@
+{
+ "stl": {
+  "triangles": 39520,
+  "vertices": 19762,
+  "edges": 59280,
+  "euler_chi": 2,
+  "oriented_closed": true,
+  "unit_normals": true,
+  "header": "Clepsydrion zeta relief binary STL, units mm"
+ },
+ "dxf": {
+  "version": "AC1009",
+  "entities": {
+   "3DFACE": 9600,
+   "POLYLINE": 1,
+   "CIRCLE": 6,
+   "LINE": 4,
+   "TEXT": 1
+  },
+  "layers": [
+   "0",
+   "ANNOTATION",
+   "CRITICAL_LINE",
+   "Defpoints",
+   "FRAME",
+   "RELIEF",
+   "ZEROS"
+  ],
+  "audit_errors": 0
+ },
+ "pass": true
+}

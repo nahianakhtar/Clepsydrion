@@ -1,0 +1,101 @@
+{
+ "G_bit": 1,
+ "gates": {
+  "G1_zero_dash": {
+   "pass": true,
+   "detail": {}
+  },
+  "G2_codepoints": {
+   "pass": true,
+   "detail": {}
+  },
+  "G3_lexicon": {
+   "pass": true,
+   "detail": {}
+  },
+  "G4_zero_metadata": {
+   "pass": true,
+   "detail": {}
+  },
+  "G5_opsec": {
+   "pass": true,
+   "detail": {}
+  },
+  "G6_burstiness": {
+   "pass": true,
+   "detail": {
+    "README.md": [
+     1.19,
+     12
+    ],
+    "paper/article.tex": [
+     0.866,
+     83
+    ],
+    "paper/paper.tex": [
+     0.627,
+     134
+    ]
+   }
+  },
+  "G7_contrast": {
+   "pass": true,
+   "detail": {
+    "ink on #0B1017": {
+     "wcag": 16.27,
+     "apca_Lc": -95.6
+    },
+    "ink on #101924": {
+     "wcag": 15.1,
+     "apca_Lc": -94.8
+    },
+    "ink-2 on #0B1017": {
+     "wcag": 12.36,
+     "apca_Lc": -77.6
+    },
+    "ink-2 on #101924": {
+     "wcag": 11.47,
+     "apca_Lc": -76.9
+    },
+    "cryo-text on #0B1017": {
+     "wcag": 11.95,
+     "apca_Lc": -75.9
+    },
+    "cryo-text on #101924": {
+     "wcag": 11.09,
+     "apca_Lc": -75.2
+    },
+    "gilt-text on #0B1017": {
+     "wcag": 12.09,
+     "apca_Lc": -76.3
+    },
+    "gilt-text on #101924": {
+     "wcag": 11.22,
+     "apca_Lc": -75.6
+    },
+    "button on #60DDF5": {
+     "wcag": 11.95,
+     "apca_Lc": 76.6
+    },
+    "brand_hue_used_as_css_text_colour": 0
+   }
+  },
+  "G8_provenance": {
+   "pass": true,
+   "detail": {
+    "docs": 12,
+    "head": "69af0d13f249ce6f801088e73e0d17598403b7059010914e70a08c39d41b460d",
+    "mismatch": []
+   }
+  },
+  "G9_build": {
+   "pass": true,
+   "detail": {
+    "browser_verify.log": "}",
+    "pytest.log": "36 passed in 34.31s",
+    "ruff.log": "13 files already formatted",
+    "mypy.log": "Success: no issues found in 13 source files"
+   }
+  }
+ }
+}

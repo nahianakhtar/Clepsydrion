@@ -1,0 +1,98 @@
+[
+[
+"1993",
+"Csordas, Odlyzko, Smith, Varga",
+"A new Lehmer pair of zeros and a new lower bound for the de Bruijn-Newman constant",
+"-",
+"https://etna.ricam.oeaw.ac.at/vol.1.1993/pp104-111.dir/pp104-111.pdf",
+"T1"
+],
+[
+"2000",
+"Bombieri",
+"Problems of the Millennium: the Riemann Hypothesis",
+"-",
+"https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf",
+"T3"
+],
+[
+"2004",
+"Gourdon",
+"The 10^13 first zeros of the Riemann zeta function, and zeros computation at very large height",
+"-",
+"http://numbers.computation.free.fr/Constants/Miscellaneous/zetazeros1e13-1e24.pdf",
+"T2"
+],
+[
+"2007",
+"Hiary",
+"Fast methods to compute the Riemann zeta function",
+"10.4007/annals.2011.174.2.4 (arXiv:0711.5005v4)",
+"https://arxiv.org/pdf/0711.5005v4",
+"T1-via-preprint"
+],
+[
+"2012",
+"Platt",
+"Computing pi(x) analytically",
+"10.1090/S0025-5718-2014-02884-6 (arXiv:1203.5712v3)",
+"https://arxiv.org/pdf/1203.5712v3",
+"T1-via-preprint"
+],
+[
+"2015",
+"Buthe",
+"An analytic method for bounding psi(x)",
+"10.1090/mcom/3264 (arXiv:1511.02032v2)",
+"https://arxiv.org/pdf/1511.02032v2",
+"T1-via-preprint"
+],
+[
+"2015",
+"Stopple",
+"Lehmer pairs revisited",
+"10.1080/10586458.2015.1107870 (arXiv:1508.05870v2)",
+"https://arxiv.org/pdf/1508.05870v2",
+"T1-via-preprint"
+],
+[
+"2016",
+"Bober, Hiary",
+"New computations of the Riemann zeta function on the critical line",
+"10.1080/10586458.2016.1233083 (arXiv:1607.00709v1)",
+"https://arxiv.org/pdf/1607.00709v1",
+"T1-via-preprint"
+],
+[
+"2016",
+"Simonic",
+"Lehmer pairs and derivatives of Hardy's Z-function",
+"10.1016/j.jnt.2017.08.030 (arXiv:1612.08627v2)",
+"https://arxiv.org/pdf/1612.08627v2",
+"T1-via-preprint"
+],
+[
+"2018",
+"Rodgers, Tao",
+"The De Bruijn-Newman constant is non-negative",
+"10.1017/fmp.2020.6 (arXiv:1801.05914v5)",
+"https://arxiv.org/pdf/1801.05914v5",
+"T1-via-preprint"
+],
+[
+"2019",
+"D.H.J. Polymath",
+"Effective approximation of heat flow evolution of the Riemann xi function, and a new upper bound for the de Bruijn-Newman constant",
+"10.1007/s40687-019-0193-1 (arXiv:1904.12438v2)",
+"https://arxiv.org/pdf/1904.12438v2",
+"T1-via-preprint"
+],
+[
+"2020",
+"Platt, Trudgian",
+"The Riemann hypothesis is true up to 3*10^12",
+"10.1112/blms.12460 (arXiv:2004.09765v1)",
+"https://arxiv.org/pdf/2004.09765v1",
+"T1-via-preprint"
+]
+]

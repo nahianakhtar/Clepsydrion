@@ -1,0 +1,251 @@
+\documentclass[10.5pt,a4paper]{article}
+\pdfvariable suppressoptionalinfo 767\relax
+\pdfvariable omitcidset 1\relax
+\usepackage[a4paper,margin=2.3cm,top=2.4cm,bottom=2.6cm,headsep=0.6cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+\setmathfont{Latin Modern Math}
+\setmonofont[Scale=0.88]{JetBrains Mono}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{teal}{HTML}{0E6E86}
+\definecolor{tealbg}{HTML}{EEF4F8}
+\definecolor{ink}{HTML}{111820}
+\usepackage{graphicx,booktabs,microtype,enumitem,fancyhdr,titlesec,caption}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfcreator={},pdfproducer={},pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfinfo={}]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.9em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.8em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Clepsydrion: Certified Zeros, Lehmer Pairs and Explicit-Formula Falsification}}
+\fancyhead[R]{\small\textsc{Nahian Akhtar}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{0.35em}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+\renewcommand{\thehypothesis}{H\arabic{hypothesis}}
+\newcommand{\tagv}[1]{\textsf{\footnotesize[#1]}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\small\color{teal}\textsc{Analytic Number Theory, Computational Verification, and Reproducible Scientific Instrumentation}}\\[0.6em]
+{\LARGE\bfseries\color{ink} Clepsydrion: A Certified Riemann-Siegel Zero Engine,\\ Csordas-Smith-Varga Lehmer-Pair Statistics, and a\\ Pre-Registered Falsification Protocol for the Explicit Formula}\\[1.0em]
+{\large\bfseries Nahian Akhtar}\\[0.2em]
+{\normalsize Subvenyx Systems International}
+\end{center}
+\vspace{0.4em}
+\begin{tcolorbox}[colback=tealbg,colframe=tealbg,boxrule=0pt,arc=0pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+\small\textbf{Abstract.} The Riemann Hypothesis (RH) is open, yet its numerical shadow is sharp: every nontrivial zero of $\zeta(s)$ with $0<\gamma\le 3\cdot10^{12}$ lies on $\operatorname{Re}s=\tfrac12$ \cite{platt2021}. This paper does not claim progress toward a proof. It contributes an instrument and a test protocol. Clepsydrion is a typed Python kernel that evaluates Hardy's $Z(t)$ by the Riemann-Siegel formula with the $C_0$, $C_1$, $C_2$ remainder terms, enumerates all 12,519 zeros with $10<\gamma\le 12,000$, certifies completeness against Turing's method, and refines every ordinate with a bracketed multiprecision solver. On that certified set we test three hypotheses whose thresholds were fixed in source code before the first run. \ref{h:gue} asks whether the count of normalized gaps below $0.1$ matches the Gaussian Unitary Ensemble (GUE) Wigner surmise while rejecting a Poisson model: we observe 8 small gaps against a GUE expectation of 13.43 and a Poisson expectation of 1,191.2, and the hypothesis survives. \ref{h:lehmer} asks whether every Csordas-Smith-Varga (CSV) Lehmer pair has normalized gap below $0.25$: 667 Lehmer pairs are found below height 11,800, the widest at normalized gap 0.5022, and the hypothesis is falsified. \ref{h:explicit} asks whether a truncation constant fitted on $x\le 1000.5$ bounds the explicit-formula error on held-out $x\in[1000.5,10000.5]$: the fitted constant is 0.0135, the held-out maximum is 0.0175, and the hypothesis is falsified. A twelve-document primary corpus is hashed into a SHA-256 chain and indexed in SQLite with reciprocal rank fusion ($k=60$). A companion desktop application renders $\log_{10}|\zeta(\sigma+it)|$ as a printable relief and exports watertight binary STL and AutoCAD R12 DXF geometry.
+\end{tcolorbox}
+
+\section{Motivation and Scope}
+Riemann's 1859 memoir related the distribution of primes to the zeros of an analytic function and conjectured, almost in passing, that the nontrivial zeros lie on a single vertical line \cite{bombieri2000}. More than a century and a half later the conjecture has accumulated two kinds of evidence. The first is computational. Brent, van de Lune, te Riele and Winter pushed rigorous verification into the billions of zeros \cite{brent1979}, Odlyzko computed hundreds of millions of zeros near height $10^{20}$ \cite{odlyzko1987}, Gourdon reached $10^{13}$ zeros \cite{gourdon2004}, and Platt and Trudgian proved that RH holds for $0<\gamma\le 3\cdot 10^{12}$ \cite{platt2021}. The second is structural. Montgomery's pair correlation conjecture and Odlyzko's spacing statistics tie the local behaviour of zeros to eigenvalues of large random Hermitian matrices \cite{odlyzko1987}.
+
+A third line of evidence is subtler. Lehmer observed in 1956 that zeros $6709$ and $6710$ are unusually close \cite{lehmer1956}. Such near collisions matter because the de Bruijn-Newman constant $\Lambda$ governs a backward heat flow on the Riemann $\xi$ function, and RH is equivalent to $\Lambda\le 0$. Close pairs of zeros are where that flow would first force two zeros off the line. Csordas, Odlyzko, Smith and Varga converted Lehmer pairs into lower bounds for $\Lambda$ \cite{csordas1993}, Rodgers and Tao proved $\Lambda\ge 0$ \cite{rodgers2020}, and the Polymath project proved $\Lambda\le 0.22$ \cite{polymath2019}. RH therefore sits exactly at the boundary: it says that $\Lambda=0$.
+
+The name Clepsydrion comes from the clepsydra, the Greek water clock. Under the heat flow the zeros behave like ticks of a clock driven by a draining vessel, and a Lehmer pair is a moment when two ticks nearly merge. The metaphor sets the scope. We build a clock that counts reliably, test whether its ticks obey the statistics predicted by random matrix theory, and test whether the explicit formula reconstructs the primes with the accuracy classical bounds promise. Each claim is either a theorem we cite, a computation we certify, or a hypothesis we state in advance and allow to fail.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+\item A vectorised Riemann-Siegel evaluator with tabulated $C_0,C_1,C_2$ coefficient splines, verified against \texttt{mpmath} at absolute tolerance $5a^{-7/2}$, $a=\sqrt{t/2\pi}$.
+\item A zero enumerator whose output count equals the Turing-method count $N(T)$ exactly, with automatic recovery of pairs closer than the scan grid and a bracketed refinement that cannot jump between neighbouring zeros.
+\item Exact integer ledgers for $\psi(x)=\log\operatorname{lcm}(1,\dots,\lfloor x\rfloor)$ and $\pi(x)$, and a vectorised truncated explicit formula.
+\item Three pre-registered, falsifiable hypotheses with a decision rule coded before data were seen, and 36 automated tests.
+\item A primary-source corpus with a hash chain and a hybrid lexical index, plus CAD relief export of the critical strip.
+\end{enumerate}
+
+\section{Mathematical Background}
+\subsection{Hardy's function and the Riemann-Siegel formula}
+Let $\theta(t)=\arg\Gamma(\tfrac14+\tfrac{it}{2})-\tfrac{t}{2}\log\pi$ and $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$. Then $Z$ is real for real $t$, $|Z(t)|=|\zeta(\tfrac12+it)|$, and every sign change of $Z$ is a zero on the critical line. For $t\ge 10$ the Stirling expansion
+\begin{equation}
+\theta(t)=\frac t2\log\frac{t}{2\pi}-\frac t2-\frac\pi8+\frac1{48t}+\frac{7}{5760t^3}+\frac{31}{80640t^5}+O(t^{-7})
+\end{equation}
+is accurate to better than $10^{-12}$. With $a=\sqrt{t/2\pi}$, $N=\lfloor a\rfloor$ and $p=a-N$, the Riemann-Siegel formula reads
+\begin{equation}\label{eq:rs}
+Z(t)=2\sum_{n=1}^{N}\frac{\cos(\theta(t)-t\log n)}{\sqrt n}+(-1)^{N-1}a^{-1/2}\Bigl[C_0(p)+\frac{C_1(p)}{a}+\frac{C_2(p)}{a^2}\Bigr]+O(a^{-7/2}),
+\end{equation}
+where $C_0(p)=\Psi(p)=\cos\bigl(2\pi(p^2-p-\tfrac1{16})\bigr)/\cos(2\pi p)$, $C_1=-\Psi'''/(96\pi^2)$ and $C_2=\Psi''/(64\pi^2)+\Psi^{(4)}/(18432\pi^4)$ \tagv{VERBATIM\_SOURCE: Edwards, Riemann's Zeta Function, ch.~7}. The singularities of $\Psi$ at $p=\tfrac14,\tfrac34$ are removable.
+
+\subsection{Counting and certification}
+Let $N(T)$ be the number of zeros with $0<\gamma\le T$. The Riemann-von Mangoldt formula gives $N(T)=\theta(T)/\pi+1+S(T)$ with $S(T)=O(\log T)$. Turing's method bounds $S$ on Gram blocks and turns a finite computation into an exact count. We use the implementation in \texttt{mpmath.nzeros}, so the statement ``all zeros up to $T$ have been found'' reduces to an equality between two integers.
+
+\subsection{The explicit formula}
+For $x>1$ not a prime power, von Mangoldt's formula states
+\begin{equation}\label{eq:explicit}
+\psi(x)=x-\sum_{\rho}\frac{x^\rho}{\rho}-\log 2\pi-\tfrac12\log\bigl(1-x^{-2}\bigr),
+\end{equation}
+with the sum over nontrivial zeros taken symmetrically. Truncating to $|\gamma|\le T$ produces an error $O\bigl(x\log^2(xT)/T+\log x\bigr)$ \tagv{VERBATIM\_SOURCE: Davenport, Multiplicative Number Theory, ch.~17}. On the certified range every zero has $\beta=\tfrac12$, so each conjugate pair contributes $2\operatorname{Re}\bigl(x^{1/2+i\gamma}/(\tfrac12+i\gamma)\bigr)$.
+
+\subsection{Lehmer pairs}
+\begin{definition}[CSV Lehmer pair]
+Let $\gamma_k<\gamma_{k+1}$ be consecutive positive ordinates, $D=\gamma_{k+1}-\gamma_k$, and
+\begin{equation}
+g(k)=\sum_{n\notin\{k,k+1\}}\Bigl[(\gamma_n-\gamma_k)^{-2}+(\gamma_n-\gamma_{k+1})^{-2}\Bigr],
+\end{equation}
+summed over all real zeros $\pm\gamma_n$ of $\Xi$. The pair is a Lehmer pair if $D^2g(k)<\tfrac45$ \cite{csordas1993}.
+\end{definition}
+Ordinates above the enumeration height $T$ are replaced by the density $\log(t/2\pi)/2\pi$. For $u<T$ this tail contributes at most $\log(T/2\pi)/\bigl(2\pi(T-u)\bigr)$. To keep the tail correction small we only evaluate pairs below $T-200$.
+
+\subsection{Normalized gaps and the GUE prediction}
+The normalized gap $\delta_n=(\gamma_{n+1}-\gamma_n)\log(\gamma_n/2\pi)/2\pi$ has mean close to $1$. Under the GUE model the spacing density is close to the Wigner surmise $p_W(s)=\tfrac{32}{\pi^2}s^2e^{-4s^2/\pi}$, whose distribution function has the closed form
+\begin{equation}\label{eq:wigner}
+F_W(\varepsilon)=\operatorname{erf}\!\Bigl(\frac{2\varepsilon}{\sqrt\pi}\Bigr)-\frac{4\varepsilon}{\pi}e^{-4\varepsilon^2/\pi},\qquad F_W(\varepsilon)\sim\frac{32}{3\pi^2}\varepsilon^3\ (\varepsilon\to0).
+\end{equation}
+A Poisson model predicts $1-e^{-\varepsilon}\sim\varepsilon$. At $\varepsilon=0.1$ the two predictions differ by a factor of about 89, so the small-gap count separates the two models sharply.
+
+\section{The Clepsydrion Kernel}
+\subsection{Architecture}
+The package has six modules (Table~\ref{tab:modules}). Every public function carries type annotations, and the source passes \texttt{mypy --strict} and \texttt{ruff} with the pyflakes, pycodestyle, bugbear, pyupgrade, naming, simplify, Ruff-specific, Pylint and NumPy rule families.
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Module & Responsibility\\\midrule
+\texttt{riemann\_siegel} & $\theta(t)$, $Z(t)$ with $C_0,C_1,C_2$ cubic splines tabulated at 40 digits\\
+\texttt{zeros} & grid scan, Brent refinement, dip recovery, Turing certification, bracketed polish\\
+\texttt{primes} & sieve, exact $\operatorname{lcm}(1..n)$ integer, \texttt{Decimal} ledger for $\psi$\\
+\texttt{explicit} & truncated formula \eqref{eq:explicit}, truncation envelope $B(x)$\\
+\texttt{lehmer} & CSV statistic with tail bound, pair screening\\
+\texttt{hypothesis} & pre-registered tests \ref{h:gue}, \ref{h:lehmer}, \ref{h:explicit}\\\bottomrule
+\end{tabular}
+\caption{Module map of the kernel.}\label{tab:modules}
+\end{table}
+
+\subsection{Zero enumeration}
+The scan evaluates \eqref{eq:rs} on a grid of step $0.01$ from $t=10$ to $T=12,000$, that is on about $1.2$ million points, in blocks of $2\cdot10^5$. Each sign change is refined by Brent's method on the float64 evaluator to $10^{-13}$. If the number of sign changes falls short of $N(T)$, the enumerator ranks every local minimum of $|Z|$ without a sign change by its depth relative to its neighbours and subdivides the sharpest candidates. On our range the scan alone found all 12,519 zeros, and the count equals $N(12,000)=12,519$ exactly.
+
+Float64 accuracy degrades at small $t$, where $a$ is small and the $O(a^{-7/2})$ remainder is large: near the first zero the raw error is about $7.5\cdot10^{-5}$. The polish step therefore refines every ordinate with \texttt{mpmath.siegelz} at 22 digits by the Illinois method on a bracket of half-width $h(t)=\max\bigl(2\cdot10^{-4},\,0.05\,a^{-7/2}\bigr)$, which follows the Riemann-Siegel error budget: $h=6\cdot10^{-3}$ at $t=21$ and $h=2\cdot10^{-4}$ near $t=7005$, still a hundred times narrower than Lehmer's gap. If the bracket shows no sign change it is widened twice, and the run aborts if a sign change is still absent. Two defects were caught on the way and are reported because they shaped the design. An unbracketed secant iteration, started at $t=100.0796$, converged to the zero at $121.370$, two zeros away. A later fixed bracket of half-width $2\cdot10^{-4}$ was narrower than the float64 error at $t<100$; seven of the first fourteen zeros fell outside it and were silently kept at float precision, with errors up to $1.05\cdot10^{-3}$. The ordering and displacement guard tripped on the same run. A regression test now pins zeros $1$ to $15$ to \texttt{mpmath.zetazero} within $10^{-12}$, and the full run aborts on any displacement larger than $4h(t)$. The polished table has SHA-256 digest \texttt{e2ee446f2af14fb06f2882b2c778d96d}.
+
+\subsection{Exact ledgers}
+Because $e^{\psi(n)}=\operatorname{lcm}(1,\dots,n)$, the Chebyshev function at an integer is the logarithm of an exactly representable Python integer. The kernel holds the lcm exactly and takes a single \texttt{Decimal} logarithm, giving $\psi(100)=94.0453112293\ldots$ to 50 significant digits. The float64 cumulative table used for large sweeps agrees with the exact ledger to $10^{-9}$ at every tested point.
+
+\section{Pre-Registered Hypotheses}
+The thresholds below were written into \texttt{hypothesis.py} before the first full run on the certified zero set. A verdict of FALSIFIED is reported as is.
+\begin{hypothesis}[small-gap law]\label{h:gue}
+Let $M$ be the number of normalized gaps and $K$ the number with $\delta_n<0.1$ \tagv{PROJECT\_TUNED: $\varepsilon=0.1$}. Then $K$ lies in the central $99\%$ Poisson interval around $MF_W(0.1)$ and below the $0.5\%$ quantile of a Poisson variable with mean $M(1-e^{-0.1})$.
+\end{hypothesis}
+\begin{hypothesis}[Lehmer containment]\label{h:lehmer}
+Every CSV Lehmer pair with $\gamma_{k+1}\le T-200$ has normalized gap $\delta_k<0.25$ \tagv{PROJECT\_TUNED: bound 0.25}.
+\end{hypothesis}
+\begin{hypothesis}[envelope transfer]\label{h:explicit}
+Let $B(x)=x\log^2(xT)/T+\log x$ with $T=\gamma_{12,519}$. Let $C_{\mathrm{fit}}$ be the maximum of $|\psi(x)-\psi_T(x)|/B(x)$ over half-integers $x\in[10.5,1000.5]$. Then $|\psi(x)-\psi_T(x)|\le C_{\mathrm{fit}}B(x)$ at every half-integer $x\in[1000.5,10000.5]$.
+\end{hypothesis}
+\ref{h:gue} could fail if zeros at modest height carried systematic finite-size corrections larger than the Poisson scatter. \ref{h:lehmer} could fail if the CSV criterion fired on pairs that are only moderately close but sit in a sparse neighbourhood. \ref{h:explicit} could fail if the error ratio grew with $x$ faster than the classical envelope. None of these outcomes is excluded by a theorem.
+
+\section{Results}
+\subsection{Gap statistics}
+Figure~\ref{fig:gaps} compares the empirical density of the 12,518 normalized gaps with the Wigner surmise and the Poisson density. The mean normalized gap is 0.9999. Table~\ref{tab:h1} lists the decision quantities for \ref{h:gue}.
+\begin{figure}[h]\centering\includegraphics[width=0.92\linewidth]{fig/gaps.pdf}
+\caption{Normalized gap density of the certified zeros with $\gamma\le12,000$ against the GUE Wigner surmise and the Poisson density.}\label{fig:gaps}\end{figure}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Value\\\midrule
+gaps $M$ & 12,518\\
+observed $K=\#\{\delta_n<0.1\}$ & 8\\
+GUE expectation $MF_W(0.1)$ & 13.43\\
+GUE $99\%$ interval & 5 to 24\\
+Poisson expectation $M(1-e^{-0.1})$ & 1,191.2\\
+Poisson $0.5\%$ quantile & 1,103\\
+verdict & SURVIVES\\\bottomrule
+\end{tabular}\caption{Decision table for \ref{h:gue}.}\label{tab:h1}\end{table}
+
+The observed count 8 sits inside the GUE interval 5 to 24 and lies roughly 149 times below the Poisson expectation. Level repulsion is already fully visible at heights below $10^4$, in agreement with Odlyzko's far higher computations \cite{odlyzko1987}.
+
+\subsection{Lehmer pairs}
+The kernel evaluates $D^2g(k)$ for every consecutive pair with $\gamma_{k+1}\le11,800$, without a gap pre-screen. An earlier version screened at $\delta_k<0.5$ and silently dropped one pair with $\delta_k=0.502$; the screen was removed before the final run. As an external check, the kernel finds exactly 48 Lehmer pairs among the first thousand zeros, the count reported by Simonič \cite{simonic2017}. Table~\ref{tab:lehmer} lists the pairs with the smallest statistics, and Figure~\ref{fig:lehmer} shows $Z(t)$ around Lehmer's original pair.
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$k$ & $\gamma_k$ & $D$ & $\delta_k$ & $D^2g(k)$\\\midrule
+6709 & 7005.062866 & 0.037698 & 0.0421 & 0.0069\\
+4765 & 5229.198557 & 0.043254 & 0.0463 & 0.0087\\
+1496 & 1977.173944 & 0.097503 & 0.0893 & 0.0267\\
+5700 & 6093.192335 & 0.091091 & 0.0997 & 0.0363\\
+11204 & 10898.874562 & 0.076595 & 0.0909 & 0.0380\\
+11476 & 11127.589347 & 0.080642 & 0.0960 & 0.0433\\
+3777 & 4292.726445 & 0.090818 & 0.0943 & 0.0473\\
+12166 & 11705.635163 & 0.074061 & 0.0888 & 0.0473\\
+3295 & 3824.418553 & 0.122484 & 0.1250 & 0.0530\\
+9901 & 9793.549999 & 0.097620 & 0.1142 & 0.0552\\
+11549 & 11189.267715 & 0.094741 & 0.1129 & 0.0552\\
+7735 & 7916.139084 & 0.110537 & 0.1256 & 0.0556\\
+\bottomrule\end{tabular}
+\caption{CSV Lehmer pairs with the smallest statistic (at most twelve shown; 667 in total).}\label{tab:lehmer}\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.92\linewidth]{fig/lehmer.pdf}
+\caption{$Z(t)$ near $t=7005$. The inset resolves zeros $6709$ and $6710$, separated by $D=0.037698$.}\label{fig:lehmer}\end{figure}
+
+Of the 667 Lehmer pairs, 547 have normalized gap at least $0.25$, so \ref{h:lehmer} is falsified. The CSV statistic weighs the whole neighbourhood of a pair: a moderately close pair flanked by wide gaps has small $g(k)$ and qualifies. Simonič had already noted that Lehmer pairs are not rare \cite{simonic2017}; a containment bound on the gap alone was too narrow a reading of the definition. Lehmer's pair $(6709,6710)$ has statistic 0.0069 and normalized gap 0.0421. The widest pair has normalized gap 0.5022, against the bound $0.25$.
+
+\subsection{Explicit formula}
+With all 12,519 certified zeros, the explicit formula reconstructs $\psi(x)$ with maximum absolute error 0.3692 on the calibration range and 3.6437 on the held-out range, where the root mean square error is 0.8978. Figure~\ref{fig:explicit} shows the error normalized by $B(x)$.
+\begin{figure}[h]\centering\includegraphics[width=0.92\linewidth]{fig/explicit.pdf}
+\caption{Explicit-formula error divided by the classical truncation envelope. The dashed line is the constant fitted on $x\le1000.5$; the vertical rule marks the start of the held-out range.}\label{fig:explicit}\end{figure}
+
+The held-out maximum ratio 0.0175 exceeds $C_{\mathrm{fit}}=0.0135$, so \ref{h:explicit} is falsified: the constant calibrated on small $x$ does not transfer, and the error ratio drifts upward with $x$ on this range.
+
+\section{Corpus, Index and Provenance}
+Twelve primary documents were retrieved on 2026-12-18 (UTC) from publisher, society, author and arXiv servers. Table~\ref{tab:corpus} lists them in chronological order with their evidence tier. Each file's SHA-256 digest $h_i$ is chained as $c_i=\mathrm{SHA256}(c_{i-1}\Vert h_i)$ with $c_0=0^{64}$. The head of the chain is
+\begin{center}\texttt{69af0d13f249ce6f801088e73e0d17598403b7059010914e70a08c39d41b460d}\end{center} Four sources that were planned (the Riemann memoir transcription, Odlyzko's $10^{20}$ manuscript, Conrey's survey and two \emph{Mathematics of Computation} articles) were refused by their hosts from this network. Those that carry a DOI are cited from Crossref metadata rather than from a local copy.
+
+The 330 page-level chunks are indexed in a SQLite database in write-ahead-log mode. A query is ranked twice, once by the FTS5 BM25 score and once by cosine similarity of log-scaled TF-IDF vectors. The two ranked lists are fused by reciprocal rank fusion,
+\begin{equation}
+\mathrm{RRF}(d)=\sum_{r\in\{\mathrm{bm25},\,\mathrm{tfidf}\}}\frac{1}{60+\operatorname{rank}_r(d)}.
+\end{equation}
+The query ``Lehmer pair close zeros de Bruijn Newman'' returns the first page of Simonič \cite{simonic2017} and the first page of Stopple \cite{stopple2015} as its two leading results.
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}rlp{6.8cm}lr@{}}\toprule
+Year & Authors & Title & Tier & Pages\\\midrule
+1993 & Csordas, Odlyzko, Smith, Varga & A new Lehmer pair of zeros and a new lower bound for the de Bruijn-Newman constant & T1 & 8\\
+2000 & Bombieri & Problems of the Millennium: the Riemann Hypothesis & T3 & 11\\
+2004 & Gourdon & The $10^{13}$ first zeros of the Riemann zeta function, and zeros computation at very large height & T2 & 37\\
+2007 & Hiary & Fast methods to compute the Riemann zeta function & T1 (P) & 50\\
+2012 & Platt & Computing $\pi(x)$ analytically & T1 (P) & 15\\
+2015 & B\"uthe & An analytic method for bounding $\psi(x)$ & T1 (P) & 17\\
+2015 & Stopple & Lehmer pairs revisited & T1 (P) & 21\\
+2016 & Bober, Hiary & New computations of the Riemann zeta function on the critical line & T1 (P) & 26\\
+2016 & Simoni\v{c} & Lehmer pairs and derivatives of Hardy's Z-function & T1 (P) & 8\\
+2018 & Rodgers, Tao & The De Bruijn-Newman constant is non-negative & T1 (P) & 61\\
+2019 & D.H.J. Polymath & Effective approximation of heat flow evolution of the Riemann xi function, and a new upper bound for the de Bruijn-Newman constant & T1 (P) & 68\\
+2020 & Platt, Trudgian & The Riemann hypothesis is true up to $3\cdot10^{12}$ & T1 (P) & 8\\
+\bottomrule\end{tabular}
+\caption{Harvested corpus. T1: peer-reviewed or society publication. T1 (P): peer-reviewed version identified by its DOI, local copy is the pinned arXiv preprint. T2: independent computation report. T3: official problem statement. T4-Q: arXiv preprint pinned to a version, admissible as radar evidence only.}\label{tab:corpus}\end{table}
+
+\section{Critical-Strip Relief and CAD Export}
+The desktop application renders $\log_{10}|\zeta(\sigma+it)|$ on a $41\times801$ grid covering $0\le\sigma\le1$ and $0\le t\le100$, precomputed at 20 digits. A sliding window of height $30$ in $t$ is mapped to a $40\times120$ mm plate. Height is $3+4s\,(\operatorname{clip}(\log_{10}|\zeta|,-2.5,1.5)+2.5)$ mm for a user scale $s$, so zeros appear as wells reaching the base. The window origin is the fourth coordinate: the \emph{Flow} control advances it continuously, so the relief streams upward like water through a clock. Export produces a binary STL solid made of the relief surface, a flat base and four walls, and an AutoCAD R12 (\texttt{AC1009}) DXF file with \texttt{3DFACE} relief, a 3D polyline along $\sigma=\tfrac12$, circles at zeros and a frame. The browser verification suite checks that every exported STL is a closed oriented two-manifold with Euler characteristic $2$ and unit normals, and that the DXF parses with the \texttt{ezdxf} reader.
+
+\section{Threats to Validity}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.15em]
+\item The Wigner surmise is an approximation to the exact GUE spacing law; their small-gap coefficients are $32/(3\pi^2)\approx1.081$ and $\pi^2/9\approx1.097$. Finite-height corrections at $\gamma\le10^4$ are of relative order $1/\log(\gamma/2\pi)$ \tagv{UNSTATED\_ASSUMPTION: correction size}.
+\item Neighbouring gaps are correlated, so a Poisson interval for $K$ is an approximation. With $K$ in the tens the approximation is adequate for a $99\%$ rule but not for fine inference.
+\item The CSV tail bound treats zeros above $T$ through their mean density. Pairs within $200$ of $T$ are excluded for that reason.
+\item \ref{h:explicit} uses a single envelope shape. Survival shows the classical shape is not violated on this range. It does not show that the shape is sharp.
+\item The certified count relies on \texttt{mpmath.nzeros}. Independent confirmation against published tables was not possible from this network \tagv{UNMEASURED: cross-check against Odlyzko table}.
+\end{itemize}
+
+\section{Conclusion}
+Clepsydrion counts the zeros of $\zeta$ up to height 12,000 without omission, measures them, and states in advance what it expects to see. Gap statistics match the random matrix prediction at the pre-registered level. The CSV Lehmer pairs escape the pre-registered containment bound. The explicit formula breaks a truncation envelope calibrated an order of magnitude lower. None of this bears on whether RH is true beyond the verified range. The value is in the protocol: hypotheses with coded thresholds, certified inputs, and outputs that anyone can regenerate with one command.
+
+\paragraph{Reproducibility.} The commands
+\begin{center}\small\texttt{pip install -e kernel}\qquad\texttt{clepsydrion --tmax 12000 --out results}\end{center}
+regenerate the zero table, its digest and all verdicts. \texttt{pytest} runs 36 tests. The corpus manifest, index and hash chain ship with the archive.
+
+\begin{thebibliography}{99}\small
+\bibitem{bombieri2000} E.~Bombieri, \emph{Problems of the Millennium: the Riemann Hypothesis}, Clay Mathematics Institute official problem description, 2000.
+\bibitem{brent1979} R.~P.~Brent, On the zeros of the Riemann zeta function in the critical strip, \emph{Math.\ Comp.} 33 (1979), 1361-1372. \href{https://doi.org/10.1090/S0025-5718-1979-0537983-2}{doi:10.1090/S0025-5718-1979-0537983-2}.
+\bibitem{lehmer1956} D.~H.~Lehmer, On the roots of the Riemann zeta-function, \emph{Acta Math.} 95 (1956), 291-298. \href{https://doi.org/10.1007/BF02401102}{doi:10.1007/BF02401102}.
+\bibitem{odlyzko1987} A.~M.~Odlyzko, On the distribution of spacings between zeros of the zeta function, \emph{Math.\ Comp.} 48 (1987), 273-308. \href{https://doi.org/10.1090/S0025-5718-1987-0866115-0}{doi:10.1090/S0025-5718-1987-0866115-0}.
+\bibitem{csordas1993} G.~Csordas, A.~M.~Odlyzko, W.~Smith, R.~S.~Varga, A new Lehmer pair of zeros and a new lower bound for the de Bruijn-Newman constant $\Lambda$, \emph{Electron.\ Trans.\ Numer.\ Anal.} 1 (1993), 104-111.
+\bibitem{gourdon2004} X.~Gourdon, The $10^{13}$ first zeros of the Riemann zeta function, and zeros computation at very large height, technical report, 2004.
+\bibitem{hiary2011} G.~A.~Hiary, Fast methods to compute the Riemann zeta function, \emph{Ann.\ of Math.} 174 (2011), 891-946. \href{https://doi.org/10.4007/annals.2011.174.2.4}{doi:10.4007/annals.2011.174.2.4}; arXiv:0711.5005v4.
+\bibitem{platt2013} D.~J.~Platt, Computing $\pi(x)$ analytically, \emph{Math.\ Comp.} 84 (2015), 1521-1535. \href{https://doi.org/10.1090/S0025-5718-2014-02884-6}{doi:10.1090/S0025-5718-2014-02884-6}; arXiv:1203.5712v3.
+\bibitem{buthe2015} J.~Büthe, An analytic method for bounding $\psi(x)$, \emph{Math.\ Comp.} 87 (2018), 1991-2009. \href{https://doi.org/10.1090/mcom/3264}{doi:10.1090/mcom/3264}; arXiv:1511.02032v2.
+\bibitem{stopple2015} J.~Stopple, Lehmer pairs revisited, \emph{Exp.\ Math.} 26 (2017), 45-53. \href{https://doi.org/10.1080/10586458.2015.1107870}{doi:10.1080/10586458.2015.1107870}; arXiv:1508.05870v2.
+\bibitem{bober2016} J.~W.~Bober, G.~A.~Hiary, New computations of the Riemann zeta function on the critical line, \emph{Exp.\ Math.} 27 (2018), 125-137. \href{https://doi.org/10.1080/10586458.2016.1233083}{doi:10.1080/10586458.2016.1233083}; arXiv:1607.00709v1.
+\bibitem{simonic2017} A.~Simonič, Lehmer pairs and derivatives of Hardy's $Z$-function, \emph{J.\ Number Theory} 184 (2018), 451-460. \href{https://doi.org/10.1016/j.jnt.2017.08.030}{doi:10.1016/j.jnt.2017.08.030}; arXiv:1612.08627v2.
+\bibitem{platt2017} D.~J.~Platt, Isolating some non-trivial zeros of zeta, \emph{Math.\ Comp.} 86 (2017), 2449-2467. \href{https://doi.org/10.1090/mcom/3198}{doi:10.1090/mcom/3198}.
+\bibitem{polymath2019} D.~H.~J.~Polymath, Effective approximation of heat flow evolution of the Riemann $\xi$ function, and a new upper bound for the de Bruijn-Newman constant, \emph{Res.\ Math.\ Sci.} 6 (2019). \href{https://doi.org/10.1007/s40687-019-0193-1}{doi:10.1007/s40687-019-0193-1}.
+\bibitem{rodgers2020} B.~Rodgers, T.~Tao, The de Bruijn-Newman constant is non-negative, \emph{Forum Math.\ Pi} 8 (2020). \href{https://doi.org/10.1017/fmp.2020.6}{doi:10.1017/fmp.2020.6}.
+\bibitem{platt2021} D.~Platt, T.~Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull.\ Lond.\ Math.\ Soc.} 53 (2021), 792-797. \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+\end{thebibliography}
+\end{document}

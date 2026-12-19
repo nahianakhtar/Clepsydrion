@@ -6,6 +6,10 @@
 
 Clepsydrion is a zero-network Python 3.12 analytic number theory, random-matrix spectral statistics, de Bruijn-Newman heat-flow, and three-dimensional computer-aided design engine for quantitative verification of the Riemann zeta function across the critical strip $0 \le \mathrm{Re}(s) \le 1$.
 
+## Certified 12,519-zero edition
+
+[`certified/`](certified/README.md) holds an independent second implementation. It certifies 12,519 zeros up to t = 12,000, reproduces Simonič's published count of 48 Lehmer pairs among the first thousand zeros, and reports three pre-registered hypotheses (one survives, two are falsified). Its zeros agree with this package's 205-zero certification to within 5e-11.
+
 ## Key Verified Results
 
 - **Turing-Trudgian Zero Certification:** Certifies the first $205$ critical-line zeros ($T \le 405.08$, $|\zeta(1/2 + i\gamma_n)| < 10^{-30}$) without perimeter contour integration using Illinois-Brent sign-change polishing on Hardy's real function $Z(t)$ and Trudgian's integrated $S(T)$ Gram-block bound.
