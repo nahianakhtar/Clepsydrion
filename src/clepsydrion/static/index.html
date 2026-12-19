@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clepsydrion | Critical-Strip Analytic &amp; 4D Cryo CAD Observatory</title>
+  <style>
+    :root {
+      --bg-chassis: #0B1017;
+      --bg-bay: #101722;
+      --bg-inset: #0D131C;
+      --frame-titanium: #1C2633;
+      --frame-edge: #2A394C;
+      --ink-primary: #EEF5FC;
+      --ink-secondary: #BDD2E6;
+      --accent-cyan: #38D4F2;
+      --accent-gold: #D4A14B;
+      --accent-mint: #5CE0A8;
+      --accent-coral: #F27D72;
+      --font-head: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+      --hud-bg: rgba(11, 16, 23, 0.90);
+      --row-divider: #16202C;
+      --gold-hover-bg: #231D12;
+    }
+
+    html[data-theme="light"] {
+      --bg-chassis: #EEF2F7;
+      --bg-bay: #FFFFFF;
+      --bg-inset: #F7F9FC;
+      --frame-titanium: #E2E8F0;
+      --frame-edge: #CBD5E1;
+      --ink-primary: #0B1320;
+      --ink-secondary: #1E293B;
+      --accent-cyan: #004C78;
+      --accent-gold: #734800;
+      --accent-mint: #065F46;
+      --accent-coral: #9F1239;
+      --hud-bg: rgba(255, 255, 255, 0.92);
+      --row-divider: #E2E8F0;
+      --gold-hover-bg: #FEF3C7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      background-color: var(--bg-chassis);
+      color: var(--ink-primary);
+      font-family: var(--font-head);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 50px minmax(0, 1fr);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 14px;
+      background: var(--bg-bay);
+      border-bottom: 1px solid var(--frame-edge);
+      min-width: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .telemetry-item strong {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .telemetry-item.gold strong {
+      color: var(--accent-gold);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 8px;
+      padding: 8px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .cad-panel {
+      position: relative;
+      background: var(--bg-bay);
+      border: 1px solid var(--frame-edge);
+      clip-path: polygon(
+        10px 0, calc(100% - 10px) 0, 100% 10px,
+        100% calc(100% - 10px), calc(100% - 10px) 100%,
+        10px 100%, 0 calc(100% - 10px), 0 10px
+      );
+      box-shadow: inset 0 0 0 1px var(--frame-titanium);
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+      gap: 6px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--frame-titanium);
+      padding-bottom: 5px;
+      min-width: 0;
+    }
+
+    .panel-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.79rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .panel-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .cad-btn {
+      background: var(--frame-titanium);
+      color: var(--ink-primary);
+      border: 1px solid var(--frame-edge);
+      padding: 3px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cad-btn:hover, .cad-btn.active {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .cad-btn:focus-visible, .cad-input:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 1px;
+    }
+
+    .cad-btn.gold-action {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .cad-btn.gold-action:hover {
+      background: var(--gold-hover-bg);
+      color: var(--ink-primary);
+    }
+
+    .cad-input {
+      width: 78px;
+      background: var(--bg-inset);
+      color: var(--ink-primary);
+      border: 1px solid var(--frame-edge);
+      padding: 2px 5px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+    }
+
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-secondary);
+    }
+
+    .slider-wrap input[type="range"] {
+      width: 82px;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .canvas-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      background: var(--bg-inset);
+      border: 1px solid var(--frame-titanium);
+      overflow: hidden;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .reticle-hud {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      background: var(--hud-bg);
+      border: 1px solid var(--frame-edge);
+      padding: 3px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-primary);
+      pointer-events: none;
+      max-width: calc(100% - 16px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .split-osc {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .zero-ledger {
+      background: var(--bg-inset);
+      border: 1px solid var(--frame-titanium);
+      overflow-y: auto;
+      overflow-x: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      min-height: 0;
+    }
+
+    .zero-ledger table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .zero-ledger th {
+      position: sticky;
+      top: 0;
+      background: var(--frame-titanium);
+      color: var(--ink-primary);
+      text-align: left;
+      padding: 4px 5px;
+      font-weight: 600;
+    }
+
+    .zero-ledger td {
+      padding: 3px 5px;
+      border-bottom: 1px solid var(--row-divider);
+      color: var(--ink-secondary);
+    }
+
+    .zero-ledger td.cy {
+      color: var(--accent-cyan);
+    }
+
+    .metric-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-secondary);
+      min-width: 0;
+    }
+
+    .metric-footer span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-footer span b {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      body {
+        height: auto;
+        max-height: none;
+        overflow-y: auto;
+        overflow-x: hidden;
+        grid-template-rows: auto auto;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+        padding: 8px 12px;
+      }
+
+      .brand-sub {
+        white-space: normal;
+      }
+
+      .telemetry-strip {
+        flex-wrap: wrap;
+        flex-shrink: 1;
+        max-width: 100%;
+        min-width: 0;
+        gap: 6px 10px;
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+      }
+
+      .canvas-stage {
+        height: 240px;
+        flex: none;
+      }
+
+      .split-osc {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .zero-ledger {
+        max-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <h1 class="brand-title">Clepsydrion</h1>
+      <span class="brand-sub">Critical-Strip Spectral &amp; 4D Cryo CAD Instrument | Nahian Akhtar</span>
+    </div>
+    <div class="telemetry-strip" role="region" aria-label="Global Critical-Strip Telemetry">
+      <span class="telemetry-item gold">Critical Line: <strong>sigma = 1/2</strong></span>
+      <span class="telemetry-item">Turing Zeros: <strong id="hdrZeros">200</strong></span>
+      <span class="telemetry-item">Lehmer Gap (7005): <strong id="hdrLehmer">0.03770</strong></span>
+      <span class="telemetry-item">DBN Window: <strong>0 &lt;= Lambda &lt;= 0.20</strong></span>
+      <button type="button" class="cad-btn" id="btnThemeToggle" aria-pressed="false" aria-label="Toggle Light and Dark Theme">Light Theme</button>
+    </div>
+  </header>
+
+  <main class="workspace-grid">
+    <!-- Quadrant 1: 3D/4D Isometric Critical-Strip CAD Relief -->
+    <section class="cad-panel" aria-label="3D Critical-Strip Relief">
+      <div class="panel-header">
+        <h2 class="panel-title">01 // 3D Critical-Strip CAD Relief |xi(sigma + it)|</h2>
+        <div class="panel-controls">
+          <button type="button" class="cad-btn active" id="btnProjIso" aria-pressed="true">Isometric</button>
+          <button type="button" class="cad-btn" id="btnProjPersp" aria-pressed="false">Perspective</button>
+          <button type="button" class="cad-btn" id="btnZoomIn" aria-label="Zoom In 3D Relief">+</button>
+          <button type="button" class="cad-btn" id="btnZoomOut" aria-label="Zoom Out 3D Relief">-</button>
+          <button type="button" class="cad-btn" id="btnResetView" aria-label="Reset 3D Orbit">Reset</button>
+          <a class="cad-btn gold-action" id="lnkExportDxf" href="/api/export/relief.dxf?t_min=10&t_max=52" download>Export .DXF</a>
+          <a class="cad-btn gold-action" id="lnkExportStl" href="/api/export/relief.stl?t_min=10&t_max=52" download>Export .STL</a>
+        </div>
+      </div>
+      <div class="canvas-stage">
+        <canvas id="cvRelief" tabindex="0" role="img" aria-label="3D Critical-Strip CAD Relief Surface"></canvas>
+        <div class="reticle-hud" id="hudRelief" aria-live="polite">Drag or wheel to orbit/zoom | Waveguide: sigma = 0.500 | Zero nodes: 10</div>
+      </div>
+      <div class="metric-footer">
+        <span id="ftReliefDomain">Domain: <b>sigma in [0, 1], t in [10, 52]</b></span>
+        <span>Solid Topology: <b>Genus-0 Manifold (V - E + F = 2)</b></span>
+      </div>
+    </section>
+
+    <!-- Quadrant 2: Hardy Z(t) Oscilloscope, Turing Certifier & Live 28-Digit Polisher -->
+    <section class="cad-panel" aria-label="Hardy Z Oscilloscope and Zero Polisher">
+      <div class="panel-header">
+        <h2 class="panel-title">02 // Hardy Z(t) Oscilloscope &amp; 28d Zero Polisher</h2>
+        <div class="panel-controls">
+          <button type="button" class="cad-btn active" id="btnWinLow" aria-pressed="true">[10, 52]</button>
+          <button type="button" class="cad-btn" id="btnWinMid" aria-pressed="false">[52, 105]</button>
+          <button type="button" class="cad-btn gold-action" id="btnWinLehmer" aria-pressed="false">Lehmer t=7005</button>
+          <input type="number" class="cad-input" id="inpTargetT" aria-label="Target height t" step="0.01" min="10" max="10000" value="7005.06">
+          <button type="button" class="cad-btn" id="btnPolishZero" aria-label="Polish Nearest Zero to 28 Digits">Polish 28d</button>
+        </div>
+      </div>
+      <div class="split-osc">
+        <div class="canvas-stage">
+          <canvas id="cvOsc" role="img" aria-label="Hardy Z(t) Oscilloscope Waveform"></canvas>
+          <div class="reticle-hud" id="hudOsc" aria-live="polite">t = 14.1347 | Z(t) = 0.0000 | Gram blocks: Good</div>
+        </div>
+        <div class="zero-ledger">
+          <table aria-label="Certified Critical-Line Zeros">
+            <thead>
+              <tr><th>n</th><th>gamma_n</th><th>|zeta|</th></tr>
+            </thead>
+            <tbody id="tbZeros"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="metric-footer">
+        <span id="ftGram">Gram Blocks: <b>Loading...</b></span>
+        <span id="ftPolished" aria-live="polite">Trudgian |int S|: <b>--</b></span>
+      </div>
+    </section>
+
+    <!-- Quadrant 3: Prime-Staircase psi(x) Explicit-Formula Synthesizer -->
+    <section class="cad-panel" aria-label="Prime Staircase Synthesizer">
+      <div class="panel-header">
+        <h2 class="panel-title">03 // Weil-Guinand Prime Staircase psi(x) Synthesizer</h2>
+        <div class="panel-controls">
+          <label class="slider-wrap" for="rngK">
+            <span>Zeros K:</span>
+            <input type="range" id="rngK" aria-label="Zero truncation K" min="1" max="200" value="80">
+            <strong id="lblK" style="color:var(--accent-cyan)">80</strong>
+          </label>
+        </div>
+      </div>
+      <div class="canvas-stage">
+        <canvas id="cvPsi" role="img" aria-label="Chebyshev Prime Staircase Synthesizer"></canvas>
+        <div class="reticle-hud" id="hudPsi" aria-live="polite">Hover to inspect x | Schoenfeld envelope: (1/8pi) sqrt(x) log^2(x)</div>
+      </div>
+      <div class="metric-footer">
+        <span id="ftPsiRmse">Truncation RMSE: <b>--</b></span>
+        <span id="ftSchoenfeld">Schoenfeld Bound Ratio: <b>--</b></span>
+      </div>
+    </section>
+
+    <!-- Quadrant 4: GUE Spectral, Pair Correlation, Heat-Flow Lambda & Guth-Maynard Zero-Density -->
+    <section class="cad-panel" aria-label="GUE Spectral and Zero Density">
+      <div class="panel-header">
+        <h2 class="panel-title">04 // GUE Spacing, Pair Correlation &amp; Zero-Density</h2>
+        <div class="panel-controls">
+          <button type="button" class="cad-btn active" id="btnTabGue" aria-pressed="true">GUE Spacing</button>
+          <button type="button" class="cad-btn" id="btnTabPair" aria-pressed="false">Pair Corr R2</button>
+          <button type="button" class="cad-btn" id="btnTabDensity" aria-pressed="false">Guth-Maynard 30/13</button>
+          <label class="slider-wrap" for="rngLam">
+            <span>lambda:</span>
+            <input type="range" id="rngLam" aria-label="De Bruijn-Newman heat parameter lambda" min="-0.10" max="0.22" step="0.01" value="0.00">
+            <strong id="lblLam" style="color:var(--accent-gold)">0.00</strong>
+          </label>
+        </div>
+      </div>
+      <div class="canvas-stage">
+        <canvas id="cvGue" role="img" aria-label="GUE Random Matrix and Zero-Density Chart"></canvas>
+        <div class="reticle-hud" id="hudGue" aria-live="polite">Wigner GUE (32/pi^2) s^2 exp(-4s^2/pi) vs Unfolded Spacings</div>
+      </div>
+      <div class="metric-footer">
+        <span id="ftKs">KS(GUE vs Poisson): <b>--</b></span>
+        <span id="ftDensity">Guth-Maynard 30/13 vs Huxley 12/5: <b>-3.85%</b></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const state = {
+        relief: null,
+        osc: null,
+        psi: null,
+        gue: null,
+        pairCorr: null,
+        zeroDensity: null,
+        lehmer: null,
+        projection: 'iso',
+        yaw: -0.62,
+        pitch: 0.54,
+        zoom: 1.34,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        q4Mode: 'gue',
+        oscHoverIdx: -1,
+        psiHoverIdx: -1
+      };
+
+      function setupHiDpi(canvas) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(10, Math.floor(rect.width));
+        const h = Math.max(10, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function project3D(nx, ny, nz, w, h) {
+        const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+        const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+        const x1 = nx * cy - ny * sy;
+        const y1 = nx * sy + ny * cy;
+        const y2 = y1 * cp - nz * sp;
+        const z2 = y1 * sp + nz * cp;
+        let scale = Math.min(w, h) * 0.45 * state.zoom;
+        if (state.projection === 'persp') {
+          const camDist = 2.7;
+          scale = (scale * camDist) / Math.max(0.75, camDist + y2 * 0.58);
+        }
+        return {
+          sx: w * 0.50 + x1 * scale,
+          sy: h * 0.57 - z2 * scale,
+          depth: y2
+        };
+      }
+
+      function themePalette() {
+        const light = document.documentElement.getAttribute('data-theme') === 'light';
+        if (light) {
+          return {
+            bg: '#F7F9FC',
+            grid: '#E2E8F0',
+            ink: '#0B1320',
+            sub: '#1E293B',
+            cyan: '#004C78',
+            gold: '#734800',
+            mint: '#065F46',
+            coral: '#9F1239',
+            quadRgb: '0, 76, 120',
+            ribStroke: 'rgba(0, 76, 120, 0.34)',
+            crossStroke: 'rgba(30, 41, 59, 0.20)',
+            goldStem: 'rgba(115, 72, 0, 0.55)',
+            nodeRing: '#FFFFFF',
+            goodGram: 'rgba(6, 95, 70, 0.24)',
+            badGram: 'rgba(159, 18, 57, 0.42)',
+            reticleCyan: 'rgba(0, 76, 120, 0.55)',
+            reticleMint: 'rgba(6, 95, 70, 0.55)',
+            schFill: 'rgba(115, 72, 0, 0.12)',
+            barFill: 'rgba(0, 76, 120, 0.26)',
+          };
+        }
+        return {
+          bg: '#0D131C',
+          grid: '#141E2B',
+          ink: '#EEF5FC',
+          sub: '#BDD2E6',
+          cyan: '#38D4F2',
+          gold: '#D4A14B',
+          mint: '#5CE0A8',
+          coral: '#F27D72',
+          quadRgb: '56, 212, 242',
+          ribStroke: 'rgba(56, 212, 242, 0.30)',
+          crossStroke: 'rgba(189, 210, 230, 0.18)',
+          goldStem: 'rgba(212, 161, 75, 0.55)',
+          nodeRing: '#0B1017',
+          goodGram: 'rgba(92, 224, 168, 0.25)',
+          badGram: 'rgba(242, 125, 114, 0.48)',
+          reticleCyan: 'rgba(56, 212, 242, 0.55)',
+          reticleMint: 'rgba(92, 224, 168, 0.55)',
+          schFill: 'rgba(212, 161, 75, 0.13)',
+          barFill: 'rgba(56, 212, 242, 0.34)',
+        };
+      }
+
+      function drawRelief() {
+        const cv = document.getElementById('cvRelief');
+        if (!cv || !state.relief) return;
+        const pal = themePalette();
+        const { ctx, w, h } = setupHiDpi(cv);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = pal.grid;
+        ctx.lineWidth = 1;
+        for (let gx = 24; gx < w; gx += 32) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 24; gy < h; gy += 32) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        const zGrid = state.relief.z_mm;
+        const rows = zGrid.length;
+        const cols = zGrid[0].length;
+
+        // Pre-project grid vertices
+        const pts = [];
+        for (let i = 0; i < rows; i++) {
+          const rowPts = [];
+          const nx = ((i / (rows - 1)) - 0.5) * 1.18;
+          for (let j = 0; j < cols; j++) {
+            const ny = ((j / (cols - 1)) - 0.5) * 1.42;
+            const normZ = (zGrid[i][j] - 4.0) / 26.0;
+            const nz = normZ * 0.62 - 0.18;
+            const p = project3D(nx, ny, nz, w, h);
+            p.normZ = normZ;
+            rowPts.push(p);
+          }
+          pts.push(rowPts);
+        }
+
+        // Depth-sorted translucent surface quads
+        const quads = [];
+        for (let i = 0; i < rows - 1; i++) {
+          for (let j = 0; j < cols - 1; j++) {
+            const p00 = pts[i][j], p10 = pts[i + 1][j], p11 = pts[i + 1][j + 1], p01 = pts[i][j + 1];
+            quads.push({
+              depth: (p00.depth + p10.depth + p11.depth + p01.depth) * 0.25,
+              elev: (p00.normZ + p10.normZ + p11.normZ + p01.normZ) * 0.25,
+              p00, p10, p11, p01
+            });
+          }
+        }
+        quads.sort((a, b) => b.depth - a.depth);
+        for (const q of quads) {
+          ctx.beginPath();
+          ctx.moveTo(q.p00.sx, q.p00.sy);
+          ctx.lineTo(q.p10.sx, q.p10.sy);
+          ctx.lineTo(q.p11.sx, q.p11.sy);
+          ctx.lineTo(q.p01.sx, q.p01.sy);
+          ctx.closePath();
+          const alpha = (0.08 + 0.26 * q.elev).toFixed(3);
+          ctx.fillStyle = `rgba(${pal.quadRgb}, ${alpha})`;
+          ctx.fill();
+        }
+
+        // Longitudinal & transverse CAD mesh ribs
+        for (let i = 0; i < rows; i++) {
+          const isMid = (i === Math.floor(rows / 2));
+          ctx.beginPath();
+          for (let j = 0; j < cols; j++) {
+            const p = pts[i][j];
+            if (j === 0) ctx.moveTo(p.sx, p.sy);
+            else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.strokeStyle = isMid ? pal.gold : pal.ribStroke;
+          ctx.lineWidth = isMid ? 2.4 : 0.85;
+          ctx.stroke();
+        }
+
+        for (let j = 0; j < cols; j += 2) {
+          ctx.beginPath();
+          for (let i = 0; i < rows; i++) {
+            const p = pts[i][j];
+            if (i === 0) ctx.moveTo(p.sx, p.sy);
+            else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.strokeStyle = pal.crossStroke;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
+
+        // Certified zero-locus markers with datum stems along sigma = 1/2
+        const tMin = state.relief.t_min;
+        const tMax = state.relief.t_max;
+        const midRow = Math.floor(rows / 2);
+        for (const zNode of state.relief.zeros_in_view) {
+          const frac = (zNode.gamma - tMin) / Math.max(1e-6, tMax - tMin);
+          const colIdx = Math.min(cols - 1, Math.max(0, Math.round(frac * (cols - 1))));
+          const normZ = (zGrid[midRow][colIdx] - 4.0) / 26.0;
+          const pTop = project3D(0.0, (frac - 0.5) * 1.42, normZ * 0.62 - 0.15, w, h);
+          const pBase = project3D(0.0, (frac - 0.5) * 1.42, -0.18, w, h);
+
+          ctx.strokeStyle = pal.goldStem;
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.moveTo(pBase.sx, pBase.sy);
+          ctx.lineTo(pTop.sx, pTop.sy);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(pTop.sx, pTop.sy, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = pal.cyan;
+          ctx.fill();
+          ctx.strokeStyle = pal.nodeRing;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+
+      function drawOscilloscope() {
+        const cv = document.getElementById('cvOsc');
+        if (!cv || !state.osc) return;
+        const pal = themePalette();
+        const { ctx, w, h } = setupHiDpi(cv);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 36, padR = 10, padT = 12, padB = 20;
+        const pw = Math.max(10, w - padL - padR);
+        const ph = Math.max(10, h - padT - padB);
+
+        const ts = state.osc.t;
+        const zs = state.osc.z;
+        let zMax = 0.005;
+        for (const v of zs) zMax = Math.max(zMax, Math.abs(v));
+        zMax *= 1.14;
+
+        const t0 = state.osc.t_min, t1 = state.osc.t_max;
+        const xOf = t => padL + ((t - t0) / Math.max(1e-9, t1 - t0)) * pw;
+        const yOf = z => padT + (0.5 - (z / (2 * zMax))) * ph;
+
+        ctx.strokeStyle = pal.gold;
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, yOf(0));
+        ctx.lineTo(padL + pw, yOf(0));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        for (const gp of (state.osc.gram_points || [])) {
+          const gx = xOf(gp.t);
+          ctx.strokeStyle = gp.good ? pal.goodGram : pal.badGram;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(gx, padT);
+          ctx.lineTo(gx, padT + ph);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        for (let i = 0; i < ts.length; i++) {
+          const px = xOf(ts[i]), py = yOf(zs[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 1.55;
+        ctx.stroke();
+
+        for (const cr of (state.osc.zero_crossings || [])) {
+          const cx = xOf(cr.gamma);
+          ctx.beginPath();
+          ctx.arc(cx, yOf(0), 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = pal.cyan;
+          ctx.fill();
+        }
+
+        if (state.oscHoverIdx >= 0 && state.oscHoverIdx < ts.length) {
+          const hx = xOf(ts[state.oscHoverIdx]);
+          const hy = yOf(zs[state.oscHoverIdx]);
+          ctx.strokeStyle = pal.reticleCyan;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + ph); ctx.stroke();
+          ctx.beginPath(); ctx.arc(hx, hy, 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = pal.mint; ctx.fill();
+        }
+
+        const zFmt = zMax < 0.1 ? zMax.toFixed(4) : zMax.toFixed(2);
+        ctx.fillStyle = pal.sub;
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(zFmt, 3, padT + 8);
+        ctx.fillText('0', 8, yOf(0) + 3);
+        ctx.fillText('-' + zFmt, 2, padT + ph);
+        ctx.fillText('t=' + t0.toFixed(2), padL, h - 5);
+        ctx.fillText('t=' + t1.toFixed(2), Math.max(padL + 50, w - 76), h - 5);
+      }
+
+      function drawPrimeSynthesis() {
+        const cv = document.getElementById('cvPsi');
+        if (!cv || !state.psi) return;
+        const pal = themePalette();
+        const { ctx, w, h } = setupHiDpi(cv);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 34, padR = 12, padT = 12, padB = 20;
+        const pw = Math.max(10, w - padL - padR);
+        const ph = Math.max(10, h - padT - padB);
+
+        const xs = state.psi.samples_x;
+        const ex = state.psi.exact_psi;
+        const ap = state.psi.explicit_psi_k;
+        const env = state.psi.schoenfeld_envelope;
+        const x0 = xs[0], x1 = xs[xs.length - 1];
+        let yMax = x1 * 1.25;
+        for (let i = 0; i < xs.length; i++) {
+          yMax = Math.max(yMax, ex[i], ap[i], xs[i] + env[i]);
+        }
+
+        const xOf = x => padL + ((x - x0) / Math.max(1e-9, x1 - x0)) * pw;
+        const yOf = y => padT + (1.0 - (y / Math.max(1e-9, yMax))) * ph;
+
+        ctx.beginPath();
+        for (let i = 0; i < xs.length; i++) {
+          const px = xOf(xs[i]), py = yOf(xs[i] + env[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        for (let i = xs.length - 1; i >= 0; i--) {
+          const px = xOf(xs[i]), py = yOf(Math.max(0, xs[i] - env[i]));
+          ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = pal.schFill;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 0; i < xs.length; i++) {
+          const px = xOf(xs[i]), py = yOf(ex[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = pal.gold;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let i = 0; i < xs.length; i++) {
+          const px = xOf(xs[i]), py = yOf(ap[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = pal.cyan;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        if (state.psiHoverIdx >= 0 && state.psiHoverIdx < xs.length) {
+          const idx = state.psiHoverIdx;
+          const hx = xOf(xs[idx]);
+          ctx.strokeStyle = pal.reticleMint;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + ph); ctx.stroke();
+          ctx.beginPath(); ctx.arc(hx, yOf(ap[idx]), 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = pal.cyan; ctx.fill();
+          ctx.beginPath(); ctx.arc(hx, yOf(ex[idx]), 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = pal.gold; ctx.fill();
+        }
+
+        ctx.fillStyle = pal.sub;
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText('x=' + x0.toFixed(0), padL, h - 5);
+        ctx.fillText('x=' + x1.toFixed(0), Math.max(padL + 40, w - 52), h - 5);
+      }
+
+      function drawQ4Panel() {
+        const cv = document.getElementById('cvGue');
+        if (!cv) return;
+        const pal = themePalette();
+        const { ctx, w, h } = setupHiDpi(cv);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 34, padR = 12, padT = 14, padB = 20;
+        const pw = Math.max(10, w - padL - padR);
+        const ph = Math.max(10, h - padT - padB);
+
+        if (state.q4Mode === 'gue' && state.gue) {
+          const centers = state.gue.histogram_centers;
+          const emp = state.gue.empirical_density;
+          const wigner = state.gue.wigner_gue_density;
+          const poi = state.gue.poisson_density;
+          let yMax = 1.15;
+          for (let i = 0; i < centers.length; i++) yMax = Math.max(yMax, emp[i], wigner[i]);
+
+          const sMax = 2.8;
+          const bw = pw / centers.length;
+          const xOf = s => padL + (s / sMax) * pw;
+          const yOf = d => padT + (1.0 - d / yMax) * ph;
+
+          for (let i = 0; i < centers.length; i++) {
+            const bx = padL + i * bw + 1;
+            const by = yOf(emp[i]);
+            ctx.fillStyle = pal.barFill;
+            ctx.strokeStyle = pal.cyan;
+            ctx.lineWidth = 1;
+            ctx.fillRect(bx, by, Math.max(2, bw - 2), padT + ph - by);
+            ctx.strokeRect(bx, by, Math.max(2, bw - 2), padT + ph - by);
+          }
+
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          for (let i = 0; i < centers.length; i++) {
+            const px = xOf(centers[i]), py = yOf(Math.min(yMax, poi[i]));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = pal.sub;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          for (let i = 0; i < centers.length; i++) {
+            const px = xOf(centers[i]), py = yOf(wigner[i]);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = pal.gold;
+          ctx.lineWidth = 2.0;
+          ctx.stroke();
+
+          ctx.fillStyle = pal.sub;
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText('s=0', padL, h - 5);
+          ctx.fillText('s=2.8', Math.max(padL + 40, w - 46), h - 5);
+        } else if (state.q4Mode === 'pair' && state.pairCorr) {
+          const pc = state.pairCorr;
+          const xOf = a => padL + (a / 2.0) * pw;
+          const yOf = r => padT + (1.0 - r / 1.18) * ph;
+
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = pal.sub;
+          ctx.beginPath();
+          ctx.moveTo(padL, yOf(1.0));
+          ctx.lineTo(padL + pw, yOf(1.0));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          for (let i = 0; i < pc.length; i++) {
+            const px = xOf(pc[i].alpha), py = yOf(pc[i].r2);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = pal.cyan;
+          ctx.lineWidth = 2.1;
+          ctx.stroke();
+
+          ctx.fillStyle = pal.sub;
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText('alpha=0 (repulsion)', padL, h - 5);
+          ctx.fillText('alpha=2.0', Math.max(padL + 110, w - 64), h - 5);
+        } else if (state.zeroDensity) {
+          const zd = state.zeroDensity;
+          const xOf = sig => padL + ((sig - 0.5) / 0.5) * pw;
+          const yOf = val => padT + (1.0 - val / 1.30) * ph;
+
+          const drawCurve = (key, color, width, dash) => {
+            ctx.setLineDash(dash || []);
+            ctx.beginPath();
+            for (let i = 0; i < zd.length; i++) {
+              const px = xOf(zd[i].sigma), py = yOf(zd[i][key]);
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.stroke();
+            ctx.setLineDash([]);
+          };
+
+          drawCurve('ingham_1940', pal.sub, 1.3, [3, 3]);
+          drawCurve('huxley_1972', pal.gold, 1.6, []);
+          drawCurve('guth_maynard_2024', pal.cyan, 2.1, []);
+
+          const cx = xOf(0.70), cy = yOf((30 / 13) * 0.30);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = pal.mint;
+          ctx.fill();
+
+          ctx.fillStyle = pal.sub;
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText('sigma=0.50', padL, h - 5);
+          ctx.fillText('0.70 (9/13)', Math.max(padL + 45, cx - 26), h - 5);
+          ctx.fillText('1.00', Math.max(padL + 90, w - 36), h - 5);
+        }
+      }
+
+      function redrawAll() {
+        drawRelief();
+        drawOscilloscope();
+        drawPrimeSynthesis();
+        drawQ4Panel();
+      }
+
+      async function loadOscAndReliefWindow(tMin, tMax, btnId) {
+        for (const id of ['btnWinLow', 'btnWinMid', 'btnWinLehmer']) {
+          const el = document.getElementById(id);
+          const active = (id === btnId);
+          el.classList.toggle('active', active);
+          el.setAttribute('aria-pressed', String(active));
+        }
+        const pts = (tMax - tMin < 1.0) ? 200 : 280;
+        const [rOsc, rRel] = await Promise.all([
+          fetch(`/api/oscilloscope?t_min=${tMin}&t_max=${tMax}&points=${pts}`),
+          fetch(`/api/relief?t_min=${tMin}&t_max=${tMax}`)
+        ]);
+        state.osc = await rOsc.json();
+        state.relief = await rRel.json();
+
+        document.getElementById('lnkExportDxf').href = `/api/export/relief.dxf?t_min=${tMin}&t_max=${tMax}`;
+        document.getElementById('lnkExportStl').href = `/api/export/relief.stl?t_min=${tMin}&t_max=${tMax}`;
+        document.getElementById('ftReliefDomain').innerHTML =
+          `Domain: <b>sigma in [0, 1], t in [${tMin}, ${tMax}]</b>`;
+        document.getElementById('hudRelief').textContent =
+          `3D Window [${tMin}, ${tMax}] | Zero beacons: ${(state.relief.zeros_in_view || []).length} | sigma = 0.500`;
+        document.getElementById('hudOsc').textContent =
+          `Window [${tMin}, ${tMax}] | Crossings: ${(state.osc.zero_crossings || []).length} | Gram pts: ${(state.osc.gram_points || []).length}`;
+
+        drawRelief();
+        drawOscilloscope();
+      }
+
+      async function polishTargetHeight() {
+        const inp = document.getElementById('inpTargetT');
+        const tv = Math.max(10, Math.min(10000, Number(inp.value) || 14.13));
+        inp.value = String(tv);
+        const r = await fetch(`/api/polish-zero?t=${tv}`);
+        const d = await r.json();
+        if (d.gamma_28d) {
+          document.getElementById('ftPolished').innerHTML =
+            `28d Zero: <b>${d.gamma_28d.slice(0, 18)}...</b> (|zeta|=${d.abs_zeta_residual.toExponential(1)})`;
+          document.getElementById('hudOsc').textContent =
+            `Polished near t=${tv}: gamma=${d.gamma_28d} | Z'=${d.hardy_z_slope} | g_${d.nearest_gram_index}`;
+        }
+      }
+
+      async function init() {
+        const res = await fetch('/api/bootstrap');
+        const data = await res.json();
+        state.relief = data.relief;
+        state.osc = data.oscilloscope;
+        state.psi = data.prime_synthesis;
+        state.gue = data.gue;
+        state.pairCorr = data.pair_correlation;
+        state.zeroDensity = data.zero_density;
+        state.lehmer = data.lehmer;
+
+        document.getElementById('hdrZeros').textContent = String(data.certification.certified_count);
+        document.getElementById('hdrLehmer').textContent = data.lehmer.raw_gap.toFixed(5);
+        document.getElementById('ftGram').innerHTML =
+          `Gram Blocks: <b>${data.certification.good_gram_points} Good / ${data.certification.bad_gram_points} Bad</b>`;
+        document.getElementById('ftPolished').innerHTML =
+          `Trudgian |int S|: <b>&lt;= ${data.certification.trudgian_st_bound.toFixed(3)}</b>`;
+
+        const tb = document.getElementById('tbZeros');
+        tb.innerHTML = data.certification.zeros_table.map(z =>
+          `<tr><td>${z.index}</td><td class="cy">${z.gamma.toFixed(6)}</td><td>${z.abs_zeta.toExponential(1)}</td></tr>`
+        ).join('');
+
+        document.getElementById('ftPsiRmse').innerHTML =
+          `Truncation RMSE: <b>${data.prime_synthesis.l2_truncation_rmse.toFixed(3)}</b>`;
+        document.getElementById('ftSchoenfeld').innerHTML =
+          `Schoenfeld Ratio: <b>${(data.prime_synthesis.max_schoenfeld_ratio * 100).toFixed(1)}% (&lt;100%)</b>`;
+        document.getElementById('ftKs').innerHTML =
+          `KS GUE: <b>${data.gue.ks_statistic_gue.toFixed(3)}</b> vs Poisson: <b>${data.gue.ks_statistic_poisson.toFixed(3)}</b>`;
+
+        redrawAll();
+      }
+
+      // 3D Orbit, Wheel Zoom & Keyboard Accessibility Controls
+      const cvR = document.getElementById('cvRelief');
+      cvR.addEventListener('pointerdown', e => {
+        state.dragging = true;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { state.dragging = false; });
+      window.addEventListener('pointermove', e => {
+        if (!state.dragging) return;
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.yaw += dx * 0.01;
+        state.pitch = Math.max(0.16, Math.min(1.28, state.pitch + dy * 0.01));
+        document.getElementById('hudRelief').textContent =
+          `Azimuth: ${(state.yaw * 57.296).toFixed(1)} deg | Elevation: ${(state.pitch * 57.296).toFixed(1)} deg | Zoom: ${state.zoom.toFixed(2)}x`;
+        drawRelief();
+      });
+      cvR.addEventListener('wheel', e => {
+        e.preventDefault();
+        state.zoom = Math.max(0.75, Math.min(2.40, state.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+        document.getElementById('hudRelief').textContent =
+          `Zoom: ${state.zoom.toFixed(2)}x | Azimuth: ${(state.yaw * 57.296).toFixed(1)} deg | Waveguide: sigma = 0.500`;
+        drawRelief();
+      }, { passive: false });
+      cvR.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { state.yaw -= 0.08; drawRelief(); }
+        else if (e.key === 'ArrowRight') { state.yaw += 0.08; drawRelief(); }
+        else if (e.key === 'ArrowUp') { state.pitch = Math.min(1.28, state.pitch + 0.06); drawRelief(); }
+        else if (e.key === 'ArrowDown') { state.pitch = Math.max(0.16, state.pitch - 0.06); drawRelief(); }
+        else if (e.key === '+' || e.key === '=') { state.zoom = Math.min(2.40, state.zoom * 1.10); drawRelief(); }
+        else if (e.key === '-') { state.zoom = Math.max(0.75, state.zoom * 0.90); drawRelief(); }
+      });
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        state.zoom = Math.min(2.40, state.zoom * 1.14);
+        document.getElementById('hudRelief').textContent = `Zoom: ${state.zoom.toFixed(2)}x | Waveguide: sigma = 0.500`;
+        drawRelief();
+      });
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        state.zoom = Math.max(0.75, state.zoom * 0.88);
+        document.getElementById('hudRelief').textContent = `Zoom: ${state.zoom.toFixed(2)}x | Waveguide: sigma = 0.500`;
+        drawRelief();
+      });
+      document.getElementById('btnResetView').addEventListener('click', () => {
+        state.yaw = -0.62;
+        state.pitch = 0.54;
+        state.zoom = 1.34;
+        document.getElementById('hudRelief').textContent = 'View reset | Zoom: 1.34x | Waveguide: sigma = 0.500';
+        drawRelief();
+      });
+
+      document.getElementById('btnProjIso').addEventListener('click', () => {
+        state.projection = 'iso';
+        document.getElementById('btnProjIso').classList.add('active');
+        document.getElementById('btnProjIso').setAttribute('aria-pressed', 'true');
+        document.getElementById('btnProjPersp').classList.remove('active');
+        document.getElementById('btnProjPersp').setAttribute('aria-pressed', 'false');
+        drawRelief();
+      });
+      document.getElementById('btnProjPersp').addEventListener('click', () => {
+        state.projection = 'persp';
+        document.getElementById('btnProjPersp').classList.add('active');
+        document.getElementById('btnProjPersp').setAttribute('aria-pressed', 'true');
+        document.getElementById('btnProjIso').classList.remove('active');
+        document.getElementById('btnProjIso').setAttribute('aria-pressed', 'false');
+        drawRelief();
+      });
+
+      // Live Hover Crosshair Reticles on Oscilloscope & Prime Staircase
+      const cvOsc = document.getElementById('cvOsc');
+      cvOsc.addEventListener('pointermove', e => {
+        if (!state.osc) return;
+        const rect = cvOsc.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - 36) / Math.max(10, rect.width - 46)));
+        const idx = Math.min(state.osc.t.length - 1, Math.max(0, Math.round(frac * (state.osc.t.length - 1))));
+        state.oscHoverIdx = idx;
+        document.getElementById('hudOsc').textContent =
+          `Reticle: t = ${state.osc.t[idx].toFixed(5)} | Hardy Z(t) = ${state.osc.z[idx].toFixed(5)}`;
+        drawOscilloscope();
+      });
+      cvOsc.addEventListener('pointerleave', () => { state.oscHoverIdx = -1; drawOscilloscope(); });
+
+      const cvPsi = document.getElementById('cvPsi');
+      cvPsi.addEventListener('pointermove', e => {
+        if (!state.psi) return;
+        const rect = cvPsi.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - 34) / Math.max(10, rect.width - 46)));
+        const idx = Math.min(state.psi.samples_x.length - 1, Math.max(0, Math.round(frac * (state.psi.samples_x.length - 1))));
+        state.psiHoverIdx = idx;
+        document.getElementById('hudPsi').textContent =
+          `x = ${state.psi.samples_x[idx].toFixed(2)} | psi(x) = ${state.psi.exact_psi[idx].toFixed(3)} | psi_K(x) = ${state.psi.explicit_psi_k[idx].toFixed(3)}`;
+        drawPrimeSynthesis();
+      });
+      cvPsi.addEventListener('pointerleave', () => { state.psiHoverIdx = -1; drawPrimeSynthesis(); });
+
+      document.getElementById('btnWinLow').addEventListener('click', () => loadOscAndReliefWindow(10, 52, 'btnWinLow'));
+      document.getElementById('btnWinMid').addEventListener('click', () => loadOscAndReliefWindow(52, 105, 'btnWinMid'));
+      document.getElementById('btnWinLehmer').addEventListener('click', () => loadOscAndReliefWindow(7005.04, 7005.12, 'btnWinLehmer'));
+      document.getElementById('btnPolishZero').addEventListener('click', polishTargetHeight);
+
+      let kTimer = null;
+      document.getElementById('rngK').addEventListener('input', e => {
+        const kv = Number(e.target.value);
+        document.getElementById('lblK').textContent = String(kv);
+        clearTimeout(kTimer);
+        kTimer = setTimeout(async () => {
+          const r = await fetch(`/api/prime-synthesis?k=${kv}&x_max=100`);
+          state.psi = await r.json();
+          document.getElementById('ftPsiRmse').innerHTML =
+            `Truncation RMSE (K=${kv}): <b>${state.psi.l2_truncation_rmse.toFixed(3)}</b>`;
+          drawPrimeSynthesis();
+        }, 60);
+      });
+
+      let lamTimer = null;
+      document.getElementById('rngLam').addEventListener('input', e => {
+        const lv = Number(e.target.value);
+        document.getElementById('lblLam').textContent = lv.toFixed(2);
+        clearTimeout(lamTimer);
+        lamTimer = setTimeout(async () => {
+          const r = await fetch(`/api/heat-flow?lam=${lv}`);
+          const d = await r.json();
+          state.gue = d.gue;
+          document.getElementById('hudGue').textContent =
+            `H_lambda deformation (lambda=${lv.toFixed(2)}) | Lehmer gap(lambda): ${d.lehmer_gap_at_lambda.toFixed(5)}`;
+          document.getElementById('ftKs').innerHTML =
+            `KS GUE: <b>${d.gue.ks_statistic_gue.toFixed(3)}</b> vs Poisson: <b>${d.gue.ks_statistic_poisson.toFixed(3)}</b>`;
+          drawQ4Panel();
+        }, 60);
+      });
+
+      function setQ4Tab(mode) {
+        state.q4Mode = mode;
+        const map = { gue: 'btnTabGue', pair: 'btnTabPair', density: 'btnTabDensity' };
+        for (const [m, id] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          const on = (m === mode);
+          el.classList.toggle('active', on);
+          el.setAttribute('aria-pressed', String(on));
+        }
+        if (mode === 'gue') {
+          document.getElementById('hudGue').textContent = 'Wigner GUE (32/pi^2) s^2 exp(-4s^2/pi) vs Unfolded Spacings';
+        } else if (mode === 'pair') {
+          document.getElementById('hudGue').textContent = 'Montgomery-Dyson GUE Sine-Kernel Pair Correlation R_2(alpha) = 1 - (sin(pi*alpha)/(pi*alpha))^2';
+        } else {
+          document.getElementById('hudGue').textContent = 'Zero-Density Exponents: Guth-Maynard 30/13 (cyan) vs Huxley 12/5 (gold) & Ingham (dashed)';
+        }
+        drawQ4Panel();
+      }
+
+      document.getElementById('btnTabGue').addEventListener('click', () => setQ4Tab('gue'));
+      document.getElementById('btnTabPair').addEventListener('click', () => setQ4Tab('pair'));
+      document.getElementById('btnTabDensity').addEventListener('click', () => setQ4Tab('density'));
+
+      const themeBtn = document.getElementById('btnThemeToggle');
+      function applyTheme(nextTheme) {
+        const isLight = nextTheme === 'light';
+        document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        themeBtn.textContent = isLight ? 'Dark Theme' : 'Light Theme';
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeBtn.classList.toggle('active', isLight);
+        try { localStorage.setItem('clepsydrion-theme', isLight ? 'light' : 'dark'); } catch {}
+        redrawAll();
+      }
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(cur);
+      });
+      try {
+        if (localStorage.getItem('clepsydrion-theme') === 'light') applyTheme('light');
+      } catch {}
+
+      const ro = new ResizeObserver(() => redrawAll());
+      ro.observe(document.body);
+      init();
+    })();
+  </script>
+</body>
+</html>

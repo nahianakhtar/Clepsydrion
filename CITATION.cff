@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Clepsydrion or its mathematical verification results, please cite it as below."
+title: "Clepsydrion: Analytic, Spectral, and Polyhedral Metrology of the Riemann Critical Strip"
+version: 1.2.0
+date-released: "2026-12-18"
+license: Apache-2.0
+url: "https://subvenyx.com/notes/Clepsydrion.html"
+repository-code: "https://github.com/nahianakhtar/Clepsydrion"
+authors:
+  - family-names: "Akhtar"
+    given-names: "Nahian"
+    affiliation: "Subvenyx Systems International"
+keywords:
+  - riemann-hypothesis
+  - analytic-number-theory
+  - turing-method
+  - lehmer-pairs
+  - random-matrix-theory
+  - de-bruijn-newman-constant
+  - computational-topology

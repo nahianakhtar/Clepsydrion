@@ -1,0 +1,1825 @@
+{
+  "cert_report": {
+    "t_upper": 405.07706182977114,
+    "gram_index_upper": 204,
+    "expected_total_zeros": 205,
+    "certified_on_line_count": 205,
+    "all_zeros_simple_and_on_line": true,
+    "trudgian_integral_st_bound": 1.0805300522667993,
+    "good_gram_points": 204,
+    "bad_gram_points": 3,
+    "zeros": [
+      {
+        "index": 1,
+        "gamma": 14.134725141734695,
+        "gamma_str": "14.1347251417346937904573",
+        "abs_zeta_residual": 6.207071946501536e-31,
+        "hardy_z_slope": 0.7931604333565061,
+        "bracket_low": 14.08,
+        "bracket_high": 14.2
+      },
+      {
+        "index": 2,
+        "gamma": 21.022039638771556,
+        "gamma_str": "21.0220396387715549926285",
+        "abs_zeta_residual": 4.331483172259611e-31,
+        "hardy_z_slope": -1.1368391068279748,
+        "bracket_low": 20.92,
+        "bracket_high": 21.04
+      },
+      {
+        "index": 3,
+        "gamma": 25.01085758014569,
+        "gamma_str": "25.0108575801456887632138",
+        "abs_zeta_residual": 1.5567111264559666e-30,
+        "hardy_z_slope": 1.37172128721613,
+        "bracket_low": 25.0,
+        "bracket_high": 25.119999999999997
+      },
+      {
+        "index": 4,
+        "gamma": 30.424876125859512,
+        "gamma_str": "30.4248761258595132103119",
+        "abs_zeta_residual": 1.3679479753274117e-30,
+        "hardy_z_slope": -1.3039409504035773,
+        "bracket_low": 30.4,
+        "bracket_high": 30.52
+      },
+      {
+        "index": 5,
+        "gamma": 32.93506158773919,
+        "gamma_str": "32.9350615877391896906624",
+        "abs_zeta_residual": 1.9570941292763096e-30,
+        "hardy_z_slope": 1.3821195368556258,
+        "bracket_low": 32.92,
+        "bracket_high": 33.04
+      },
+      {
+        "index": 6,
+        "gamma": 37.586178158825675,
+        "gamma_str": "37.5861781588256712572178",
+        "abs_zeta_residual": 3.1218695384085027e-30,
+        "hardy_z_slope": -1.9365079652925943,
+        "bracket_low": 37.480000000000004,
+        "bracket_high": 37.599999999999994
+      },
+      {
+        "index": 7,
+        "gamma": 40.9187190121475,
+        "gamma_str": "40.9187190121474951873981",
+        "abs_zeta_residual": 1.4297460968890813e-30,
+        "hardy_z_slope": 1.4906107614888204,
+        "bracket_low": 40.84,
+        "bracket_high": 40.959999999999994
+      },
+      {
+        "index": 8,
+        "gamma": 43.327073280915,
+        "gamma_str": "43.3270732809149995194961",
+        "abs_zeta_residual": 5.1353541983028e-30,
+        "hardy_z_slope": -1.833511126245459,
+        "bracket_low": 43.24,
+        "bracket_high": 43.36
+      },
+      {
+        "index": 9,
+        "gamma": 48.00515088116716,
+        "gamma_str": "48.0051508811671597279425",
+        "abs_zeta_residual": 2.0123711108239027e-28,
+        "hardy_z_slope": 1.5680314756251592,
+        "bracket_low": 47.92,
+        "bracket_high": 48.04
+      },
+      {
+        "index": 10,
+        "gamma": 49.7738324776723,
+        "gamma_str": "49.7738324776723021819168",
+        "abs_zeta_residual": 2.3985379135636416e-30,
+        "hardy_z_slope": -1.418932250429311,
+        "bracket_low": 49.72,
+        "bracket_high": 49.839999999999996
+      },
+      {
+        "index": 11,
+        "gamma": 52.970321477714464,
+        "gamma_str": "52.9703214777144606441473",
+        "abs_zeta_residual": 5.482449326768062e-31,
+        "hardy_z_slope": 2.4265790678464443,
+        "bracket_low": 52.96,
+        "bracket_high": 53.08
+      },
+      {
+        "index": 12,
+        "gamma": 56.44624769706339,
+        "gamma_str": "56.4462476970633948043678",
+        "abs_zeta_residual": 8.631832958527726e-30,
+        "hardy_z_slope": -2.367934929295201,
+        "bracket_low": 56.44,
+        "bracket_high": 56.559999999999995
+      },
+      {
+        "index": 13,
+        "gamma": 59.34704400260235,
+        "gamma_str": "59.3470440026023530796536",
+        "abs_zeta_residual": 2.1358947525009236e-30,
+        "hardy_z_slope": 1.391805616760924,
+        "bracket_low": 59.32,
+        "bracket_high": 59.44
+      },
+      {
+        "index": 14,
+        "gamma": 60.83177852460981,
+        "gamma_str": "60.8317785246098098442599",
+        "abs_zeta_residual": 5.927999626346836e-27,
+        "hardy_z_slope": -1.6541481995269909,
+        "bracket_low": 60.76,
+        "bracket_high": 60.879999999999995
+      },
+      {
+        "index": 15,
+        "gamma": 65.1125440480816,
+        "gamma_str": "65.1125440480816066608751",
+        "abs_zeta_residual": 3.3855970524420125e-30,
+        "hardy_z_slope": 2.2877790140227554,
+        "bracket_low": 65.08,
+        "bracket_high": 65.19999999999999
+      },
+      {
+        "index": 16,
+        "gamma": 67.07981052949417,
+        "gamma_str": "67.0798105294941737144788",
+        "abs_zeta_residual": 8.883744331503109e-30,
+        "hardy_z_slope": -1.783579559212897,
+        "bracket_low": 67.0,
+        "bracket_high": 67.12
+      },
+      {
+        "index": 17,
+        "gamma": 69.54640171117398,
+        "gamma_str": "69.5464017111739792529269",
+        "abs_zeta_residual": 1.2760743662970368e-29,
+        "hardy_z_slope": 2.1863110175645235,
+        "bracket_low": 69.52,
+        "bracket_high": 69.64
+      },
+      {
+        "index": 18,
+        "gamma": 72.0671576744819,
+        "gamma_str": "72.0671576744819075825221",
+        "abs_zeta_residual": 9.505308893881802e-30,
+        "hardy_z_slope": -2.964533986378066,
+        "bracket_low": 72.03999999999999,
+        "bracket_high": 72.16
+      },
+      {
+        "index": 19,
+        "gamma": 75.70469069908393,
+        "gamma_str": "75.7046906990839331683269",
+        "abs_zeta_residual": 2.6685601377223207e-26,
+        "hardy_z_slope": 1.7795559953090005,
+        "bracket_low": 75.64,
+        "bracket_high": 75.75999999999999
+      },
+      {
+        "index": 20,
+        "gamma": 77.1448400688748,
+        "gamma_str": "77.1448400688748053726827",
+        "abs_zeta_residual": 7.55452244061398e-30,
+        "hardy_z_slope": -1.4575425905002102,
+        "bracket_low": 77.08,
+        "bracket_high": 77.2
+      },
+      {
+        "index": 21,
+        "gamma": 79.33737502024937,
+        "gamma_str": "79.3373750202493679227636",
+        "abs_zeta_residual": 6.833850637994328e-30,
+        "hardy_z_slope": 2.6378862095740034,
+        "bracket_low": 79.24,
+        "bracket_high": 79.36
+      },
+      {
+        "index": 22,
+        "gamma": 82.91038085408603,
+        "gamma_str": "82.9103808540860301831648",
+        "abs_zeta_residual": 2.9917152196105315e-29,
+        "hardy_z_slope": -2.6268735592159773,
+        "bracket_low": 82.84,
+        "bracket_high": 82.96
+      },
+      {
+        "index": 23,
+        "gamma": 84.73549298051705,
+        "gamma_str": "84.7354929805170501057353",
+        "abs_zeta_residual": 5.5149936472078875e-30,
+        "hardy_z_slope": 2.16177883513602,
+        "bracket_low": 84.64,
+        "bracket_high": 84.75999999999999
+      },
+      {
+        "index": 24,
+        "gamma": 87.42527461312523,
+        "gamma_str": "87.4252746131252294065317",
+        "abs_zeta_residual": 6.96083406332783e-30,
+        "hardy_z_slope": -1.8004434970398635,
+        "bracket_low": 87.39999999999999,
+        "bracket_high": 87.52
+      },
+      {
+        "index": 25,
+        "gamma": 88.80911120763446,
+        "gamma_str": "88.8091112076344654236823",
+        "abs_zeta_residual": 4.306562603361995e-28,
+        "hardy_z_slope": 2.176460781293764,
+        "bracket_low": 88.72,
+        "bracket_high": 88.84
+      },
+      {
+        "index": 26,
+        "gamma": 92.49189927055849,
+        "gamma_str": "92.4918992705584842962597",
+        "abs_zeta_residual": 1.0048518279494676e-29,
+        "hardy_z_slope": -3.0050833841095375,
+        "bracket_low": 92.44,
+        "bracket_high": 92.56
+      },
+      {
+        "index": 27,
+        "gamma": 94.65134404051989,
+        "gamma_str": "94.6513440405198869665979",
+        "abs_zeta_residual": 6.157297538263524e-29,
+        "hardy_z_slope": 1.4794021829452775,
+        "bracket_low": 94.6,
+        "bracket_high": 94.72
+      },
+      {
+        "index": 28,
+        "gamma": 95.87063422824531,
+        "gamma_str": "95.870634228245309758741",
+        "abs_zeta_residual": 6.12042426878782e-26,
+        "hardy_z_slope": -1.6935597445291009,
+        "bracket_low": 95.8,
+        "bracket_high": 95.92
+      },
+      {
+        "index": 29,
+        "gamma": 98.83119421819369,
+        "gamma_str": "98.8311942181936922333244",
+        "abs_zeta_residual": 1.8788836795621562e-26,
+        "hardy_z_slope": 3.5157670735552755,
+        "bracket_low": 98.8,
+        "bracket_high": 98.92
+      },
+      {
+        "index": 30,
+        "gamma": 101.31785100573138,
+        "gamma_str": "101.317851005731391228785",
+        "abs_zeta_residual": 3.5678029766047085e-30,
+        "hardy_z_slope": -3.154647299576245,
+        "bracket_low": 101.2,
+        "bracket_high": 101.32
+      },
+      {
+        "index": 31,
+        "gamma": 103.72553804047834,
+        "gamma_str": "103.725538040478339416398",
+        "abs_zeta_residual": 1.2907965888305903e-29,
+        "hardy_z_slope": 2.167414573753041,
+        "bracket_low": 103.72,
+        "bracket_high": 103.84
+      },
+      {
+        "index": 32,
+        "gamma": 105.44662305232609,
+        "gamma_str": "105.446623052326094493671",
+        "abs_zeta_residual": 3.90268081432981e-30,
+        "hardy_z_slope": -1.8736854760574841,
+        "bracket_low": 105.39999999999999,
+        "bracket_high": 105.52
+      },
+      {
+        "index": 33,
+        "gamma": 107.1686111842764,
+        "gamma_str": "107.168611184276407515123",
+        "abs_zeta_residual": 1.464420980690933e-29,
+        "hardy_z_slope": 2.9824971541209173,
+        "bracket_low": 107.08,
+        "bracket_high": 107.2
+      },
+      {
+        "index": 34,
+        "gamma": 111.02953554316967,
+        "gamma_str": "111.029535543169674524656",
+        "abs_zeta_residual": 5.845942972103177e-30,
+        "hardy_z_slope": -1.5908457594888537,
+        "bracket_low": 110.92,
+        "bracket_high": 111.03999999999999
+      },
+      {
+        "index": 35,
+        "gamma": 111.87465917699264,
+        "gamma_str": "111.874659176992637085612",
+        "abs_zeta_residual": 3.347807165692175e-30,
+        "hardy_z_slope": 1.3611507768931483,
+        "bracket_low": 111.75999999999999,
+        "bracket_high": 111.88
+      },
+      {
+        "index": 36,
+        "gamma": 114.32022091545271,
+        "gamma_str": "114.320220915452712765891",
+        "abs_zeta_residual": 3.656537744209848e-26,
+        "hardy_z_slope": -2.5462784089853314,
+        "bracket_low": 114.28,
+        "bracket_high": 114.39999999999999
+      },
+      {
+        "index": 37,
+        "gamma": 116.22668032085755,
+        "gamma_str": "116.226680320857554382161",
+        "abs_zeta_residual": 6.31585943168751e-30,
+        "hardy_z_slope": 3.119005986211207,
+        "bracket_low": 116.2,
+        "bracket_high": 116.32
+      },
+      {
+        "index": 38,
+        "gamma": 118.79078286597621,
+        "gamma_str": "118.790782865976217322979",
+        "abs_zeta_residual": 2.633298526695468e-29,
+        "hardy_z_slope": -3.887616998927384,
+        "bracket_low": 118.72,
+        "bracket_high": 118.83999999999999
+      },
+      {
+        "index": 39,
+        "gamma": 121.37012500242065,
+        "gamma_str": "121.370125002420645918946",
+        "abs_zeta_residual": 7.562838372824915e-30,
+        "hardy_z_slope": 2.2949395203333562,
+        "bracket_low": 121.36,
+        "bracket_high": 121.47999999999999
+      },
+      {
+        "index": 40,
+        "gamma": 122.94682929355258,
+        "gamma_str": "122.946829293552588200817",
+        "abs_zeta_residual": 5.5480111286949475e-30,
+        "hardy_z_slope": -1.5591455986677571,
+        "bracket_low": 122.92,
+        "bracket_high": 123.03999999999999
+      },
+      {
+        "index": 41,
+        "gamma": 124.25681855434577,
+        "gamma_str": "124.256818554345767184732",
+        "abs_zeta_residual": 1.1579547337952395e-25,
+        "hardy_z_slope": 2.3159363630755347,
+        "bracket_low": 124.24,
+        "bracket_high": 124.36
+      },
+      {
+        "index": 42,
+        "gamma": 127.5166838795965,
+        "gamma_str": "127.516683879596495124279",
+        "abs_zeta_residual": 1.2039970824943572e-29,
+        "hardy_z_slope": -3.9384177785437524,
+        "bracket_low": 127.47999999999999,
+        "bracket_high": 127.6
+      },
+      {
+        "index": 43,
+        "gamma": 129.57870419995606,
+        "gamma_str": "129.578704199956050985768",
+        "abs_zeta_residual": 1.3700165402741994e-29,
+        "hardy_z_slope": 2.34394324442839,
+        "bracket_low": 129.51999999999998,
+        "bracket_high": 129.64
+      },
+      {
+        "index": 44,
+        "gamma": 131.08768853093267,
+        "gamma_str": "131.087688530932656723566",
+        "abs_zeta_residual": 1.6104629919398283e-29,
+        "hardy_z_slope": -2.319646831720941,
+        "bracket_low": 131.07999999999998,
+        "bracket_high": 131.2
+      },
+      {
+        "index": 45,
+        "gamma": 133.4977372029976,
+        "gamma_str": "133.49773720299758645013",
+        "abs_zeta_residual": 2.7768522818768767e-29,
+        "hardy_z_slope": 2.2892664242911436,
+        "bracket_low": 133.48,
+        "bracket_high": 133.6
+      },
+      {
+        "index": 46,
+        "gamma": 134.75650975337388,
+        "gamma_str": "134.756509753373871331326",
+        "abs_zeta_residual": 4.671400371842949e-26,
+        "hardy_z_slope": -2.8175323730309136,
+        "bracket_low": 134.68,
+        "bracket_high": 134.8
+      },
+      {
+        "index": 47,
+        "gamma": 138.11604205453344,
+        "gamma_str": "138.116042054533443200192",
+        "abs_zeta_residual": 1.841786531684419e-26,
+        "hardy_z_slope": 3.1597870987941756,
+        "bracket_low": 138.04,
+        "bracket_high": 138.16
+      },
+      {
+        "index": 48,
+        "gamma": 139.7362089521214,
+        "gamma_str": "139.73620895212138895045",
+        "abs_zeta_residual": 1.687831829864612e-29,
+        "hardy_z_slope": -1.8014984768443536,
+        "bracket_low": 139.72,
+        "bracket_high": 139.84
+      },
+      {
+        "index": 49,
+        "gamma": 141.12370740402113,
+        "gamma_str": "141.12370740402112376194",
+        "abs_zeta_residual": 2.049818744755243e-29,
+        "hardy_z_slope": 2.018147575840671,
+        "bracket_low": 141.04,
+        "bracket_high": 141.16
+      },
+      {
+        "index": 50,
+        "gamma": 143.11184580762063,
+        "gamma_str": "143.111845807620632739405",
+        "abs_zeta_residual": 3.407930209931431e-29,
+        "hardy_z_slope": -3.7497578249652035,
+        "bracket_low": 143.07999999999998,
+        "bracket_high": 143.2
+      },
+      {
+        "index": 51,
+        "gamma": 146.0009824867655,
+        "gamma_str": "146.000982486765518547403",
+        "abs_zeta_residual": 1.2799698986785277e-28,
+        "hardy_z_slope": 3.2479356811028706,
+        "bracket_low": 145.96,
+        "bracket_high": 146.07999999999998
+      },
+      {
+        "index": 52,
+        "gamma": 147.42276534255961,
+        "gamma_str": "147.422765342559602049521",
+        "abs_zeta_residual": 2.592522215144455e-29,
+        "hardy_z_slope": -2.8171959955254944,
+        "bracket_low": 147.4,
+        "bracket_high": 147.51999999999998
+      },
+      {
+        "index": 53,
+        "gamma": 150.05352042078488,
+        "gamma_str": "150.053520420784880351432",
+        "abs_zeta_residual": 9.085619586073695e-29,
+        "hardy_z_slope": 1.6201641894629866,
+        "bracket_low": 150.04,
+        "bracket_high": 150.16
+      },
+      {
+        "index": 54,
+        "gamma": 150.92525761224147,
+        "gamma_str": "150.925257612241466761853",
+        "abs_zeta_residual": 6.455670298782922e-30,
+        "hardy_z_slope": -1.582216990833738,
+        "bracket_low": 150.88,
+        "bracket_high": 151.0
+      },
+      {
+        "index": 55,
+        "gamma": 153.0246938111989,
+        "gamma_str": "153.024693811198896198257",
+        "abs_zeta_residual": 3.661631940688671e-30,
+        "hardy_z_slope": 4.241970061210363,
+        "bracket_low": 152.92,
+        "bracket_high": 153.04
+      },
+      {
+        "index": 56,
+        "gamma": 156.11290929423788,
+        "gamma_str": "156.11290929423786756975",
+        "abs_zeta_residual": 1.815470530344177e-25,
+        "hardy_z_slope": -3.095738538526666,
+        "bracket_low": 156.04,
+        "bracket_high": 156.16
+      },
+      {
+        "index": 57,
+        "gamma": 157.59759181759406,
+        "gamma_str": "157.597591817594059887531",
+        "abs_zeta_residual": 1.1675804086639936e-29,
+        "hardy_z_slope": 1.7431296399396334,
+        "bracket_low": 157.48,
+        "bracket_high": 157.6
+      },
+      {
+        "index": 58,
+        "gamma": 158.8499881714205,
+        "gamma_str": "158.849988171420498724175",
+        "abs_zeta_residual": 2.374007739483519e-26,
+        "hardy_z_slope": -2.135779999367715,
+        "bracket_low": 158.79999999999998,
+        "bracket_high": 158.92
+      },
+      {
+        "index": 59,
+        "gamma": 161.18896413759603,
+        "gamma_str": "161.188964137596027519437",
+        "abs_zeta_residual": 3.525835404594588e-29,
+        "hardy_z_slope": 3.590702840290745,
+        "bracket_low": 161.07999999999998,
+        "bracket_high": 161.2
+      },
+      {
+        "index": 60,
+        "gamma": 163.030709687182,
+        "gamma_str": "163.030709687181987243311",
+        "abs_zeta_residual": 1.1178724140214427e-29,
+        "hardy_z_slope": -4.114423277641729,
+        "bracket_low": 163.0,
+        "bracket_high": 163.12
+      },
+      {
+        "index": 61,
+        "gamma": 165.5370691879004,
+        "gamma_str": "165.537069187900418830039",
+        "abs_zeta_residual": 2.576850276047827e-29,
+        "hardy_z_slope": 3.3943066954941408,
+        "bracket_low": 165.51999999999998,
+        "bracket_high": 165.64
+      },
+      {
+        "index": 62,
+        "gamma": 167.1844399781745,
+        "gamma_str": "167.184439978174513440958",
+        "abs_zeta_residual": 1.8081132716400187e-29,
+        "hardy_z_slope": -2.4560689106037628,
+        "bracket_low": 167.07999999999998,
+        "bracket_high": 167.2
+      },
+      {
+        "index": 63,
+        "gamma": 169.09451541556882,
+        "gamma_str": "169.094515415568821489506",
+        "abs_zeta_residual": 3.3888886216041917e-26,
+        "hardy_z_slope": 1.5360756874845387,
+        "bracket_low": 169.0,
+        "bracket_high": 169.12
+      },
+      {
+        "index": 64,
+        "gamma": 169.9119764794117,
+        "gamma_str": "169.9119764794116989667",
+        "abs_zeta_residual": 1.3757585403054463e-29,
+        "hardy_z_slope": -1.9789374681266914,
+        "bracket_low": 169.84,
+        "bracket_high": 169.96
+      },
+      {
+        "index": 65,
+        "gamma": 173.41153651959155,
+        "gamma_str": "173.411536519591552959846",
+        "abs_zeta_residual": 3.1247448950942114e-25,
+        "hardy_z_slope": 3.486440628243158,
+        "bracket_low": 173.32,
+        "bracket_high": 173.44
+      },
+      {
+        "index": 66,
+        "gamma": 174.75419152336573,
+        "gamma_str": "174.754191523365725813379",
+        "abs_zeta_residual": 3.366003473022447e-25,
+        "hardy_z_slope": -2.354940176796607,
+        "bracket_low": 174.64,
+        "bracket_high": 174.76
+      },
+      {
+        "index": 67,
+        "gamma": 176.44143429771043,
+        "gamma_str": "176.441434297710418888893",
+        "abs_zeta_residual": 1.5168129652400249e-29,
+        "hardy_z_slope": 2.6589608022554057,
+        "bracket_low": 176.44,
+        "bracket_high": 176.56
+      },
+      {
+        "index": 68,
+        "gamma": 178.37740777609997,
+        "gamma_str": "178.377407776099977285831",
+        "abs_zeta_residual": 2.3089327562096963e-29,
+        "hardy_z_slope": -2.820578744145183,
+        "bracket_low": 178.35999999999999,
+        "bracket_high": 178.48
+      },
+      {
+        "index": 69,
+        "gamma": 179.916484020257,
+        "gamma_str": "179.91648402025699613934",
+        "abs_zeta_residual": 2.377636749978011e-30,
+        "hardy_z_slope": 3.5062060173754506,
+        "bracket_low": 179.79999999999998,
+        "bracket_high": 179.92
+      },
+      {
+        "index": 70,
+        "gamma": 182.20707848436646,
+        "gamma_str": "182.207078484366461915407",
+        "abs_zeta_residual": 5.259241939047951e-29,
+        "hardy_z_slope": -5.010613528798498,
+        "bracket_low": 182.2,
+        "bracket_high": 182.32
+      },
+      {
+        "index": 71,
+        "gamma": 184.8744678483875,
+        "gamma_str": "184.874467848387508800961",
+        "abs_zeta_residual": 7.997418765922065e-30,
+        "hardy_z_slope": 1.4943369665238604,
+        "bracket_low": 184.84,
+        "bracket_high": 184.95999999999998
+      },
+      {
+        "index": 72,
+        "gamma": 185.59878367770747,
+        "gamma_str": "185.598783677707471466528",
+        "abs_zeta_residual": 3.0742565779334637e-30,
+        "hardy_z_slope": -1.2331770315444004,
+        "bracket_low": 185.56,
+        "bracket_high": 185.68
+      },
+      {
+        "index": 73,
+        "gamma": 187.22892258350186,
+        "gamma_str": "187.228922583501851991642",
+        "abs_zeta_residual": 2.1309656213942315e-30,
+        "hardy_z_slope": 2.835725439800282,
+        "bracket_low": 187.12,
+        "bracket_high": 187.23999999999998
+      },
+      {
+        "index": 74,
+        "gamma": 189.41615865601693,
+        "gamma_str": "189.416158656016937084852",
+        "abs_zeta_residual": 2.9821685080751844e-29,
+        "hardy_z_slope": -5.046888326832378,
+        "bracket_low": 189.4,
+        "bracket_high": 189.51999999999998
+      },
+      {
+        "index": 75,
+        "gamma": 192.0266563607138,
+        "gamma_str": "192.026656360713786547284",
+        "abs_zeta_residual": 1.0996390063670775e-25,
+        "hardy_z_slope": 2.7696523713966306,
+        "bracket_low": 191.92,
+        "bracket_high": 192.04
+      },
+      {
+        "index": 76,
+        "gamma": 193.0797266038457,
+        "gamma_str": "193.079726603845704047402",
+        "abs_zeta_residual": 1.5476921753090604e-28,
+        "hardy_z_slope": -2.3906475478941425,
+        "bracket_low": 193.0,
+        "bracket_high": 193.12
+      },
+      {
+        "index": 77,
+        "gamma": 195.26539667952923,
+        "gamma_str": "195.265396679529235321463",
+        "abs_zeta_residual": 2.08527712680768e-29,
+        "hardy_z_slope": 2.850131333090213,
+        "bracket_low": 195.16,
+        "bracket_high": 195.28
+      },
+      {
+        "index": 78,
+        "gamma": 196.87648184095832,
+        "gamma_str": "196.876481840958316948622",
+        "abs_zeta_residual": 1.1945617780175924e-29,
+        "hardy_z_slope": -2.181056548204644,
+        "bracket_low": 196.84,
+        "bracket_high": 196.95999999999998
+      },
+      {
+        "index": 79,
+        "gamma": 198.01530967625192,
+        "gamma_str": "198.01530967625191242492",
+        "abs_zeta_residual": 1.7532240735178325e-26,
+        "hardy_z_slope": 3.157905155276447,
+        "bracket_low": 197.92,
+        "bracket_high": 198.04
+      },
+      {
+        "index": 80,
+        "gamma": 201.2647519437038,
+        "gamma_str": "201.264751943703788733016",
+        "abs_zeta_residual": 2.7576082207429343e-25,
+        "hardy_z_slope": -3.3826202282321702,
+        "bracket_low": 201.16,
+        "bracket_high": 201.28
+      },
+      {
+        "index": 81,
+        "gamma": 202.49359451414054,
+        "gamma_str": "202.493594514140534277687",
+        "abs_zeta_residual": 9.904206312180064e-25,
+        "hardy_z_slope": 2.2330964316893644,
+        "bracket_low": 202.48,
+        "bracket_high": 202.6
+      },
+      {
+        "index": 82,
+        "gamma": 204.18967180310455,
+        "gamma_str": "204.189671803104554330716",
+        "abs_zeta_residual": 7.241411918618924e-30,
+        "hardy_z_slope": -2.0763257569908524,
+        "bracket_low": 204.16,
+        "bracket_high": 204.28
+      },
+      {
+        "index": 83,
+        "gamma": 205.3946972021633,
+        "gamma_str": "205.394697202163286025212",
+        "abs_zeta_residual": 5.244808293430249e-25,
+        "hardy_z_slope": 2.8002874657900754,
+        "bracket_low": 205.35999999999999,
+        "bracket_high": 205.48
+      },
+      {
+        "index": 84,
+        "gamma": 207.90625888780622,
+        "gamma_str": "207.906258887806209861502",
+        "abs_zeta_residual": 4.8893020040981155e-30,
+        "hardy_z_slope": -4.517097004874417,
+        "bracket_low": 207.88,
+        "bracket_high": 208.0
+      },
+      {
+        "index": 85,
+        "gamma": 209.57650971685626,
+        "gamma_str": "209.576509716856259852836",
+        "abs_zeta_residual": 1.4757947816877998e-29,
+        "hardy_z_slope": 4.117986512910689,
+        "bracket_low": 209.56,
+        "bracket_high": 209.68
+      },
+      {
+        "index": 86,
+        "gamma": 211.6908625953653,
+        "gamma_str": "211.690862595365307563907",
+        "abs_zeta_residual": 3.1488418713680013e-29,
+        "hardy_z_slope": -3.3105085598049806,
+        "bracket_low": 211.6,
+        "bracket_high": 211.72
+      },
+      {
+        "index": 87,
+        "gamma": 213.34791935971268,
+        "gamma_str": "213.347919359712666190639",
+        "abs_zeta_residual": 2.314559798022851e-29,
+        "hardy_z_slope": 2.085222144104524,
+        "bracket_low": 213.28,
+        "bracket_high": 213.4
+      },
+      {
+        "index": 88,
+        "gamma": 214.54704478349143,
+        "gamma_str": "214.547044783491423222944",
+        "abs_zeta_residual": 4.999870893750482e-29,
+        "hardy_z_slope": -2.2093658356077173,
+        "bracket_low": 214.48,
+        "bracket_high": 214.6
+      },
+      {
+        "index": 89,
+        "gamma": 216.1695385082637,
+        "gamma_str": "216.16953850826370026587",
+        "abs_zeta_residual": 2.703053214652257e-29,
+        "hardy_z_slope": 4.4145113103047295,
+        "bracket_low": 216.16,
+        "bracket_high": 216.28
+      },
+      {
+        "index": 90,
+        "gamma": 219.0675963490214,
+        "gamma_str": "219.067596349021378985677",
+        "abs_zeta_residual": 9.292453986153906e-29,
+        "hardy_z_slope": -4.128083396893857,
+        "bracket_low": 219.04,
+        "bracket_high": 219.16
+      },
+      {
+        "index": 91,
+        "gamma": 220.714918839314,
+        "gamma_str": "220.714918839314003369116",
+        "abs_zeta_residual": 6.535326482284916e-27,
+        "hardy_z_slope": 1.4759874806703217,
+        "bracket_low": 220.6,
+        "bracket_high": 220.72
+      },
+      {
+        "index": 92,
+        "gamma": 221.43070555469333,
+        "gamma_str": "221.430705554693338732097",
+        "abs_zeta_residual": 2.0120175773436608e-28,
+        "hardy_z_slope": -1.6191055335594058,
+        "bracket_low": 221.32,
+        "bracket_high": 221.44
+      },
+      {
+        "index": 93,
+        "gamma": 224.00700025460432,
+        "gamma_str": "224.007000254604335211729",
+        "abs_zeta_residual": 2.6503201059522033e-26,
+        "hardy_z_slope": 2.6477227305202575,
+        "bracket_low": 223.95999999999998,
+        "bracket_high": 224.07999999999998
+      },
+      {
+        "index": 94,
+        "gamma": 224.9833246695823,
+        "gamma_str": "224.983324669582287503783",
+        "abs_zeta_residual": 2.1063882382459347e-29,
+        "hardy_z_slope": -2.8869830269551806,
+        "bracket_low": 224.92,
+        "bracket_high": 225.04
+      },
+      {
+        "index": 95,
+        "gamma": 227.4214442796793,
+        "gamma_str": "227.421444279679291310461",
+        "abs_zeta_residual": 6.051118368650057e-29,
+        "hardy_z_slope": 5.1450225102606,
+        "bracket_low": 227.32,
+        "bracket_high": 227.44
+      },
+      {
+        "index": 96,
+        "gamma": 229.33741330552536,
+        "gamma_str": "229.33741330552534810776",
+        "abs_zeta_residual": 2.6565263762430913e-29,
+        "hardy_z_slope": -3.7161886972759035,
+        "bracket_low": 229.23999999999998,
+        "bracket_high": 229.35999999999999
+      },
+      {
+        "index": 97,
+        "gamma": 231.25018870049917,
+        "gamma_str": "231.250188700499164773806",
+        "abs_zeta_residual": 8.646991306319089e-30,
+        "hardy_z_slope": 1.4789735022240873,
+        "bracket_low": 231.16,
+        "bracket_high": 231.28
+      },
+      {
+        "index": 98,
+        "gamma": 231.98723525318024,
+        "gamma_str": "231.987235253180248603772",
+        "abs_zeta_residual": 2.8236895893232157e-28,
+        "hardy_z_slope": -1.466963340103394,
+        "bracket_low": 231.88,
+        "bracket_high": 232.0
+      },
+      {
+        "index": 99,
+        "gamma": 233.6934041789083,
+        "gamma_str": "233.693404178908300640704",
+        "abs_zeta_residual": 4.077697963742271e-28,
+        "hardy_z_slope": 4.3183444679023975,
+        "bracket_low": 233.67999999999998,
+        "bracket_high": 233.79999999999998
+      },
+      {
+        "index": 100,
+        "gamma": 236.5242296658162,
+        "gamma_str": "236.524229665816205802476",
+        "abs_zeta_residual": 4.59816802717858e-25,
+        "hardy_z_slope": -3.9950245941939215,
+        "bracket_low": 236.44,
+        "bracket_high": 236.56
+      },
+      {
+        "index": 101,
+        "gamma": 237.7698204809252,
+        "gamma_str": "237.769820480925204003237",
+        "abs_zeta_residual": 2.47718536156798e-29,
+        "hardy_z_slope": 2.938318995768161,
+        "bracket_low": 237.76,
+        "bracket_high": 237.88
+      },
+      {
+        "index": 102,
+        "gamma": 239.55547757332764,
+        "gamma_str": "239.555477573327628740269",
+        "abs_zeta_residual": 1.0033680898320095e-29,
+        "hardy_z_slope": -2.90274126894769,
+        "bracket_low": 239.44,
+        "bracket_high": 239.56
+      },
+      {
+        "index": 103,
+        "gamma": 241.04915779621658,
+        "gamma_str": "241.049157796216586412838",
+        "abs_zeta_residual": 3.1304531820890616e-29,
+        "hardy_z_slope": 2.9189208652790697,
+        "bracket_low": 241.0,
+        "bracket_high": 241.12
+      },
+      {
+        "index": 104,
+        "gamma": 242.8232719342226,
+        "gamma_str": "242.823271934222600016826",
+        "abs_zeta_residual": 1.567536799628364e-29,
+        "hardy_z_slope": -3.0245904859447643,
+        "bracket_low": 242.79999999999998,
+        "bracket_high": 242.92
+      },
+      {
+        "index": 105,
+        "gamma": 244.07089849707816,
+        "gamma_str": "244.070898497078158236817",
+        "abs_zeta_residual": 1.6929638664444586e-25,
+        "hardy_z_slope": 4.203225461322597,
+        "bracket_low": 244.0,
+        "bracket_high": 244.12
+      },
+      {
+        "index": 106,
+        "gamma": 247.1369900748975,
+        "gamma_str": "247.136990074897499467551",
+        "abs_zeta_residual": 2.3148372836510125e-26,
+        "hardy_z_slope": -2.7897186524898534,
+        "bracket_low": 247.12,
+        "bracket_high": 247.23999999999998
+      },
+      {
+        "index": 107,
+        "gamma": 248.10199006014847,
+        "gamma_str": "248.101990060148459256762",
+        "abs_zeta_residual": 9.599142342324787e-31,
+        "hardy_z_slope": 1.8630807846611148,
+        "bracket_low": 248.07999999999998,
+        "bracket_high": 248.2
+      },
+      {
+        "index": 108,
+        "gamma": 249.5736896447072,
+        "gamma_str": "249.57368964470720919233",
+        "abs_zeta_residual": 9.03440848146606e-30,
+        "hardy_z_slope": -2.3142059981382426,
+        "bracket_low": 249.51999999999998,
+        "bracket_high": 249.64
+      },
+      {
+        "index": 109,
+        "gamma": 251.014947795016,
+        "gamma_str": "251.014947795016001142954",
+        "abs_zeta_residual": 5.626069215359796e-28,
+        "hardy_z_slope": 3.461027089614601,
+        "bracket_low": 250.95999999999998,
+        "bracket_high": 251.07999999999998
+      },
+      {
+        "index": 110,
+        "gamma": 253.06998674799948,
+        "gamma_str": "253.069986747999477194599",
+        "abs_zeta_residual": 6.615163968567874e-29,
+        "hardy_z_slope": -5.488166571219396,
+        "bracket_low": 253.0,
+        "bracket_high": 253.12
+      },
+      {
+        "index": 111,
+        "gamma": 255.30625645491403,
+        "gamma_str": "255.306256454914022753086",
+        "abs_zeta_residual": 6.122747807018431e-28,
+        "hardy_z_slope": 3.3051156428728343,
+        "bracket_low": 255.28,
+        "bracket_high": 255.39999999999998
+      },
+      {
+        "index": 112,
+        "gamma": 256.38071369443446,
+        "gamma_str": "256.380713694434477789358",
+        "abs_zeta_residual": 2.0034172883462899e-28,
+        "hardy_z_slope": -2.9964209691747428,
+        "bracket_low": 256.36,
+        "bracket_high": 256.48
+      },
+      {
+        "index": 113,
+        "gamma": 258.6104394915314,
+        "gamma_str": "258.610439491531368208983",
+        "abs_zeta_residual": 1.0659690310174717e-26,
+        "hardy_z_slope": 2.661287994429835,
+        "bracket_low": 258.52,
+        "bracket_high": 258.64
+      },
+      {
+        "index": 114,
+        "gamma": 259.874406989678,
+        "gamma_str": "259.874406989678000350673",
+        "abs_zeta_residual": 1.0391193453700957e-29,
+        "hardy_z_slope": -1.7502498150141594,
+        "bracket_low": 259.84000000000003,
+        "bracket_high": 259.96
+      },
+      {
+        "index": 115,
+        "gamma": 260.8050845045969,
+        "gamma_str": "260.805084504596870185931",
+        "abs_zeta_residual": 2.391258690492049e-25,
+        "hardy_z_slope": 2.659404628904811,
+        "bracket_low": 260.79999999999995,
+        "bracket_high": 260.91999999999996
+      },
+      {
+        "index": 116,
+        "gamma": 263.57389390487015,
+        "gamma_str": "263.573893904870132233082",
+        "abs_zeta_residual": 3.021066020441313e-29,
+        "hardy_z_slope": -6.063402370228297,
+        "bracket_low": 263.56,
+        "bracket_high": 263.67999999999995
+      },
+      {
+        "index": 117,
+        "gamma": 265.55785183887633,
+        "gamma_str": "265.557851838876320292477",
+        "abs_zeta_residual": 5.861191622612063e-29,
+        "hardy_z_slope": 2.5279855983263024,
+        "bracket_low": 265.48,
+        "bracket_high": 265.6
+      },
+      {
+        "index": 118,
+        "gamma": 266.6149737815011,
+        "gamma_str": "266.61497378150107249572",
+        "abs_zeta_residual": 3.6997727750567943e-29,
+        "hardy_z_slope": -1.875877855796921,
+        "bracket_low": 266.56,
+        "bracket_high": 266.68
+      },
+      {
+        "index": 119,
+        "gamma": 267.92191508282406,
+        "gamma_str": "267.921915082824059440379",
+        "abs_zeta_residual": 6.86762685507398e-27,
+        "hardy_z_slope": 2.8425270651209216,
+        "bracket_low": 267.88,
+        "bracket_high": 268.0
+      },
+      {
+        "index": 120,
+        "gamma": 269.9704490239976,
+        "gamma_str": "269.970449023997602594694",
+        "abs_zeta_residual": 8.706963332572978e-29,
+        "hardy_z_slope": -4.151506218407407,
+        "bracket_low": 269.92,
+        "bracket_high": 270.03999999999996
+      },
+      {
+        "index": 121,
+        "gamma": 271.494055641645,
+        "gamma_str": "271.494055641644999018179",
+        "abs_zeta_residual": 9.332886339022851e-31,
+        "hardy_z_slope": 4.550289863973523,
+        "bracket_low": 271.48,
+        "bracket_high": 271.59999999999997
+      },
+      {
+        "index": 122,
+        "gamma": 273.4596091884033,
+        "gamma_str": "273.459609188403287045714",
+        "abs_zeta_residual": 9.411164564869802e-29,
+        "hardy_z_slope": -5.152098220375142,
+        "bracket_low": 273.4,
+        "bracket_high": 273.52
+      },
+      {
+        "index": 123,
+        "gamma": 275.58749264934386,
+        "gamma_str": "275.587492649343841248741",
+        "abs_zeta_residual": 4.0839892710248042e-25,
+        "hardy_z_slope": 2.211922020275113,
+        "bracket_low": 275.56,
+        "bracket_high": 275.68
+      },
+      {
+        "index": 124,
+        "gamma": 276.4520495031329,
+        "gamma_str": "276.452049503132938679887",
+        "abs_zeta_residual": 6.510452168802983e-26,
+        "hardy_z_slope": -1.8966190741213602,
+        "bracket_low": 276.4,
+        "bracket_high": 276.52
+      },
+      {
+        "index": 125,
+        "gamma": 278.25074352984194,
+        "gamma_str": "278.250743529841954492748",
+        "abs_zeta_residual": 5.909127153013176e-29,
+        "hardy_z_slope": 2.410761343549531,
+        "bracket_low": 278.2,
+        "bracket_high": 278.32
+      },
+      {
+        "index": 126,
+        "gamma": 279.22925092774517,
+        "gamma_str": "279.22925092774518922841",
+        "abs_zeta_residual": 1.145669441304854e-30,
+        "hardy_z_slope": -3.448263185636106,
+        "bracket_low": 279.15999999999997,
+        "bracket_high": 279.28
+      },
+      {
+        "index": 127,
+        "gamma": 282.4651147650521,
+        "gamma_str": "282.465114765052096233027",
+        "abs_zeta_residual": 4.1254225596431824e-29,
+        "hardy_z_slope": 2.61857826998645,
+        "bracket_low": 282.4,
+        "bracket_high": 282.52
+      },
+      {
+        "index": 128,
+        "gamma": 283.2111857332339,
+        "gamma_str": "283.211185733233867420494",
+        "abs_zeta_residual": 1.109141792083636e-27,
+        "hardy_z_slope": -1.9876751552241456,
+        "bracket_low": 283.12,
+        "bracket_high": 283.24
+      },
+      {
+        "index": 129,
+        "gamma": 284.83596398090475,
+        "gamma_str": "284.835963980904724133158",
+        "abs_zeta_residual": 3.7162899024660863e-29,
+        "hardy_z_slope": 3.200634998421188,
+        "bracket_low": 284.8,
+        "bracket_high": 284.92
+      },
+      {
+        "index": 130,
+        "gamma": 286.6674453630029,
+        "gamma_str": "286.667445363002884292848",
+        "abs_zeta_residual": 5.834496009856275e-29,
+        "hardy_z_slope": -2.9808641540299403,
+        "bracket_low": 286.59999999999997,
+        "bracket_high": 286.71999999999997
+      },
+      {
+        "index": 131,
+        "gamma": 287.9119205014222,
+        "gamma_str": "287.911920501422187155254",
+        "abs_zeta_residual": 7.608544443584686e-30,
+        "hardy_z_slope": 3.1684589249388595,
+        "bracket_low": 287.8,
+        "bracket_high": 287.92
+      },
+      {
+        "index": 132,
+        "gamma": 289.5798549292188,
+        "gamma_str": "289.579854929218834152738",
+        "abs_zeta_residual": 1.0562767940731083e-28,
+        "hardy_z_slope": -5.26115452575379,
+        "bracket_low": 289.47999999999996,
+        "bracket_high": 289.59999999999997
+      },
+      {
+        "index": 133,
+        "gamma": 291.8462913290674,
+        "gamma_str": "291.846291329067395835513",
+        "abs_zeta_residual": 9.511127226268566e-29,
+        "hardy_z_slope": 5.107514033007477,
+        "bracket_low": 291.76,
+        "bracket_high": 291.88
+      },
+      {
+        "index": 134,
+        "gamma": 293.5584341393563,
+        "gamma_str": "293.558434139356285356777",
+        "abs_zeta_residual": 1.8171332714521855e-29,
+        "hardy_z_slope": -2.7103383179251286,
+        "bracket_low": 293.44,
+        "bracket_high": 293.56
+      },
+      {
+        "index": 135,
+        "gamma": 294.9653696192655,
+        "gamma_str": "294.965369619265542175066",
+        "abs_zeta_residual": 8.597668479251636e-30,
+        "hardy_z_slope": 1.2455124998195584,
+        "bracket_low": 294.88,
+        "bracket_high": 295.0
+      },
+      {
+        "index": 136,
+        "gamma": 295.57325487895827,
+        "gamma_str": "295.573254878958292388461",
+        "abs_zeta_residual": 2.0727091500071185e-29,
+        "hardy_z_slope": -1.557421911584267,
+        "bracket_low": 295.47999999999996,
+        "bracket_high": 295.59999999999997
+      },
+      {
+        "index": 137,
+        "gamma": 297.97927706194344,
+        "gamma_str": "297.97927706194341520993",
+        "abs_zeta_residual": 1.0849888146539965e-28,
+        "hardy_z_slope": 5.866141394152457,
+        "bracket_low": 297.88,
+        "bracket_high": 298.0
+      },
+      {
+        "index": 138,
+        "gamma": 299.8403260537213,
+        "gamma_str": "299.840326053721312960027",
+        "abs_zeta_residual": 1.0726433194181456e-28,
+        "hardy_z_slope": -5.038644302194731,
+        "bracket_low": 299.8,
+        "bracket_high": 299.92
+      },
+      {
+        "index": 139,
+        "gamma": 301.64932546219416,
+        "gamma_str": "301.64932546219418362347",
+        "abs_zeta_residual": 6.1246768545898e-27,
+        "hardy_z_slope": 2.91207206512216,
+        "bracket_low": 301.59999999999997,
+        "bracket_high": 301.71999999999997
+      },
+      {
+        "index": 140,
+        "gamma": 302.6967495896069,
+        "gamma_str": "302.696749589606917051751",
+        "abs_zeta_residual": 3.2911431556477256e-28,
+        "hardy_z_slope": -2.8481136701919074,
+        "bracket_low": 302.68,
+        "bracket_high": 302.8
+      },
+      {
+        "index": 141,
+        "gamma": 304.8643713408573,
+        "gamma_str": "304.864371340857297700149",
+        "abs_zeta_residual": 1.1674752101396795e-26,
+        "hardy_z_slope": 2.2676594492384012,
+        "bracket_low": 304.84,
+        "bracket_high": 304.96
+      },
+      {
+        "index": 142,
+        "gamma": 305.7289126020368,
+        "gamma_str": "305.728912602036809289223",
+        "abs_zeta_residual": 6.066581668418062e-25,
+        "hardy_z_slope": -2.1476353044245893,
+        "bracket_low": 305.68,
+        "bracket_high": 305.8
+      },
+      {
+        "index": 143,
+        "gamma": 307.2194961281701,
+        "gamma_str": "307.21949612817005478941",
+        "abs_zeta_residual": 9.222037041583219e-29,
+        "hardy_z_slope": 5.067846446493735,
+        "bracket_low": 307.12,
+        "bracket_high": 307.24
+      },
+      {
+        "index": 144,
+        "gamma": 310.1094631467019,
+        "gamma_str": "310.109463146701898804786",
+        "abs_zeta_residual": 3.4126609545304695e-29,
+        "hardy_z_slope": -3.582417488701942,
+        "bracket_low": 310.0,
+        "bracket_high": 310.12
+      },
+      {
+        "index": 145,
+        "gamma": 311.165141530356,
+        "gamma_str": "311.165141530356003270943",
+        "abs_zeta_residual": 2.6884720297369268e-27,
+        "hardy_z_slope": 2.1381505599532864,
+        "bracket_low": 311.08,
+        "bracket_high": 311.2
+      },
+      {
+        "index": 146,
+        "gamma": 312.4278011806009,
+        "gamma_str": "312.427801180600891980486",
+        "abs_zeta_residual": 3.0821115799294824e-29,
+        "hardy_z_slope": -2.4364320627173237,
+        "bracket_low": 312.4,
+        "bracket_high": 312.52
+      },
+      {
+        "index": 147,
+        "gamma": 313.9852857311589,
+        "gamma_str": "313.985285731158922979049",
+        "abs_zeta_residual": 1.95043680893692e-29,
+        "hardy_z_slope": 3.30125100796865,
+        "bracket_low": 313.96,
+        "bracket_high": 314.08
+      },
+      {
+        "index": 148,
+        "gamma": 315.47561608947575,
+        "gamma_str": "315.475616089475733868596",
+        "abs_zeta_residual": 8.317456988092858e-29,
+        "hardy_z_slope": -4.785610438780834,
+        "bracket_low": 315.4,
+        "bracket_high": 315.52
+      },
+      {
+        "index": 149,
+        "gamma": 317.7348059423702,
+        "gamma_str": "317.734805942370180395645",
+        "abs_zeta_residual": 1.524527161473146e-26,
+        "hardy_z_slope": 4.2390798654219966,
+        "bracket_low": 317.68,
+        "bracket_high": 317.8
+      },
+      {
+        "index": 150,
+        "gamma": 318.8531042563166,
+        "gamma_str": "318.853104256316597906689",
+        "abs_zeta_residual": 6.647630114111146e-29,
+        "hardy_z_slope": -3.987886643432118,
+        "bracket_low": 318.76,
+        "bracket_high": 318.88
+      },
+      {
+        "index": 151,
+        "gamma": 321.1601343091136,
+        "gamma_str": "321.160134309113578291921",
+        "abs_zeta_residual": 2.466995916818258e-26,
+        "hardy_z_slope": 2.6511650279367847,
+        "bracket_low": 321.15999999999997,
+        "bracket_high": 321.28
+      },
+      {
+        "index": 152,
+        "gamma": 322.14455867248296,
+        "gamma_str": "322.144558672482932298837",
+        "abs_zeta_residual": 2.638261120489412e-29,
+        "hardy_z_slope": -1.9424920059504998,
+        "bracket_low": 322.12,
+        "bracket_high": 322.24
+      },
+      {
+        "index": 153,
+        "gamma": 323.4669695575121,
+        "gamma_str": "323.466969557512050506212",
+        "abs_zeta_residual": 1.0768375812056369e-29,
+        "hardy_z_slope": 2.6744503834026747,
+        "bracket_low": 323.44,
+        "bracket_high": 323.56
+      },
+      {
+        "index": 154,
+        "gamma": 324.8628660517396,
+        "gamma_str": "324.86286605173961326498",
+        "abs_zeta_residual": 8.880208753013196e-29,
+        "hardy_z_slope": -4.940363530788919,
+        "bracket_low": 324.76,
+        "bracket_high": 324.88
+      },
+      {
+        "index": 155,
+        "gamma": 327.44390126190547,
+        "gamma_str": "327.443901261905457343469",
+        "abs_zeta_residual": 1.1196223339280102e-27,
+        "hardy_z_slope": 5.441284161644528,
+        "bracket_low": 327.4,
+        "bracket_high": 327.52
+      },
+      {
+        "index": 156,
+        "gamma": 329.03307168048093,
+        "gamma_str": "329.033071680480934033615",
+        "abs_zeta_residual": 1.7101042066635107e-29,
+        "hardy_z_slope": -2.2873165807851743,
+        "bracket_low": 328.96,
+        "bracket_high": 329.08
+      },
+      {
+        "index": 157,
+        "gamma": 329.9532397282339,
+        "gamma_str": "329.953239728233866343892",
+        "abs_zeta_residual": 4.597265897528692e-27,
+        "hardy_z_slope": 2.0917458862948033,
+        "bracket_low": 329.92,
+        "bracket_high": 330.03999999999996
+      },
+      {
+        "index": 158,
+        "gamma": 331.4744675826634,
+        "gamma_str": "331.474467582663424375662",
+        "abs_zeta_residual": 6.290264376987635e-29,
+        "hardy_z_slope": -3.6825854935414393,
+        "bracket_low": 331.36,
+        "bracket_high": 331.47999999999996
+      },
+      {
+        "index": 159,
+        "gamma": 333.64537852486984,
+        "gamma_str": "333.645378524869850584962",
+        "abs_zeta_residual": 4.7304506130086996e-29,
+        "hardy_z_slope": 2.1148874200690315,
+        "bracket_low": 333.64,
+        "bracket_high": 333.76
+      },
+      {
+        "index": 160,
+        "gamma": 334.2113548332444,
+        "gamma_str": "334.211354833244383232403",
+        "abs_zeta_residual": 1.9706349181994412e-29,
+        "hardy_z_slope": -2.314784556262256,
+        "bracket_low": 334.12,
+        "bracket_high": 334.24
+      },
+      {
+        "index": 161,
+        "gamma": 336.84185042839067,
+        "gamma_str": "336.841850428390684794655",
+        "abs_zeta_residual": 4.890001911639383e-28,
+        "hardy_z_slope": 5.48108631100789,
+        "bracket_low": 336.76,
+        "bracket_high": 336.88
+      },
+      {
+        "index": 162,
+        "gamma": 338.3399928508066,
+        "gamma_str": "338.339992850806611886257",
+        "abs_zeta_residual": 3.463350714284709e-29,
+        "hardy_z_slope": -3.4719765551410404,
+        "bracket_low": 338.32,
+        "bracket_high": 338.44
+      },
+      {
+        "index": 163,
+        "gamma": 339.85821672536355,
+        "gamma_str": "339.858216725363540192327",
+        "abs_zeta_residual": 2.65680925720304e-29,
+        "hardy_z_slope": 2.3292378428481992,
+        "bracket_low": 339.76,
+        "bracket_high": 339.88
+      },
+      {
+        "index": 164,
+        "gamma": 341.04226111104657,
+        "gamma_str": "341.042261111046560482598",
+        "abs_zeta_residual": 7.459185900271177e-30,
+        "hardy_z_slope": -1.979480841450555,
+        "bracket_low": 340.96,
+        "bracket_high": 341.08
+      },
+      {
+        "index": 165,
+        "gamma": 342.0548775103636,
+        "gamma_str": "342.054877510363585451404",
+        "abs_zeta_residual": 7.169492870742981e-29,
+        "hardy_z_slope": 3.32723402180941,
+        "bracket_low": 342.03999999999996,
+        "bracket_high": 342.15999999999997
+      },
+      {
+        "index": 166,
+        "gamma": 344.6617029402523,
+        "gamma_str": "344.661702940252337044181",
+        "abs_zeta_residual": 1.0121979574588268e-28,
+        "hardy_z_slope": -6.198766075642057,
+        "bracket_low": 344.56,
+        "bracket_high": 344.68
+      },
+      {
+        "index": 167,
+        "gamma": 346.34787056600993,
+        "gamma_str": "346.347870566009947395936",
+        "abs_zeta_residual": 1.0115230637548012e-26,
+        "hardy_z_slope": 2.8609571592990917,
+        "bracket_low": 346.24,
+        "bracket_high": 346.36
+      },
+      {
+        "index": 168,
+        "gamma": 347.2726775844205,
+        "gamma_str": "347.272677584420484475797",
+        "abs_zeta_residual": 5.736218924370801e-26,
+        "hardy_z_slope": -2.7796705234343615,
+        "bracket_low": 347.2,
+        "bracket_high": 347.32
+      },
+      {
+        "index": 169,
+        "gamma": 349.31626087069617,
+        "gamma_str": "349.316260870696144123156",
+        "abs_zeta_residual": 9.92435777075545e-27,
+        "hardy_z_slope": 2.951688612911142,
+        "bracket_low": 349.24,
+        "bracket_high": 349.36
+      },
+      {
+        "index": 170,
+        "gamma": 350.4084193491921,
+        "gamma_str": "350.408419349192099187672",
+        "abs_zeta_residual": 6.29065509285242e-29,
+        "hardy_z_slope": -2.6638500400505443,
+        "bracket_low": 350.32,
+        "bracket_high": 350.44
+      },
+      {
+        "index": 171,
+        "gamma": 351.87864902535927,
+        "gamma_str": "351.878649025359280436713",
+        "abs_zeta_residual": 2.0628313786485525e-29,
+        "hardy_z_slope": 4.012660833305734,
+        "bracket_low": 351.76,
+        "bracket_high": 351.88
+      },
+      {
+        "index": 172,
+        "gamma": 353.4889004887188,
+        "gamma_str": "353.488900488718806783604",
+        "abs_zeta_residual": 5.548491656554937e-29,
+        "hardy_z_slope": -6.391831815162483,
+        "bracket_low": 353.44,
+        "bracket_high": 353.56
+      },
+      {
+        "index": 173,
+        "gamma": 356.0175749772649,
+        "gamma_str": "356.01757497726494731796",
+        "abs_zeta_residual": 8.455477502345882e-29,
+        "hardy_z_slope": 3.4225970660191303,
+        "bracket_low": 355.96,
+        "bracket_high": 356.08
+      },
+      {
+        "index": 174,
+        "gamma": 357.1513022520396,
+        "gamma_str": "357.151302252039624809603",
+        "abs_zeta_residual": 3.7779546710288445e-30,
+        "hardy_z_slope": -1.5520732304525786,
+        "bracket_low": 357.03999999999996,
+        "bracket_high": 357.15999999999997
+      },
+      {
+        "index": 175,
+        "gamma": 357.95268510163226,
+        "gamma_str": "357.952685101632273755129",
+        "abs_zeta_residual": 3.0419282771027384e-29,
+        "hardy_z_slope": 1.8345249326121722,
+        "bracket_low": 357.88,
+        "bracket_high": 358.0
+      },
+      {
+        "index": 176,
+        "gamma": 359.74375495311443,
+        "gamma_str": "359.743754953114448799292",
+        "abs_zeta_residual": 2.9545284190635585e-29,
+        "hardy_z_slope": -4.099210485037567,
+        "bracket_low": 359.68,
+        "bracket_high": 359.8
+      },
+      {
+        "index": 177,
+        "gamma": 361.28936169580464,
+        "gamma_str": "361.289361695804650390291",
+        "abs_zeta_residual": 1.1108989963696311e-28,
+        "hardy_z_slope": 5.46828307505565,
+        "bracket_low": 361.24,
+        "bracket_high": 361.36
+      },
+      {
+        "index": 178,
+        "gamma": 363.33133057897385,
+        "gamma_str": "363.331330578973834747334",
+        "abs_zeta_residual": 8.518682309828106e-29,
+        "hardy_z_slope": -5.0410716900700745,
+        "bracket_low": 363.28,
+        "bracket_high": 363.4
+      },
+      {
+        "index": 179,
+        "gamma": 364.736024114089,
+        "gamma_str": "364.736024114088993716262",
+        "abs_zeta_residual": 2.84103305655755e-29,
+        "hardy_z_slope": 3.81980585928257,
+        "bracket_low": 364.71999999999997,
+        "bracket_high": 364.84
+      },
+      {
+        "index": 180,
+        "gamma": 366.2127102883313,
+        "gamma_str": "366.212710288331316861077",
+        "abs_zeta_residual": 8.656985000124121e-29,
+        "hardy_z_slope": -3.7108483033847994,
+        "bracket_low": 366.15999999999997,
+        "bracket_high": 366.28
+      },
+      {
+        "index": 181,
+        "gamma": 367.9935754817403,
+        "gamma_str": "367.993575481740303326183",
+        "abs_zeta_residual": 5.2311660346306674e-27,
+        "hardy_z_slope": 2.3610971884274026,
+        "bracket_low": 367.96,
+        "bracket_high": 368.08
+      },
+      {
+        "index": 182,
+        "gamma": 368.96843809573437,
+        "gamma_str": "368.968438095734389891577",
+        "abs_zeta_residual": 2.0214553783715417e-29,
+        "hardy_z_slope": -2.0197191936958077,
+        "bracket_low": 368.91999999999996,
+        "bracket_high": 369.03999999999996
+      },
+      {
+        "index": 183,
+        "gamma": 370.050919212106,
+        "gamma_str": "370.050919212106000339651",
+        "abs_zeta_residual": 1.6116471386370986e-29,
+        "hardy_z_slope": 3.9988233869205567,
+        "bracket_low": 370.0,
+        "bracket_high": 370.12
+      },
+      {
+        "index": 184,
+        "gamma": 373.06192837211285,
+        "gamma_str": "373.061928372112838449119",
+        "abs_zeta_residual": 7.462877693149306e-29,
+        "hardy_z_slope": -3.5351400466639316,
+        "bracket_low": 373.0,
+        "bracket_high": 373.12
+      },
+      {
+        "index": 185,
+        "gamma": 373.86487391090856,
+        "gamma_str": "373.864873910908569744756",
+        "abs_zeta_residual": 2.8822614815039713e-27,
+        "hardy_z_slope": 2.6632662226160746,
+        "bracket_low": 373.84,
+        "bracket_high": 373.96
+      },
+      {
+        "index": 186,
+        "gamma": 375.82591276673935,
+        "gamma_str": "375.825912766739334107908",
+        "abs_zeta_residual": 1.452615784651305e-28,
+        "hardy_z_slope": -1.4267514414712255,
+        "bracket_low": 375.76,
+        "bracket_high": 375.88
+      },
+      {
+        "index": 187,
+        "gamma": 376.32409223066804,
+        "gamma_str": "376.324092230668052117191",
+        "abs_zeta_residual": 5.1231894172004e-29,
+        "hardy_z_slope": 1.5064481116418762,
+        "bracket_low": 376.24,
+        "bracket_high": 376.36
+      },
+      {
+        "index": 188,
+        "gamma": 378.4366802499655,
+        "gamma_str": "378.436680249965479724091",
+        "abs_zeta_residual": 8.246820160061986e-29,
+        "hardy_z_slope": -4.577870845454512,
+        "bracket_low": 378.4,
+        "bracket_high": 378.52
+      },
+      {
+        "index": 189,
+        "gamma": 379.87297534653237,
+        "gamma_str": "379.872975346532346651024",
+        "abs_zeta_residual": 1.101480111490799e-28,
+        "hardy_z_slope": 4.72495214498099,
+        "bracket_low": 379.84,
+        "bracket_high": 379.96
+      },
+      {
+        "index": 190,
+        "gamma": 381.4844686171865,
+        "gamma_str": "381.484468617186524919663",
+        "abs_zeta_residual": 7.951493880618863e-29,
+        "hardy_z_slope": -5.750881036026388,
+        "bracket_low": 381.4,
+        "bracket_high": 381.52
+      },
+      {
+        "index": 191,
+        "gamma": 383.44352944953647,
+        "gamma_str": "383.443529449536487704346",
+        "abs_zeta_residual": 3.7042080002336313e-29,
+        "hardy_z_slope": 4.403054411928188,
+        "bracket_low": 383.44,
+        "bracket_high": 383.56
+      },
+      {
+        "index": 192,
+        "gamma": 384.95611681486366,
+        "gamma_str": "384.956116814863687103752",
+        "abs_zeta_residual": 5.207020834283327e-25,
+        "hardy_z_slope": -2.1140922238146715,
+        "bracket_low": 384.88,
+        "bracket_high": 385.0
+      },
+      {
+        "index": 193,
+        "gamma": 385.86130084597426,
+        "gamma_str": "385.861300845974229180562",
+        "abs_zeta_residual": 3.7028070775987934e-28,
+        "hardy_z_slope": 1.9635306189956747,
+        "bracket_low": 385.84,
+        "bracket_high": 385.96
+      },
+      {
+        "index": 194,
+        "gamma": 387.222890222388,
+        "gamma_str": "387.222890222387980975949",
+        "abs_zeta_residual": 4.745225204443104e-28,
+        "hardy_z_slope": -3.560326612856397,
+        "bracket_low": 387.15999999999997,
+        "bracket_high": 387.28
+      },
+      {
+        "index": 195,
+        "gamma": 388.84612835423223,
+        "gamma_str": "388.846128354232254600809",
+        "abs_zeta_residual": 9.705296080164495e-29,
+        "hardy_z_slope": 6.697160835621657,
+        "bracket_low": 388.84,
+        "bracket_high": 388.96
+      },
+      {
+        "index": 196,
+        "gamma": 391.45608356363806,
+        "gamma_str": "391.456083563638045770578",
+        "abs_zeta_residual": 6.593789080252181e-29,
+        "hardy_z_slope": -2.922480310521858,
+        "bracket_low": 391.36,
+        "bracket_high": 391.47999999999996
+      },
+      {
+        "index": 197,
+        "gamma": 392.2450833395191,
+        "gamma_str": "392.245083339519096749015",
+        "abs_zeta_residual": 4.70731190141713e-29,
+        "hardy_z_slope": 1.975923434481395,
+        "bracket_low": 392.2,
+        "bracket_high": 392.32
+      },
+      {
+        "index": 198,
+        "gamma": 393.427743844434,
+        "gamma_str": "393.427743844434025936699",
+        "abs_zeta_residual": 2.4554711412997734e-26,
+        "hardy_z_slope": -3.153481175276965,
+        "bracket_low": 393.4,
+        "bracket_high": 393.52
+      },
+      {
+        "index": 199,
+        "gamma": 395.5828700109937,
+        "gamma_str": "395.582870010993720970878",
+        "abs_zeta_residual": 4.9261600230377e-26,
+        "hardy_z_slope": 2.5814984303124247,
+        "bracket_low": 395.56,
+        "bracket_high": 395.68
+      },
+      {
+        "index": 200,
+        "gamma": 396.3818542225922,
+        "gamma_str": "396.381854222592186931999",
+        "abs_zeta_residual": 2.794515648234875e-28,
+        "hardy_z_slope": -2.4420166072230636,
+        "bracket_low": 396.28,
+        "bracket_high": 396.4
+      }
+    ]
+  },
+  "lehmer": {
+    "gamma_lower": 7005.062866174921,
+    "gamma_upper": 7005.100564672647,
+    "raw_gap": 0.03769849772652378,
+    "local_mean_spacing": 0.8954853158713287,
+    "normalized_gap_ratio": 0.04209839855368509,
+    "extremum_t": 7005.081855095596,
+    "extremum_hardy_z": 0.003967357545828648,
+    "gram_law_violated": true,
+    "csordas_lambda_lower_bound": -0.0008171766202311132
+  }
+}

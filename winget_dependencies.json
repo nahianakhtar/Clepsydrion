@@ -1,0 +1,21 @@
+{
+  "$schema": "https://aka.ms/winget-packages.schema.2.0.json",
+  "WinGetVersion": "1.9.25200",
+  "Sources": [
+    {
+      "Details": {
+        "Identifier": "Microsoft.Winget.Source_8wekyb3d8bbwe",
+        "Name": "winget",
+        "Argument": "https://cdn.winget.microsoft.com/cache",
+        "Type": "Microsoft.PreIndexed.Package"
+      },
+      "Packages": [
+        { "PackageIdentifier": "Python.Python.3.12" },
+        { "PackageIdentifier": "Astral-sh.uv" },
+        { "PackageIdentifier": "MiKTeX.MiKTeX" },
+        { "PackageIdentifier": "OpenJS.NodeJS" },
+        { "PackageIdentifier": "Microsoft.Edge" }
+      ]
+    }
+  ]
+}
