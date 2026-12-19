@@ -762,7 +762,7 @@
  "merkle": {
   "root": "046d8f466b9f019e9466b2586c11578dbaa31455fd4c58410827f5c82aca56c2",
   "published": "046d8f466b9f019e9466b2586c11578dbaa31455fd4c58410827f5c82aca56c2",
-  "ms": 175
+  "ms": 126
  },
  "selectedRow": "Zero 6,709t7005.0628661749gap to next0.037698normalised0.042098Lehmer pairyes\n        Merkle inclusionproof length14 hashesroot046d8f466b9f019e\n        This row is in the published table.",
  "commandOpen": true,

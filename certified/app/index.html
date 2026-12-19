@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Clepsydrion</title>
+<meta name="claude:search" content="An interactive instrument for the zeros of the Riemann zeta function up to height 12,000. A sidebar switches between a 3D relief of the critical strip, a plot of Hardy Z(t), a searchable table of 12,519 zeros with Merkle proofs, Lehmer pairs, three pre-registered hypotheses and the explicit formula for primes. Dark and light themes, exports the relief as STL or DXF.">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -26,6 +27,7 @@
     <button class="tb-btn" id="commandOpen" type="button" aria-label="Open the command menu" aria-haspopup="dialog" title="Command menu (Command K)">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 1 0 2 2V14a2 2 0 1 0-2 2h8a2 2 0 1 0-2-2V6a2 2 0 1 0 2-2Z"/></svg>
     </button>
+    <claude-share></claude-share><claude-comment></claude-comment><claude-people></claude-people>
     <button class="tb-btn" id="inspectorToggle" type="button" aria-label="Show or hide the inspector" aria-controls="inspector" aria-expanded="true" title="Inspector (Option Command I)">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M12.5 3.5v13"/></svg>
     </button>

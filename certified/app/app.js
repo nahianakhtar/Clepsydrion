@@ -19,8 +19,12 @@ function oklchRgb(L, C, h) {
 }
 const css = (rgb, a = 1) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
 let P = {};
+function isLight() {
+  const forced = document.documentElement.dataset.theme;
+  return forced === "light" || (forced !== "dark" && matchMedia("(prefers-color-scheme: light)").matches);
+}
 function palette() {
-  const light = matchMedia("(prefers-color-scheme: light)").matches;
+  const light = isLight();
   P = light ? {
     bg: oklchRgb(1, 0, 0), line: oklchRgb(0.86, 0.006, 256), text: oklchRgb(0.20, 0.018, 256), text2: oklchRgb(0.34, 0.018, 256),
     accent: oklchRgb(0.56, 0.15, 240), gold: oklchRgb(0.70, 0.14, 70), low: oklchRgb(0.93, 0.01, 256), mid: oklchRgb(0.80, 0.05, 230),
@@ -407,6 +411,21 @@ function renderCmd() {
 function openCmd() { const d = $("command"); if (d.open) return; $("cmdInput").value = ""; cmdIndex = 0; renderCmd(); d.showModal(); $("cmdInput").focus(); }
 function runCmd(i) { const c = cmdItems[i]; $("command").close(); if (c) c.run(); }
 
+/* ---------- stored zip (no compression) so a DXF can travel where only common extensions are allowed ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function storeZip(name, bytes) {
+  const nm = enc.encode(name), crc = crc32(bytes), n = bytes.length;
+  const local = new DataView(new ArrayBuffer(30)), cen = new DataView(new ArrayBuffer(46)), end = new DataView(new ArrayBuffer(22));
+  [[0, 0x04034b50], [14, crc], [18, n], [22, n]].forEach(([o, v]) => local.setUint32(o, v, true));
+  local.setUint16(4, 20, true); local.setUint16(26, nm.length, true);
+  [[0, 0x02014b50], [16, crc], [20, n], [24, n]].forEach(([o, v]) => cen.setUint32(o, v, true));
+  cen.setUint16(4, 20, true); cen.setUint16(6, 20, true); cen.setUint16(28, nm.length, true);
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, 1, true); end.setUint16(10, 1, true);
+  end.setUint32(12, 46 + nm.length, true); end.setUint32(16, 30 + nm.length + n, true);
+  return cat(new Uint8Array(local.buffer), nm, bytes, new Uint8Array(cen.buffer), nm, new Uint8Array(end.buffer));
+}
+
 /* ---------- toggles, export, toast ---------- */
 function toggleInspector() { const w = $("window"), open = w.dataset.inspector !== "open"; w.dataset.inspector = open ? "open" : "closed"; $("inspectorToggle").setAttribute("aria-expanded", String(open)); setTimeout(draw, 650); }
 function toggleSidebar() { const w = $("window"), open = w.dataset.sidebar === "closed"; w.dataset.sidebar = open ? "open" : "closed"; $("sidebarToggle").setAttribute("aria-expanded", String(open)); setTimeout(draw, 650); }
@@ -416,9 +435,19 @@ function download(name, data, type) {
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 const tag = () => `t${RS.t0.toFixed(3).replace(".", "p")}_z${RS.zs.toFixed(2).replace(".", "p")}`;
+let DL; // the artifact host's downloads namespace, or null where the page runs on its own
 function exportCad(kind) {
-  if (kind === "stl") { download(`clepsydrion_relief_${tag()}.stl`, stlBinary(RS.t0, RS.zs), "model/stl"); toast("STL saved"); }
-  else { download(`clepsydrion_relief_${tag()}.dxf`, dxfR12(RS.t0, RS.zs), "application/dxf"); toast("DXF saved"); }
+  const base = `clepsydrion_relief_${tag()}`;
+  if (DL === undefined) {
+    if (kind === "stl") { download(`${base}.stl`, stlBinary(RS.t0, RS.zs), "model/stl"); toast("STL saved"); }
+    else { download(`${base}.dxf`, dxfR12(RS.t0, RS.zs), "application/dxf"); toast("DXF saved"); }
+    return;
+  }
+  if (!DL) { toast("Saving files is not available in this view"); return; }
+  const file = kind === "stl" ? { filename: `${base}.stl`, data: stlBinary(RS.t0, RS.zs) }
+    : { filename: `${base}_dxf.zip`, data: storeZip(`${base}.dxf`, enc.encode(dxfR12(RS.t0, RS.zs))) };
+  DL.save(file).then(() => toast(kind === "stl" ? "STL saved" : "DXF saved inside a zip file"))
+    .catch((e) => toast(e && e.code === "declined" ? "Not saved" : "The file could not be saved here"));
 }
 
 /* ---------- wiring ---------- */
@@ -472,6 +501,23 @@ document.querySelector("#lehmerTable tbody").addEventListener("keydown", (e) => 
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { palette(); draw(); });
 let rz; addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(draw); });
 
+new MutationObserver(() => { palette(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+addEventListener("claude:export", (e) => e.detail.setRows("#vlist", Array.from(ZT, (t, i) => ({ n: String(i + 1), t, "normalised gap": i + 1 < NZ ? gap(i).toFixed(6) : "" }))));
+if (window.claude && window.claude.use) setTimeout(() => { DL = null; window.claude.use("downloads").then((d) => { DL = d; }, () => { DL = null; }); }, 0);
 if (innerWidth < 1180) { $("window").dataset.inspector = "closed"; $("inspectorToggle").setAttribute("aria-expanded", "false"); }
-palette(); figures(); tests(); ledger(); lehmerTable(); show("overview", { keepFocus: true });
-window.CLEP_API = { hardyZ, theta, stlBinary, dxfR12, solidTriangles, buildMesh, psiN, merkleRoot, verifyInclusion, path, sha256, hex, show, RS, HZ, parseQuery };
+palette(); figures(); tests(); ledger(); lehmerTable();
+function restore(s) {
+  if (s && typeof s === "object") {
+    if (typeof s.t0 === "number") { RS.t0 = s.t0; $("tStart").value = s.t0; $("tStartOut").textContent = s.t0.toFixed(2); }
+    if (typeof s.zs === "number") { RS.zs = s.zs; $("zScale").value = s.zs; $("zScaleOut").textContent = s.zs.toFixed(2); }
+    if (typeof s.c === "number") { HZ.c = s.c; $("zCenter").value = s.c; }
+    if (typeof s.half === "number") { HZ.half = s.half; $("zHalf").value = s.half; }
+    if (typeof s.npsi === "number") { NPSI = s.npsi; $("nZeros").value = Math.log10(Math.max(1, s.npsi)); }
+    if (typeof s.selected === "number") selected = s.selected;
+  }
+  show(s && views.includes(s.view) ? s.view : "overview", { keepFocus: true });
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ view, t0: RS.t0, zs: RS.zs, c: HZ.c, half: HZ.half, npsi: NPSI, selected }));
+if (hot && hot.ready) hot.ready(restore); else restore(hot && hot.data);
+window.CLEP_API = { hardyZ, theta, stlBinary, dxfR12, storeZip, solidTriangles, buildMesh, psiN, merkleRoot, verifyInclusion, path, sha256, hex, show, RS, HZ, parseQuery };
