@@ -4,12 +4,12 @@
 **License:** Apache License 2.0  
 **Live Interactive 4D Cryo & Daylight Studio:** [https://subvenyx.com/notes/Clepsydrion.html](https://subvenyx.com/notes/Clepsydrion.html)
 
-Clepsydrion is a zero-network Python 3.12 analytic number theory, random-matrix spectral statistics, de Bruijn-Newman heat-flow, and three-dimensional computer-aided design engine for quantitative verification of the Riemann zeta function across the critical strip $0 \le \operatorname{Re}(s) \le 1$.
+Clepsydrion is a zero-network Python 3.12 analytic number theory, random-matrix spectral statistics, de Bruijn-Newman heat-flow, and three-dimensional computer-aided design engine for quantitative verification of the Riemann zeta function across the critical strip $0 \le \mathrm{Re}(s) \le 1$.
 
 ## Key Verified Results
 
 - **Turing-Trudgian Zero Certification:** Certifies the first $205$ critical-line zeros ($T \le 405.08$, $|\zeta(1/2 + i\gamma_n)| < 10^{-30}$) without perimeter contour integration using Illinois-Brent sign-change polishing on Hardy's real function $Z(t)$ and Trudgian's integrated $S(T)$ Gram-block bound.
-- **Lehmer's 1956 Near-Collision Saddle ($t \approx 7005.08$):** Resolves $\gamma_{6709} = 7005.06286617$ and $\gamma_{6710} = 7005.10056467$ ($\Delta\gamma = 0.03769850$, $4.25\%$ of local mean spacing, intermediate peak $|Z(t_*)| = 0.003967$) in $< 30\text{ ms}$ via a $33$-term Hardy-Littlewood approximate functional equation.
+- **Lehmer's 1956 Near-Collision Saddle ($t \approx 7005.08$):** Resolves $\gamma_{6709} = 7005.06286617$ and $\gamma_{6710} = 7005.10056467$ ($\Delta\gamma = 0.03769850$, $4.25\%$ of local mean spacing, intermediate peak $|Z(t_*)| = 0.003967$) in under $30\text{ ms}$ via a $33$-term Hardy-Littlewood approximate functional equation.
 - **Calogero-Moser Heat Repulsion & GUE Dominance (`Conjecture H-1`):** Forward heat evolution to $\lambda = 0.20$ expands Lehmer's gap by $14.64\times$ to $0.55207724$ ($\lambda_{\mathrm{CSV}} = -0.00081718 < 0 \le \Lambda$); unfolded spacings yield Kolmogorov-Smirnov residual $D_{\mathrm{KS}}(\mathrm{GUE}) = 0.073417 < 0.50 \cdot D_{\mathrm{KS}}(\mathrm{Poisson}) = 0.176534$.
 - **Weil-Guinand Prime Synthesis & Guth-Maynard $30/13$ Density:** Reconstructs Chebyshev's prime-power staircase $\psi(x)$ inside Schoenfeld's $\frac{1}{8\pi}\sqrt{x}\log^2 x$ envelope (peak ratio $0.887062 < 1.0$) and evaluates Guth and Maynard's $30/13$ zero-density exponent ($3.8462\%$ tighter than Huxley's $12/5$).
 - **Watertight Genus-Zero CAD Reliefs:** Exports closed orientable binary `.STL` solids ($V = 3,250$, $E = 9,744$, $F = 6,496$, Euler characteristic $\chi = V - E + F = 2$, zero boundary edges) and $25/25$ closed-polyline AutoCAD `.DXF` contour toolpaths.
